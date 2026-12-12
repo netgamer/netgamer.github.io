@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiveSub — 개인정보처리방침 / Privacy Policy</title>
+<!--
+  LiveSub (com.netgamer.livesub) 개인정보처리방침 — v1.3.0 (2026-12-12)
+  · 온디바이스 음성인식 + 선택형 온라인 번역 + AdMob 광고 + 광고 제거 인앱 결제
+  · 게시 위치: https://netgamer.github.io/livesub/privacy-policy.html
+-->
+<style>
+  :root{
+    --top:#EBF2FA; --bottom:#F5F7FA; --card:#FFFFFF; --ink:#111827;
+    --dim:#55606E; --faint:#67707F; --accent:#2F6BDB; --line:#E9EEF6;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:0 18px 72px;
+    background:linear-gradient(180deg,var(--top) 0%, var(--bottom) 100%);
+    color:var(--ink); font-size:16px; line-height:1.72;
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;
+  }
+  .wrap{max-width:780px;margin:0 auto}
+  header{padding:44px 0 8px}
+  .badge{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--accent);
+    color:#fff;font-weight:800;font-size:12px;letter-spacing:.10em}
+  h1{font-size:30px;line-height:1.25;margin:14px 0 6px}
+  .sub{color:var(--dim);font-size:14px;margin:0}
+  .card{background:var(--card);border-radius:22px;padding:22px 22px;margin:18px 0;
+    box-shadow:0 10px 24px rgba(16,31,51,.07)}
+  h2{font-size:19px;margin:0 0 10px}
+  h3{font-size:15px;margin:18px 0 6px;color:var(--accent);letter-spacing:.01em}
+  p{margin:8px 0}
+  ul{margin:8px 0 8px 18px;padding:0}
+  li{margin:5px 0}
+  code{background:#EFF3F9;padding:1px 5px;border-radius:5px;font-size:13px}
+  .lead{font-size:17px;font-weight:700}
+  .ok{color:#14854F;font-weight:800}
+  a{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--faint);font-weight:700;font-size:12.5px}
+  footer{color:var(--faint);font-size:12.5px;text-align:center;padding:22px 0 0}
+  .en{margin-top:34px}
+  .en h1{font-size:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="badge">LIVESUB</span>
+    <h1>개인정보처리방침</h1>
+    <p class="sub">앱 이름: LiveSub (실시간 번역 자막) · 패키지: <code>com.netgamer.livesub</code><br>
+      시행일: 2026년 12월 12일 · 버전: 1.3.0</p>
+  </header>
+
+  <div class="card">
+    <p class="lead">LiveSub는 스마트폰에서 재생되는 소리를 <span class="ok">기기 안에서</span> 받아 적고
+      한국어 자막으로 보여 주는 앱입니다. <span class="ok">소리(오디오) 자체는 어디로도 전송되지 않습니다.</span></p>
+    <p>번역을 위해 인식된 <b>글자</b>가 전송될 수 있고(사용자가 고른 번역 방식에 따름), 앱 화면에는 광고가
+      표시됩니다. 아래에 어떤 정보가 어떤 경우에 오가는지 정확히 적었습니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>1. 수집하거나 기기 밖으로 보내지 않는 정보</h2>
+    <ul>
+      <li><b>소리·음성 원본</b>: 음성 인식은 모두 기기 안에서 실행됩니다(SenseVoice·ReazonSpeech·Whisper.cpp 등 내장 엔진,
+        Silero VAD). 오디오는 서버로 업로드되지 않습니다.</li>
+      <li><b>다른 앱의 화면 내용</b>: 화면 공유 권한은 내부 오디오를 잡기 위한 것이며, 화면 이미지를 저장하거나 전송하지 않습니다.</li>
+      <li><b>계정 정보</b>: LiveSub는 회원가입이 없고, 이름·전화번호·주소를 받지 않습니다.</li>
+      <li><b>자막 내용</b>: 기기에만 남으며, 사용자가 번역을 요청한 경우에만 그 문장이 번역 서비스로 전송됩니다.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>2. 번역 방식에 따라 전송되는 정보</h2>
+    <p>번역 엔진은 설정에서 고를 수 있고, 고른 방식에 따라 전송 범위가 달라집니다.</p>
+    <table>
+      <tr><th>번역 방식</th><th>전송되는 것</th><th>전송 대상</th></tr>
+      <tr>
+        <td><b>온디바이스 (ML Kit)</b><br>완전 오프라인</td>
+        <td>없음</td><td>없음 (기기 안에서 번역)</td>
+      </tr>
+      <tr>
+        <td><b>구글 번역</b> (기본값)</td>
+        <td>인식된 <b>글자</b>만 (직전 문장 1개 포함)</td>
+        <td>Google 번역 서비스</td>
+      </tr>
+      <tr>
+        <td><b>Gemini 문맥 번역</b><br>(API 키 필요)</td>
+        <td>인식된 <b>글자</b>와 최근 대화 3문장, 말투 설정</td>
+        <td>Google Gemini API</td>
+      </tr>
+      <tr>
+        <td><b>OpenAI Whisper 음성인식</b><br>(API 키 필요, 선택)</td>
+        <td>인식할 <b>오디오 조각</b></td>
+        <td>OpenAI API</td>
+      </tr>
+      <tr>
+        <td><b>Gemini 음성인식</b><br>(API 키 필요, 선택)</td>
+        <td>인식할 <b>오디오 조각</b></td>
+        <td>Google Gemini API</td>
+      </tr>
+    </table>
+    <p>기본 설정만 쓰면 <b>글자만</b> 구글 번역으로 갑니다. 오디오를 외부로 보내는 기능
+      (Whisper·Gemini 음성인식)은 사용자가 API 키를 넣고 엔진을 직접 고를 때만 동작합니다.
+      온디바이스 번역을 고르면 인터넷 없이 완전히 동작합니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>3. 광고 (Google AdMob)</h2>
+    <p>LiveSub는 무료로 제공되며 앱 화면에 광고가 표시됩니다.</p>
+    <ul>
+      <li><b>광고 위치</b>: 앱 화면 하단의 배너, 그리고 자막을 켜기 전에 표시되는 전면 광고.
+        <b>다른 앱 위에 뜨는 자막 창에는 광고를 넣지 않습니다.</b></li>
+      <li><b>전면 광고 빈도</b>: 첫 시작은 광고 없이 켜지고, 이후 자막을 3회 켤 때마다 1회,
+        최소 10분 간격으로만 표시됩니다.</li>
+      <li><b>광고 사업자</b>: Google LLC (AdMob). 광고 게재를 위해 <b>광고 ID(AD_ID)</b>, 기기 정보,
+        대략적인 위치(IP 기반), 광고 노출·클릭 기록이 Google에 전달될 수 있습니다.</li>
+      <li>Google의 정보 처리 방식: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">
+        policies.google.com/technologies/partner-sites</a></li>
+      <li>맞춤 광고를 원하지 않으면 기기 설정 <b>설정 → Google → 광고</b>에서 광고 ID를 삭제하거나
+        맞춤 광고를 끌 수 있습니다. (<a href="https://adssettings.google.com" target="_blank" rel="noopener">adssettings.google.com</a>)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>4. 광고 제거 인앱 결제</h2>
+    <ul>
+      <li>상품: <b>광고 제거 (프리미엄)</b>, 상품 ID <code>remove_ads</code>, <b>일회성 4,900원</b>(정기 결제 아님).</li>
+      <li>결제는 <b>Google Play 결제</b>로 처리됩니다. 카드 번호 등 결제 수단 정보는 Google이 처리하며
+        LiveSub와 개발자는 이를 받지도 저장하지도 않습니다.</li>
+      <li>앱은 구매 사실(구매 여부)만 확인해 기기에 저장하고, 그 경우 광고를 표시하지 않습니다.
+        앱을 지웠다 다시 설치해도 ‘구매 복원’으로 되살릴 수 있습니다.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>5. 기기에 저장되는 정보</h2>
+    <ul>
+      <li>설정값: 음성인식 엔진, 번역 방식, 말투, 슬라이더 값, 자막 글자 크기·위치, 구매 여부.</li>
+      <li>API 키(OpenAI·Gemini를 쓸 때만): Android <b>EncryptedSharedPreferences</b>로 기기 안에 암호화해 저장하며,
+        개발자 서버로 보내지 않습니다.</li>
+      <li>음성인식 모델 파일: 앱이 직접 내려받아 기기 내부 저장소에 보관합니다.</li>
+    </ul>
+    <p>앱을 삭제하면 위 정보도 함께 삭제됩니다(광고 제거 구매는 Google 계정에 남아 복원됩니다).</p>
+  </div>
+
+  <div class="card">
+    <h2>6. 앱 권한과 사용 목적</h2>
+    <table>
+      <tr><th>권한</th><th>목적</th></tr>
+      <tr><td>RECORD_AUDIO</td><td>재생 중인 내부 오디오를 받아 적기 위해(화면·오디오 공유는 매번 사용자가 허용)</td></tr>
+      <tr><td>SYSTEM_ALERT_WINDOW</td><td>다른 앱 위에 자막 창을 띄우기 위해</td></tr>
+      <tr><td>FOREGROUND_SERVICE / MEDIA_PROJECTION</td><td>자막이 꺼지지 않고 계속 동작하도록</td></tr>
+      <tr><td>POST_NOTIFICATIONS</td><td>자막 실행 중 알림과 종료 버튼</td></tr>
+      <tr><td>INTERNET, ACCESS_NETWORK_STATE</td><td>모델 내려받기, 번역, 광고</td></tr>
+      <tr><td>AD_ID</td><td>광고 게재(Google AdMob)</td></tr>
+      <tr><td>BILLING</td><td>광고 제거 인앱 결제</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>7. 보관 기간과 이용자의 권리</h2>
+    <ul>
+      <li>개발자는 이용자의 개인정보를 별도 서버에 보관하지 않습니다.</li>
+      <li>기기에 저장된 설정·API 키는 앱 삭제 또는 앱 내 설정 변경으로 언제든 지울 수 있습니다.</li>
+      <li>광고 ID는 기기 설정에서 재설정·삭제할 수 있습니다.</li>
+      <li>광고 제거 구매 내역은 Google Play 계정에서 관리되며, 환불은 Google Play 고객센터를 통해 요청합니다.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>8. 아동의 개인정보</h2>
+    <p>LiveSub는 만 13세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 알면서 수집하지 않습니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>9. 방침의 변경</h2>
+    <p>기능이나 광고·결제 방식이 바뀌면 이 문서를 고치고 시행일과 버전을 함께 표시합니다.
+      중요한 변경은 앱 업데이트 안내에 함께 알립니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>10. 문의</h2>
+    <p>개발자: netgamer (이준호)<br>
+      이메일: <a href="mailto:netgamer@naver.com">netgamer@naver.com</a></p>
+  </div>
+
+  <!-- ───────────────────────── English ───────────────────────── -->
+  <div class="en">
+    <header>
+      <span class="badge">LIVESUB</span>
+      <h1>Privacy Policy</h1>
+      <p class="sub">App: LiveSub (real-time translated subtitles) · Package: <code>com.netgamer.livesub</code><br>
+        Effective: December 12, 2026 · Version 1.3.0</p>
+    </header>
+
+    <div class="card">
+      <p class="lead">LiveSub transcribes the audio playing on your phone <b>on the device</b> and shows it as
+        subtitles. <b>Your audio never leaves the device.</b></p>
+    </div>
+
+    <div class="card">
+      <h2>1. What we never collect or send</h2>
+      <ul>
+        <li><b>Audio / voice recordings</b>: speech recognition runs entirely on the device.</li>
+        <li><b>Screen content</b>: screen-capture permission exists only to capture internal audio; no screen image is stored or sent.</li>
+        <li><b>Account data</b>: there is no sign-up; we do not ask for your name, phone number, or address.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>2. What is sent, depending on the translation mode you choose</h2>
+      <table>
+        <tr><th>Mode</th><th>Sent</th><th>Recipient</th></tr>
+        <tr><td>On-device (ML Kit)</td><td>Nothing</td><td>None</td></tr>
+        <tr><td>Google Translate (default)</td><td>Recognized <b>text</b> only</td><td>Google Translate</td></tr>
+        <tr><td>Gemini context translation (API key)</td><td>Recognized text + last 3 sentences</td><td>Google Gemini API</td></tr>
+        <tr><td>OpenAI Whisper STT (API key)</td><td><b>Audio chunks</b> to transcribe</td><td>OpenAI API</td></tr>
+        <tr><td>Gemini STT (API key)</td><td><b>Audio chunks</b> to transcribe</td><td>Google Gemini API</td></tr>
+      </table>
+      <p>With the default settings only <b>text</b> is sent. Audio is sent only if you enter an API key and
+        explicitly select a cloud speech engine.</p>
+    </div>
+
+    <div class="card">
+      <h2>3. Advertising (Google AdMob)</h2>
+      <ul>
+        <li>Ads appear in the app's own screens only: a banner at the bottom and an interstitial before you
+          start subtitles. <b>No ads are ever placed on the floating subtitle overlay.</b></li>
+        <li>The first start is ad-free; afterwards an interstitial appears at most once every three starts and
+          no more often than every 10 minutes.</li>
+        <li>Google may receive the <b>advertising ID (AD_ID)</b>, device information, approximate location and ad
+          interaction data: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">
+          policies.google.com/technologies/partner-sites</a></li>
+        <li>You can reset or delete your advertising ID and opt out of personalized ads in
+          <b>Settings → Google → Ads</b> (<a href="https://adssettings.google.com" target="_blank" rel="noopener">adssettings.google.com</a>).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>4. Remove-ads in-app purchase</h2>
+      <p>One-time, non-consumable product <code>remove_ads</code> (KRW 4,900). Payment is processed by Google Play;
+        we never see or store your payment details. The app only stores whether the purchase exists, and then
+        shows no ads. Use “Restore purchase” after reinstalling.</p>
+    </div>
+
+    <div class="card">
+      <h2>5. Data stored on your device</h2>
+      <p>Settings (engine, translation mode, tone, sliders, subtitle size and position, purchase flag) and, only if
+        you enter them, API keys (kept in Android EncryptedSharedPreferences). Downloaded speech models stay in
+        app-internal storage. Uninstalling the app deletes all of it.</p>
+    </div>
+
+    <div class="card">
+      <h2>6. Permissions</h2>
+      <p>RECORD_AUDIO (capture internal audio), SYSTEM_ALERT_WINDOW (floating subtitles), FOREGROUND_SERVICE /
+        MEDIA_PROJECTION (keep running), POST_NOTIFICATIONS (running notification), INTERNET / ACCESS_NETWORK_STATE
+        (models, translation, ads), AD_ID (ads), BILLING (remove-ads purchase).</p>
+    </div>
+
+    <div class="card">
+      <h2>7. Retention, children, changes, contact</h2>
+      <p>We keep no personal data on our own servers. LiveSub is not directed to children under 13. When features,
+        ads or billing change, this document is updated with a new effective date.</p>
+      <p>Developer: netgamer (Lee Junho) · <a href="mailto:netgamer@naver.com">netgamer@naver.com</a></p>
+    </div>
+  </div>
+
+  <footer>© 2026 netgamer · LiveSub</footer>
+</div>
+</body>
+</html>
