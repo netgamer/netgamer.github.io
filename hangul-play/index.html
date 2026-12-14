@@ -508,10 +508,11 @@ const pickOf=(q,s)=>{const [c,v,j]=dec(s);return {cho:c,jung:v,jong:j}[q.slot]};
 const SL=['cho','jung','jong'];
 const parts=s=>{const [c,v,j]=dec(s),p=[['k',c],['m',v]];if(j)p.push(['jj',j]);return p};
 const ph1=(slot,x)=>slot==='cho'?(x==='ㅇ'?'':comp(x,'ㅡ')):slot==='jung'?comp('ㅇ',x):comp('ㅇ','ㅡ',x);
-const PH=s=>{const [c,v,j]=dec(s);return [ph1('cho',c),ph1('jung',v),j?ph1('jong',j):''].filter(Boolean)};
+const PH=s=>{const [c,v,j]=dec(s),a=[ph1('cho',c),comp('ㅇ',v)];if(j)a.push(comp('ㅇ',v,j));return a.filter(Boolean)};
+const PHS=s=>{const a=PH(s);return a[a.length-1]===s?a:[...a,s]};
 function build(el,s){
   const ps=parts(s);
-  el.innerHTML=`<span class="bld">${ps.map(([k,x])=>`<span class="p ${k}">${x}</span>`).join('<span class="pl">+</span>')}<span class="fz">${s}</span></span><span class="eqs">${ps.map(([k,x])=>`<span class="${k}">${x}</span>`).join(' + ')} = ${s}</span>`;
+  el.innerHTML=`<span class="bld">${ps.map(([k,x])=>`<span class="p ${k}">${x}</span>`).join('<span class="pl">+</span>')}<span class="fz">${s}</span></span><span class="eqs">${ps.map(([k,x])=>`<span class="${k}">${x}</span>`).join(' + ')} = ${s}<br><small style="font-size:.85em">읽기: ${PHS(s).join(' · ')}</small></span>`;
   const b=el.querySelector('.bld');
   requestAnimationFrame(()=>{const r=b.getBoundingClientRect(),cx=r.left+r.width/2;b.querySelectorAll('.p').forEach(p=>{const q=p.getBoundingClientRect();p.style.setProperty('--tx',(cx-(q.left+q.width/2))+'px')});setTimeout(()=>b.classList.add('go'),300)});
 }
@@ -551,7 +552,7 @@ function tipOf(slot,x){
   if(slot==='cho'){if(x==='ㅎ')return '목에서 하— 바람이 나와요';if(x==='ㅇ')return '첫소리 ㅇ은 소리가 없어요';
     const a='ㅁㅂㅍㅃ'.includes(x)?'입술을 붙였다 떼요. ':'ㄴㄷㅌㄸㄹ'.includes(x)?'혀끝을 윗니 뒤에. ':'ㄱㅋㄲ'.includes(x)?'혀 뒤쪽을 올려요. ':'ㅈㅊㅉ'.includes(x)?'혀를 입천장에 대요. ':'스— 바람이 새요. ';
     return a+('ㅊㅋㅌㅍ'.includes(x)?'바람을 훅! 촛불이 흔들려요':'ㄲㄸㅃㅉㅆ'.includes(x)?'목에 힘을 꽉! 바람은 안 나와요':'바람은 살짝만')}
-  const JT={ㄱ:'윽 하고 막아요',ㄴ:'은, 혀끝을 붙여요',ㄹ:'을, 혀를 살짝 올려요',ㅁ:'음, 입술을 닫아요',ㅂ:'읍, 입술을 닫아요',ㅇ:'응, 입을 벌린 채 코로',ㅅ:'읃 소리 (ㄷ과 소리가 같아요)',ㅈ:'읃 소리 (ㄷ과 소리가 같아요)',ㅊ:'읃 소리 (ㄷ과 소리가 같아요)',ㅌ:'읃 소리',ㄷ:'읃, 혀끝을 붙여요',ㅍ:'읍 소리 (ㅂ과 소리가 같아요)',ㅋ:'윽 소리 (ㄱ과 소리가 같아요)',ㄲ:'윽 소리 (ㄱ과 소리가 같아요)',ㅎ:'읃 소리'};
+  const JT={ㄱ:'아 → 악처럼 목을 막아요',ㄴ:'아 → 안처럼 혀끝을 붙여요',ㄹ:'아 → 알처럼 혀를 살짝 올려요',ㅁ:'아 → 암처럼 입술을 닫아요',ㅂ:'아 → 압처럼 입술을 닫아요',ㅇ:'아 → 앙처럼 코로 울려요',ㅅ:'아 → 앗, ㄷ 받침과 소리가 같아요',ㅈ:'아 → 앚, ㄷ 받침과 소리가 같아요',ㅊ:'아 → 앛, ㄷ 받침과 소리가 같아요',ㅌ:'아 → 앝, ㄷ 받침과 소리가 같아요',ㄷ:'아 → 앋처럼 혀끝을 붙여요',ㅍ:'아 → 앞, ㅂ 받침과 소리가 같아요',ㅋ:'아 → 앜, ㄱ 받침과 소리가 같아요',ㄲ:'아 → 앆, ㄱ 받침과 소리가 같아요',ㅎ:'아 → 앟, ㄷ 받침과 소리가 같아요'};
   if(JT[x])return '받침 '+JT[x];
   const P2={ㄺ:'ㄹ+ㄱ',ㄻ:'ㄹ+ㅁ',ㄼ:'ㄹ+ㅂ',ㄶ:'ㄴ+ㅎ',ㅀ:'ㄹ+ㅎ',ㄵ:'ㄴ+ㅈ',ㄾ:'ㄹ+ㅌ',ㅄ:'ㅂ+ㅅ',ㄳ:'ㄱ+ㅅ',ㄽ:'ㄹ+ㅅ',ㄿ:'ㄹ+ㅍ'}[x];
   return P2?`받침 두 개(${P2})가 함께 있어요`:'';
@@ -760,7 +761,7 @@ function good(x,y){
   R.lock=true;yes();burst(x,y);R.got++;prog();crowdReact('cheer');
   const p=rand(PRAISE),t=R.q.t;$('#card').classList.add('yay');$('#card .ins').textContent=p+' 조각이 합쳐져서…';
   const cw=$('#card .cw');if(cw){build(cw,t);cw.insertAdjacentHTML('beforeend',`<span class="tw" style="font-size:28px">${R.q.b.e} ${R.q.b.w}</span>`)}
-  speak(p,...PH(t),t);
+  speak(p,...PHS(t));
   const me=R;setTimeout(()=>{if(R===me)(R.got>=R.need?clear:nextQ)()},2700);
 }
 function bad(info){R.miss++;no();crowdReact('oops');const c=$('#card');c.classList.remove('shk');void c.offsetWidth;c.classList.add('shk');if(info&&hint(info.s,info.w,info.g))return;setTimeout(speakT,350)}
@@ -834,7 +835,7 @@ const GAMES={
     if(st.s===R.q.slot)recItem(st.s,st.x,ch);
     if(ch===st.x){ck.style.visibility='hidden';this.mood('chew');const box=$(`#eq [data-s="${st.s}"]`);box.textContent=ch;box.classList.add('f');
      R.si++;
-     if(R.si<R.steps.length){yes();speak(ph1(st.s,ch));setTimeout(()=>{if(R===me){this.step();R.lock=false}},450)}
+     if(R.si<R.steps.length){yes();speak(st.s==='jong'?comp('ㅇ',dec(R.q.t)[1],ch):ph1(st.s,ch));setTimeout(()=>{if(R===me){this.step();R.lock=false}},450)}
      else{$('#res').textContent=R.q.t;$('#res').classList.add('f');$('#mbub').textContent=`${R.q.t}! 맛있다!`;setTimeout(()=>this.mood('yum'),600);const [x,y]=ctr($('#res'));good(x,y)}}
     else{this.mood('spit');$('#mbub').textContent='퉤! 이건 아니야~';ck.style.transform='';ck.disabled=true;ck.classList.add('no');bad({s:st.s,w:st.x,g:ch});R.lock=false}
    },450)}
@@ -909,13 +910,13 @@ function learn(){
   g.className='';const l=LV[lt];g.innerHTML=l.items.map((x,i)=>`<button data-i="${i}" class="${SCLS[l.slot]}">${x}</button>`).join('');pickL(0,false);
 }
 function showB(s){const syl=comp(BS.c,BS.v,BS.j);
-  $('#ldet').innerHTML=`<div class="bbig" id="bb"></div>${mouthSVG()}<div class="N">${PH(syl).join(' · ')} → ${syl}</div><button class="btn" id="bplay">♪ 다시 듣기</button>`;
-  build($('#bb'),syl);if(s){demo($('#ldet svg'),syl);speak(...PH(syl),syl)}}
+  $('#ldet').innerHTML=`<div class="bbig" id="bb"></div>${mouthSVG()}<div class="N">${PHS(syl).join(' · ')}</div><button class="btn" id="bplay">♪ 다시 듣기</button>`;
+  build($('#bb'),syl);if(s){demo($('#ldet svg'),syl);speak(...PHS(syl))}}
 function pickL(i,s){const l=LV[lt],x=l.items[i],b=BANK[lt].find(b=>b.item===x);
   const ex=l.slot==='cho'?comp(x,'ㅏ'):l.slot==='jung'?comp('ㅇ',x):b.s;
   [...$('#lgrid').children].forEach((el,j)=>el.classList.toggle('on',j===i));
   $('#ldet').innerHTML=`<div class="L ${SCLS[l.slot]}">${x}</div><div class="N">${l.slot==='jong'?'받침 ':''}${nameOf(x)}</div><p style="margin:0">${tipOf(l.slot,x)}</p>${mouthSVG()}<div class="bbig" id="bb"></div><div class="W">${b.e} ${b.w}</div>`;
-  build($('#bb'),ex);if(s){demo($('#ldet svg'),ex);speak(nameOf(x),...PH(ex),ex,b.w)}}
+  build($('#bb'),ex);if(s){demo($('#ldet svg'),ex);speak(nameOf(x),...PHS(ex),b.w)}}
 $('#toLearn').addEventListener('click',()=>{lt=-1;show('learn');learn()});
 $('#ltabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){lt=+t.dataset.t;learn()}});
 $('#lgrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.b){BS[b.dataset.b]=b.dataset.x;learn();showB(true);return}pickL(+b.dataset.i,true)});
@@ -947,7 +948,7 @@ function storyDone(){
   tone([523,659,784,1047],.13);speak(up?`레벨 업! 삐약이가 ${FORMS[P.lv-1].n}로 변신했어요!`:'동화를 다 읽었어요! 정말 잘했어요!');
 }
 $('#stBody').addEventListener('click',e=>{
-  const sy=e.target.closest('.sy');if(sy){document.querySelectorAll('.sy.on').forEach(x=>x.classList.remove('on'));sy.classList.add('on');const s2=sy.dataset.s;build($('#spop'),s2);speak(...PH(s2),s2);return}
+  const sy=e.target.closest('.sy');if(sy){document.querySelectorAll('.sy.on').forEach(x=>x.classList.remove('on'));sy.classList.add('on');const s2=sy.dataset.s;build($('#spop'),s2);speak(...PHS(s2));return}
   const id=e.target.id;
   if(id==='sread')speak(STORIES[SR.L].p[SR.i][1].replace(/["…]/g,''));
   else if(id==='snext'){if(SR.i<STORIES[SR.L].p.length-1){SR.i++;storyPage()}else storyDone()}
