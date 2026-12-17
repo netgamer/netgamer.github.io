@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI에게 유튜브 채널 맡기기</title>
+<meta name="claude:search" content="블로그 글: Claude가 기획·대본·검수를 하고 PC의 Blender, Remotion, 크롬 확장 프로그램이 진행자 고양이 캐릭터, 3D 장면, 썸네일, 업로드와 예약 공개까지 처리하는 유튜브 영상 자동 제작 파이프라인 제작기. 노란색과 검은색 썸네일 스타일의 사진 많은 제작 일지이며, 김치냉장고 화재 영상과 보일러 화재 영상 두 편의 제작 과정과 시행착오, 단계마다 사용자가 내린 명령과 실제 프롬프트를 테두리 상자로 담았다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#111111,#f1f1f1);--soft:light-dark(#5b5b5b,#b5b5b5);--y:#ffd21f;--yd:light-dark(#fff6c7,#2a2410);--line:light-dark(#e6e6e6,#2c2c2c);--red:#e8341c;--card:light-dark(#f6f6f4,#1b1b1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:18px}
+h3{font-size:22px;margin:34px 0 10px}
+p{margin:0 0 16px}
+img{max-width:100%;display:block;border-radius:10px}
+figure{margin:22px 0}figcaption{font-size:14px;color:var(--soft);margin-top:8px;line-height:1.5}
+.w{max-width:860px;margin:0 auto;padding:0 max(18px,4vw)}
+.wide{max-width:1180px;margin:0 auto;padding:0 max(18px,4vw)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+code{font-size:.88em;background:var(--card);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}
+mark{background:var(--y);color:#111;padding:0 4px;border-radius:3px}
+.g2,.g3,.g4{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:640px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.g2 figure,.g3 figure,.g4 figure{margin:0}
+.cmd{border:2.5px solid var(--ink);border-radius:12px;padding:16px 18px 14px;margin:22px 0;background:var(--bg)}
+.cmd>b{display:inline-block;background:var(--y);color:#111;font-size:13px;padding:1px 10px;border-radius:20px;margin-bottom:8px}
+.cmd p{margin:6px 0;font-size:16px;line-height:1.6}.cmd p::before{content:"› ";font-weight:900;color:var(--soft)}
+.cmd .r{font-size:14px;color:var(--soft);margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
+.cmd pre{white-space:pre-wrap;font-size:14px;line-height:1.55;background:var(--card);padding:12px 14px;border-radius:8px;margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--y);color:#111;padding:48px 0 40px}
+.top .kick{font-weight:700;font-size:15px;margin-bottom:12px}
+.top h1{font-size:clamp(36px,6vw,64px);max-width:15ch}
+.top .lead{font-size:clamp(17px,2vw,20px);max-width:44ch;margin:18px 0 26px}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mosaic img{border-radius:8px;box-shadow:0 2px 0 #0002}
+@media(max-width:640px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:28px}
+.figs div{background:#111;color:#fff;border-radius:10px;padding:14px 16px}
+.figs b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:32px;color:var(--y);line-height:1.1}
+.figs span{font-size:14px;line-height:1.4;display:block;margin-top:4px}
+@media(max-width:640px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:18px;padding:12px max(18px,4vw);max-width:1180px;margin:0 auto;white-space:nowrap}
+nav.toc a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:700}
+nav.toc a:hover{text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:3px}
+</style>
+<header class="top">
+  <div class="wide">
+    <div class="kick">WZD Pick 제작 일지 · 2026년 12월</div>
+    <h1>AI에게 유튜브 채널을 통째로 맡겨 봤다</h1>
+    <p class="lead">기획·대본·검수는 Claude가, 3D·썸네일·업로드·예약은 내 PC가. 11월 25일부터 12월 17일까지 23일. 처음 2주는 영상을 한 편씩 손으로 만들며 스타일과 진행자를 다듬었고, 남은 열흘은 그걸 공장으로 바꿔 매일 새벽 한 편씩 만들어 저녁 7시에 공개 예약하는 데까지 왔다.</p>
+    <div class="mosaic">
+      <img src="img/k_thumb_A.jpg" alt="김치냉장고 썸네일: 한밤중 15층 범인은 집 안에">
+      <img src="img/k_thumb_B.jpg" alt="김치냉장고 썸네일: 리콜 6년째 또 불났다">
+      <img src="img/b_thumb_A.jpg" alt="보일러 썸네일: 보일러 불 가스 아님">
+      <img src="img/b_thumb_B.jpg" alt="보일러 썸네일: 범인은 전기 2% 44%">
+    </div>
+    <div class="figs">
+      <div><b>23일</b><span>11/25 ~ 12/17, 그중 실제 작업한 날 16일</span></div>
+      <div><b>11편</b><span>그동안 만든 본편 (손으로 9편, 자동으로 2편)</span></div>
+      <div><b>1시간 30분</b><span>2편(보일러) 폴더 생성부터 Shorts까지</span></div>
+      <div><b>00:42</b><span>매일 자동 제작 시작 → 19:00 공개</span></div>
+    </div>
+  </div>
+</header>
+<nav class="toc"><div class="scroll">
+  <a href="#overview">전체 흐름</a><a href="#topic">주제 선정</a><a href="#3d">3D</a><a href="#thumb">썸네일</a><a href="#wizzy">캐릭터</a><a href="#auto">업로드·예약 자동화</a><a href="#plan">제작 방식</a><a href="#now">지금</a>
+</div></nav>
+
+<style>
+.tl{display:grid;gap:0;margin:22px 0;border-left:4px solid var(--y);padding-left:0}
+.tl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:12px 0 12px 18px;position:relative}
+.tl div::before{content:"";position:absolute;left:-10px;top:19px;width:16px;height:16px;border-radius:50%;background:var(--y);border:3px solid var(--bg)}
+.tl div.off{opacity:.55}.tl div.off::before{background:var(--line)}
+.tl b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:20px;line-height:1.3}
+.tl p{margin:0;font-size:16px}
+@media(max-width:560px){.tl div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<style>
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:24px 0}
+.flow div{background:var(--card);border-radius:10px;padding:14px;border-top:5px solid var(--y)}
+.flow b{display:block;font-size:15px}.flow span{font-size:14px;color:var(--soft);line-height:1.45;display:block;margin-top:4px}
+.flow .ai{border-top-color:#111}
+:root[data-theme=dark] .flow .ai{border-top-color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .flow .ai{border-top-color:#fff}}
+@media(max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+.ba figure{margin:0;position:relative}
+.ba .tag{position:absolute;left:10px;top:10px;background:#111;color:#fff;font-size:13px;font-weight:700;padding:2px 10px;border-radius:20px}
+.ba .tag.new{background:var(--y);color:#111}
+.quote{background:var(--yd);border-radius:10px;padding:16px 20px;margin:20px 0;font-size:17px}
+.quote small{display:block;color:var(--soft);font-size:14px;margin-top:6px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.nums div{border-left:5px solid var(--y);padding:4px 0 4px 14px}
+.nums b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(28px,4vw,40px);display:block;line-height:1.1}
+.nums span{font-size:14px;color:var(--soft);line-height:1.4;display:block}
+@media(max-width:560px){.nums{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.bugs{display:grid;gap:12px;margin:20px 0}
+.bugs div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;background:var(--card);border-radius:10px;padding:16px}
+.bugs b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:20px;line-height:1.2}
+.bugs p{margin:0;font-size:16px}
+@media(max-width:560px){.bugs div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.day{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:22px 0}
+.day div{background:#111;color:#fff;border-radius:10px;padding:14px}
+.day b{display:block;color:var(--y);font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:24px}
+.day span{font-size:14px;line-height:1.45;display:block;margin-top:4px}
+@media(max-width:640px){.day{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>.step{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start;margin:22px 0}.step figure{margin:0;position:relative}.step .cmd{margin:0}@media(max-width:700px){.step{grid-template-columns:minmax(0,1fr)}}</style>
+<section id="overview"><div class="w">
+  <h2>처음 목표, 그리고 무엇을 붙여 왔나</h2>
+  <p>시작은 단순했다. 제품을 사서 찍지 않고, <b>우리 집 물건에 숨은 공식 숫자</b>로 설명 영상을 만들자. 대본도 영상도 Claude에게 맡기면 되지 않을까. 그런데 만들다 보니 한 가지씩 모자랐고, 모자랄 때마다 도구를 하나씩 붙였다.</p>
+  <div class="flow">
+    <div class="ai"><b>목표</b><span>촬영 없이, 공식 숫자로 만드는 설명 영상. 대본·영상은 Claude</span></div>
+    <div><b>그림이 필요하다</b><span>Claude가 그린 그림은 밋밋했다 → ChatGPT 이미지 연결</span></div>
+    <div><b>3D가 약하다</b><span>코드로 쌓은 도형은 못 쓸 수준 → Blender MCP + 3D 에셋 연결</span></div>
+    <div><b>토큰이 너무 든다</b><span>매번 대화로 렌더·확인 → 내 PC를 제작 공장으로</span></div>
+    <div><b>올리는 것도 일이다</b><span>업로드·예약을 손으로 → 크롬 확장으로 자동화, 매일 새벽 한 편</span></div>
+  </div>
+  <p>아래는 그 과정을 주제 선정, 3D, 썸네일, 캐릭터, 업로드·예약 자동화, 제작 방식 순으로 정리한 것이다. 각 부분은 "처음엔 이랬다 → 이렇게 바꿨다" 순서로 썼다.</p>
+  <h3>23일 기록 · 1막: 손으로 한 편씩 (11월 25일 ~ 12월 7일)</h3>
+  <div class="tl">
+    <div><b>11월 25일 (수)</b><p>첫 데이터 설명 영상 '보일러 외출모드'. 다음 날 '전기요 vs 온수매트'.</p></div>
+    <div><b>11월 27일 (금)</b><p>가습기 영상. ChatGPT 삽화 50여 장을 하나씩 받아 붙였다.</p></div>
+    <div><b>11월 28일 (토)~29일</b><p>가습기살균제 사건 영상. 하루 사이에 v1부터 v5까지, 썸네일만 11안.</p></div>
+    <div><b>11월 30일 (월)</b><p>김장 비용 영상. 사진 삽화 버전을 버리고 3D 인포그래픽으로 v4까지.</p></div>
+    <div><b>12월 1일 (화)~2일</b><p>케이크 가격 영상과 Shorts 3편. 진행자 위지가 이때 태어났다(아래 '캐릭터' 참고).</p></div>
+    <div><b>12월 3일 (목)~4일</b><p>일산화탄소 사건, 비행기 보조배터리 화재 영상. 보조배터리 Shorts는 조회수 1천을 넘겼다.</p></div>
+    <div class="off"><b>12월 5~6일</b><p>쉬어 감.</p></div>
+    <div><b>12월 7일 (월)</b><p>뽁뽁이 영상의 3D 시험 렌더. "매번 토큰을 너무 많이 쓴다", 자동화를 결심.</p></div>
+  </div>
+  <h3>2막: 공장으로 (12월 8일 ~ 12월 17일)</h3>
+  <div class="tl">
+    <div><b>12월 8일 (화)</b><p>D:\studio 공장 시작. 영상 엔진과 위지 캐릭터를 옮겨 오고, ChatGPT·YouTube Studio를 잇는 크롬 확장 첫 버전과 대기열 서버를 만들었다. 매주 월요일 주제 후보를 올리는 작업도 이날 걸었다.</p></div>
+    <div><b>12월 9일 (수)</b><p>1편 김치냉장고를 하루에 끝냈다. 09:34 폴더 생성 → 09:40 썸네일 → 3D가 "못 쓸 정도"라는 지적 → 11:26 기판 다시 만들기 → 13:16 검수 시트 → 15:34 업로드 → 17:00 Shorts. Shorts 자동 생성기도 이날 만들었다.</p></div>
+    <div><b>12월 10일 (목)</b><p>김치냉장고 본편이 저녁 7시에 예약대로 공개되고, 썸네일 A/B 테스트가 시작됐다.</p></div>
+    <div><b>12월 11일 (금)</b><p>2편 보일러. 16:26 폴더 생성 → 16:29 썸네일 → 17:15 보일러실 3D 장면 → 17:48 검수 시트 → 17:55 Shorts. 1시간 30분 만에 본편과 Shorts를 비공개로 올렸다.</p></div>
+    <div class="off"><b>12월 12~15일</b><p>쉬어 감. 월요일(14일)엔 주제 후보만 자동으로 올라왔다.</p></div>
+    <div><b>12월 16일 (수)</b><p>"매일 오전 1시에 자동으로" 작업. 예약 기능과 매일 작업 규칙(DAILY.md)을 만들고, 새벽 예약 작업을 걸었다.</p></div>
+    <div><b>12월 17일 (목)</b><p>예약 실전 테스트에서 버그 세 개를 잡고, 보일러 본편 13:00·Shorts 13:30·14:30 공개. 다른 계정용 설정 가이드와 이 글을 썼다.</p></div>
+  </div>
+</div></section>
+
+<section id="topic"><div class="w">
+  <h2>주제 선정: "뻔한 주제"에서 "답을 못 맞히는 주제"로</h2>
+  <p>WZD Pick은 구독자 4,173명인데 최근 영상 조회수는 7회에서 323회 사이였다. 수익 창출 조건 중 구독자는 넘었지만 시청 시간은 4,000시간 중 <mark>9시간</mark>뿐이었다. 제휴 수익도 없었다.</p>
+  <p>잘된 영상들의 공통점은 하나였다. 제목만 보고는 답을 짐작할 수 없는, 상식을 뒤집는 숫자가 있었다("같은 히터인데 2.4배", "55만 원 vs 4,900원"). 반대로 안 된 영상은 제목에서 이미 답이 보였다. 그래서 방향을 바꿨다.</p>
+  <div class="cmd"><b>내가 한 명령</b>
+    <p>근데 지금 유투브에 있는것들 좀 뻔한것들 밖에 없지 않아? 클릭률이 안나오는게 좀 뻔해서 그런게 아니냐는거지. 궁금해 할것 같지 않은것들</p>
+    <p>좀 성과가 없으니까 새로 채널을 시작하는게 좋지 않을까</p>
+    <p>아니야 제휴 수익도 없었어. 이제 조회수만 많이 나올수있는 방향으로 가보자</p>
+    <p>옛날영상 비공개로 해줘</p>
+    <div class="r">→ 채널 성과 분석, 새 채널 대신 기존 채널 유지 결정, 주제 규칙 정리, 옛 Shorts 87개 비공개</div>
+  </div>
+  <ul>
+    <li>목표는 <b>조회수 하나</b>. 쇼핑 태그·제휴 각도는 버린다.</li>
+    <li>새 채널을 만들지 않고 WZD Pick을 키운다. 구독자 4천 명은 그대로 자산이다.</li>
+    <li>채널 성격과 안 맞는 2025.10~2026.01 상품 Shorts 87개는 비공개로 돌렸다.</li>
+    <li>주제 규칙: "제목만 보고 예상하는 답"과 "실제 답"을 적어 보고, 같으면 버린다. 공식 숫자(정부·소방·소비자원·판결)나 최근 실제 사건이 있어야 한다.</li>
+  </ul>
+  <h3>바꾼 뒤의 주제 두 편</h3>
+  <p>새 규칙으로 고른 첫 주제가 김치냉장고와 보일러다. 둘 다 제목만 보고는 답을 짐작하기 어렵고, 공식 발표 숫자가 있다.</p>
+  <p><b>김치냉장고 · 리콜 6년째인데 또 불났다</b></p>
+  <div class="nums">
+    <div><b>278만 대</b><span>리콜 대상: 2005년 9월 이전 뚜껑형 412개 모델</span></div>
+    <div><b>659건</b><span>리콜 시작(2020.12) 뒤 2024년까지 화재</span></div>
+    <div><b>69.3%</b><span>659건 중 60대 이상 가구 (457건)</span></div>
+  </div>
+  <p style="font-size:14px;color:var(--soft)">출처: 산업통상자원부 보도자료 2025.1.24</p>
+  <p><b>보일러 · 보일러 불, 가스가 아니었다</b></p>
+  <p>보일러에 불이 났다고 하면 다들 가스부터 떠올린다. 공식 통계는 정반대였다.</p>
+  <div class="nums">
+    <div><b>790건</b><span>가정용 보일러 화재, 2021~2025년</span></div>
+    <div><b>14건 (2%)</b><span>그중 가스누출이 원인인 화재</span></div>
+    <div><b>44%</b><span>1위 원인: 전기적 요인 (351건)</span></div>
+  </div>
+  <p style="font-size:14px;color:var(--soft)">출처: 행정안전부 보도자료 2026.10.30 (국가화재정보시스템)</p>
+  <div class="cmd"><b>내가 한 명령</b>
+    <p>유투브 기획같은거 전문적으로 하는 스킬같은거 좀 찾아봐 → 1번만 해보자</p>
+    <p>다음영상 만들어보자</p>
+    <div class="r">→ 월요일 주제 후보에서 '보일러 불, 가스가 아니었다' 선정, 기획 문서 작성 후 제작</div>
+  </div>
+  <p>주제 후보는 이제 매주 월요일 자동으로 올라온다. 후보마다 "제목만 보고 예상하는 답 vs 실제 답", 7개 항목 점수표, 근거 링크가 붙는다.</p>
+</div></section>
+
+<section id="3d"><div class="w">
+  <h2>3D: 코드로 쌓은 도형에서 진짜 같은 장면으로</h2>
+
+
+
+  <p><b>1단계 · Claude 혼자 만든 v1</b></p>
+  <div class="step">
+    <figure><span class="tag" style="position:absolute;left:10px;top:10px;background:#111;color:#fff;font-size:13px;font-weight:700;padding:2px 10px;border-radius:20px">v1</span><img src="img/k_pcb_v1.jpg" alt="v1 기판: 초록 판 위에 회색 네모와 하늘색 원기둥"><figcaption>v1 기판. 초록 판, 회색 네모, 하늘색 원기둥.</figcaption></figure>
+    <div class="cmd"><b>이때 프롬프트</b>
+      <p>기획부터 썸네일 블랜더 검수 업로드 까지 한번에 가보자</p>
+      <div class="r">→ 3D는 전부 Claude에게 맡겼다. Claude가 Blender MCP로 Python 코드를 보내 상자·원기둥·판을 하나씩 만들고 색을 칠했다. 외부 모델은 하나도 없었고, 장면은 모두 멈춘 사진 한 장이었다.</div>
+    </div>
+  </div>
+  <p>나온 결과는 "기판처럼 보이게 늘어놓은 도형"이었다. 실제 기판이 어떻게 생겼는지 모르는 사람에게는 아무 뜻이 없다. 멀티탭은 높이 계산이 틀려 바닥 아래로 반쯤 묻혔다. AI 혼자 머릿속 도형으로만 사물을 만들면 여기서 멈춘다.</p>
+  <div class="cmd"><b>내가 한 지적</b>
+    <p>검수 제대로 한거 맞아? 전체적으로 블랜더로 만든 3D가 애니메이션이 하나도 없어. 진짜 모든 블랜더로 만든 것들의 3D모델링들이 하나같이 퀄리티가 너무 떨어져서 못쓸정도야</p>
+    <p>기판위에있는 네모가 뭔지 모르겠어. 콘센트가 왜 땅에 박혀있어?</p>
+    <p>(선택) Poly Haven 켜기 · 모든 3D 장면을 클립으로</p>
+    <p>polypizza까지 해서 두개 다 넣었어 (Sketchfab·Poly Pizza API 키 연결)</p>
+  </div>
+
+  <p><b>2단계 · 무엇을 바꿔서 v3가 됐나</b></p>
+  <div class="step">
+    <figure><span class="tag new" style="position:absolute;left:10px;top:10px;background:var(--y);color:#111;font-size:13px;font-weight:700;padding:2px 10px;border-radius:20px">v3</span><img src="img/k_pcb_v3.jpg" alt="v3 기판: 칩, 콘덴서, 방열판과 팬이 달린 실제 같은 회로기판"><figcaption>v3 기판. 칩·콘덴서·방열판·팬까지 실제 기판 그대로.</figcaption></figure>
+    <div class="cmd"><b>개선한 점</b>
+      <p><b>만들지 않고 가져왔다.</b> 기판은 Poly Haven의 실제 회로기판 모델(CC0)을 불러왔다. 사람이 만든 모델이라 디테일이 처음부터 다르다.</p>
+      <p><b>재질과 조명도 진짜로.</b> Poly Haven의 재질과 HDRI 조명을 입혀 플라스틱·금속·먼지 느낌을 살렸다.</p>
+      <p><b>Claude는 '주인공'만 만들었다.</b> 마땅한 모델이 없는 릴레이는 Claude가 만들되, 파란 몸체에 "RELAY / DC 12V"를 새겨 한눈에 읽히게 했다.</p>
+      <p><b>멈춘 사진을 5초 클립으로.</b> 카메라가 천천히 다가가고, 기판 아래 불꽃이 지직거리며 켜진다.</p>
+    </div>
+  </div>
+  <div class="ba">
+    <figure><span class="tag">v1</span><img src="img/k_tap_v1.jpg" alt="v1 멀티탭: 바닥에 묻힌 듯한 콘센트"><figcaption>v1 멀티탭: 코드로 만든 납작한 상자가 바닥에 묻혔다.</figcaption></figure>
+    <figure><span class="tag new">v3</span><img src="img/k_tap_v3.jpg" alt="v3 멀티탭: 바닥 위에 놓인 멀티탭과 플러그"><figcaption>v3 멀티탭: Sketchfab 멀티탭·플러그 모델(CC BY 4.0)을 바닥 위에 놓고 전선을 다시 연결.</figcaption></figure>
+  </div>
+  <p>마지막으로 규칙 하나를 더했다. 본 렌더 전에 카메라마다 작은 시험 렌더를 뽑아 Claude가 직접 보고 고친다. 반 크기 물체, 바닥에 묻힌 물건, 너무 가까운 카메라, 뿌연 조명 같은 실수는 목록으로 만들어 매일 작업 규칙(DAILY.md)에 넣었다. 3D 모델 제작자는 영상 설명란에 표기했다.</p>
+  <div class="g3" style="margin-top:12px">
+    <figure><img src="img/k_front.jpg" alt="뚜껑형 김치냉장고 3D"><figcaption>뚜껑형 김치냉장고</figcaption></figure>
+    <figure><img src="img/k_arc.jpg" alt="RELAY 부품 클로즈업과 불꽃"><figcaption>릴레이 트래킹 장면</figcaption></figure>
+    <figure><img src="img/k_fire.jpg" alt="밤 아파트 15층 화재 3D"><figcaption>오프닝: 한밤중 15층</figcaption></figure>
+  </div>
+  <h3>Blender MCP와 3D 라이브러리</h3>
+  <p>Blender에 MCP 애드온을 깔면 Claude가 Python 코드를 직접 실행할 수 있다. 모델링뿐 아니라 PC에서 렌더·음성 생성 같은 긴 명령을 백그라운드로 띄우는 통로로도 쓴다. Sketchfab·Poly Pizza 키를 넣어 모델 검색도 붙였다.</p>
+  <figure><img src="img/blender_mcp.jpg" alt="Blender 화면과 MCP for Blender 패널, localhost:9876 연결 상태"><figcaption>오른쪽 MCP for Blender 패널이 localhost:9876에 연결된 상태. 가운데는 김치냉장고 주방 장면과 카메라들.</figcaption></figure>
+  <div class="cmd"><b>내가 한 명령</b>
+    <p>블랜더 어디에 넣는데? api 토큰 받았어</p>
+    <p>polypizza까지 해서 두개 다 넣었어. 근데 블랜더가 멈춘것 같아. 지금 작업하는거 맞아? mcp연결이 안되어있는것 같은데?</p>
+    <p>리스타트하라는데? 저장해?</p>
+    <div class="r">→ Sketchfab·Poly Pizza 키를 애드온에 연결, Blender 재시작 후 MCP 재연결. 키가 .blend 파일에 저장되므로 이 파일은 남에게 주지 않기</div>
+  </div>
+  <p>만든 장면은 <code>blender\library</code>에 .blend로 모으고, 카메라와 컬렉션 설명을 <code>catalog.json</code>에 적어 둔다. 다음 영상은 이걸 먼저 읽고 재사용한다. 주방(김치냉장고)과 보일러실이 지금 라이브러리의 두 장면이다.</p>
+  <p>배운 점 하나. Blender 안에서 오래 걸리는 명령을 기다리면 Blender가 멈추고 연결이 끊긴다. 긴 작업은 항상 <code>Popen</code>으로 띄워 로그 파일에 쓰게 하고, 기다림은 한 번에 150초 이하로 나눈다.</p>
+  <h3>그다음 영상: 보일러실</h3>
+  <p>라이브러리에 보일러 장면이 없어서 새로 만들었다. 타일 벽 보일러실, 벽걸이 보일러(앞판·온도 표시·배관), 배기통, 콘센트와 플러그, 앞판을 연 내부(열교환기·버너·팬·펌프·기판), 그리고 접촉 불량을 보여 주는 주황색 발열 효과.</p>
+  <p>여기서도 실수가 있었다. 큐브 크기를 잘못 계산해 모든 물체가 반 크기로 나왔고, 밝은 HDRI 때문에 화면이 뿌옇게 떴다. 플러그 장면은 카메라가 너무 붙어서 무엇인지 알아보기 어려웠다. 모두 고친 뒤 이 실수들은 매일 작업 규칙(DAILY.md)에 적어 두었다.</p>
+  <div class="g3">
+    <figure><img src="img/b_room.jpg" alt="보일러실 전경 3D"><figcaption>보일러실 전경</figcaption></figure>
+    <figure><img src="img/b_front.jpg" alt="보일러 앞판 45°C 표시"><figcaption>앞판 표시창</figcaption></figure>
+    <figure><img src="img/b_duct.jpg" alt="배기통 연결부"><figcaption>배기통 이음부</figcaption></figure>
+    <figure><img src="img/b_plug.jpg" alt="먼지 쌓인 콘센트와 플러그"><figcaption>먼지 쌓인 플러그</figcaption></figure>
+    <figure><img src="img/b_glow.jpg" alt="플러그 접촉부가 주황색으로 달아오른 장면"><figcaption>접촉 불량 발열</figcaption></figure>
+    <figure><img src="img/b_open.jpg" alt="보일러 내부 배선과 기판"><figcaption>앞판을 연 내부</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="thumb"><div class="w">
+  <h2>썸네일: 글자판에서 위지, 그리고 A/B 테스트까지</h2>
+  <p>썸네일도 처음부터 지금 모습이 아니었다. 2주 동안 네 번 방식이 바뀌었다.</p>
+
+  <p><b>1단계 · Claude가 직접 만든 썸네일 (11월 말)</b></p>
+  <div class="g3">
+    <figure><img src="img/t1_hd.jpg" alt="가습기살균제 썸네일: 어두운 배경에 95만 명 큰 글자"><figcaption>가습기살균제 (11/29). 사진 위에 코드로 글자를 얹었다.</figcaption></figure>
+    <figure><img src="img/t1_kj.jpg" alt="김장 썸네일: 김장 사진 위 34만 vs 77만"><figcaption>김장 A안 (11/30). 숫자는 크지만 그림은 평범한 사진.</figcaption></figure>
+    <figure><img src="img/t1_kj3d.jpg" alt="김장 3D 썸네일: 장난감 같은 3D 인형과 2.27배 글자"><figcaption>김장 3D판 (11/30). Claude가 만든 3D 렌더를 그대로 썼다.</figcaption></figure>
+  </div>
+  <div class="cmd"><b>이때 방식</b>
+    <p>Claude가 이미지와 글자를 코드로 합성. 배경은 사진이나 직접 렌더한 3D, 그 위에 큰 숫자와 문장.</p>
+    <div class="r">→ 정보는 정확했지만 "궁금해서 누르고 싶은" 그림이 없었다. 글자판에 가까웠고, 3D판은 장난감처럼 보였다.</div>
+  </div>
+
+  <p><b>2단계 · 그림은 ChatGPT에게 (11월 30일 밤)</b></p>
+  <div class="step">
+    <figure><img src="img/t2_kjgpt.jpg" alt="ChatGPT가 그린 김장 썸네일: 배추가 날아다니는 장면과 2.27배 비싼데"></figure>
+    <div class="cmd"><b>바꾼 점</b>
+      <p>Claude는 프롬프트만 쓰고, 그림과 글자는 ChatGPT가 한 장으로 그린다.</p>
+      <p>장면·표정·색이 한꺼번에 살아났다. 같은 "2.27배"인데 1단계 3D판과 비교하면 차이가 크다.</p>
+    </div>
+  </div>
+
+  <p><b>3단계 · 위지가 들어갔다 (12월 2일~)</b></p>
+  <div class="g3">
+    <figure><img src="img/t3_cake.jpg" alt="케이크 썸네일: 55만 원 케이크와 놀란 하얀 고양이"><figcaption>케이크 (12/2). 위지가 처음 등장한 썸네일.</figcaption></figure>
+    <figure><img src="img/t3_co.jpg" alt="일산화탄소 썸네일: 우는 고양이와 보이지 않는 범인"><figcaption>일산화탄소 (12/3)</figcaption></figure>
+    <figure><img src="img/t3_bat.jpg" alt="보조배터리 썸네일: 비행기 화재와 우는 고양이"><figcaption>보조배터리 (12/4). Shorts 조회수 1천 돌파.</figcaption></figure>
+  </div>
+  <div class="cmd"><b>바꾼 점</b>
+    <p>영상 속 진행자 위지를 썸네일에도 넣었다. 놀람·울음 같은 고양이 표정이 감정을 대신 말해 준다.</p>
+    <p>매번 같은 고양이가 나오도록 위지 기준 이미지를 ChatGPT에 함께 넣고, 생김새를 프롬프트에 고정해 적는다.</p>
+    <div class="r">→ 썸네일과 영상 첫 장면이 같은 캐릭터로 이어진다. 채널을 처음 보는 사람도 "그 고양이 채널"로 기억할 수 있다.</div>
+  </div>
+
+  <p><b>4단계 · 자동으로 6안, 그리고 A/B 테스트 (12월 9일)</b></p>
+  <div class="cmd"><b>내가 한 명령</b>
+    <p>썸네일을 이제 잘 만들어보자</p>
+    <p>a/b 테스트로 올리자</p>
+    <p>그럼 예약으로 올려보자 → 내일 12/10(목) 저녁 7시</p>
+  </div>
+  <p>이제 손으로 ChatGPT에 붙여 넣지 않는다. 크롬 확장이 프롬프트와 위지 기준 이미지를 ChatGPT에 넣고, 완성된 그림을 받아 PC에 저장한다. 김치냉장고 편은 이렇게 6안을 뽑고, 그중 3안을 YouTube의 썸네일 A/B 테스트에 걸었다. 테스트는 영상이 공개된 뒤에야 돌아가서, 12월 10일 저녁 7시 예약 공개와 함께 시작했다. 어떤 그림이 더 많이 눌리는지는 이제 감이 아니라 YouTube가 알려 준다.</p>
+  <div class="g2">
+    <figure><img src="img/k_thumb_D.jpg" alt="썸네일 D: 이 모양이면 지금 확인"><figcaption>D: "이 모양이면 지금 확인!"</figcaption></figure>
+    <figure><img src="img/k_thumb_F.jpg" alt="썸네일 F: 부모님 댁 이거?"><figcaption>F: "부모님 댁 이거?"</figcaption></figure>
+  </div>
+  <p>중간에 사고도 있었다. 확장이 ChatGPT 화면 옆 목록의 <b>예전 이미지</b>를 집어 와서, 김치냉장고 썸네일 자리에 지난 영상(뽁뽁이)의 썸네일이 들어왔다. 프롬프트를 넣은 뒤 새로 생긴 대화 칸의 이미지만 고르도록 고쳤다.</p>
+  <figure><img src="img/k_bad_F.jpg" alt="잘못 들어온 뽁뽁이 썸네일"><figcaption>F 자리에 들어온 엉뚱한 이미지 (확장 1.13에서 수정)</figcaption></figure>
+  <h3>지금의 썸네일: 보일러 편</h3>
+  <p>보일러 편부터는 Claude가 쓴 프롬프트를 크롬 확장이 ChatGPT에 넣고 3안을 받아 온다.</p>
+  <div class="cmd"><b>Claude가 ChatGPT에 보낸 썸네일 프롬프트 (A안, 일부)</b>
+    <pre>16:9 YouTube thumbnail. Bold clean flat illustration with thick smooth black outlines, readable on a small phone screen. Mascot: a cute round white cat with pink cheeks, same character style as the attached reference image. The boiler is a typical Korean wall-mounted gas boiler … No brand, no logo, no real people.
+Scene: dim Korean veranda utility room at night. The wall outlet where the boiler plug is inserted glows orange-red with small flames and sparks. A big yellow gas-flame icon near the pipes is crossed out with a huge thick red X. The white cat on the right is shocked.
+Headline top-left in two lines: "보일러 불" (white) and "가스 아님!" (black text on a yellow highlight box).</pre>
+  </div>
+  <div class="g3">
+    <figure><img src="img/b_thumb_A.jpg" alt="썸네일 A"><figcaption>A: "보일러 불 가스 아님!"</figcaption></figure>
+    <figure><img src="img/b_thumb_B.jpg" alt="썸네일 B"><figcaption>B: "범인은 전기 2% 44%"</figcaption></figure>
+    <figure><img src="img/b_thumb_C.jpg" alt="썸네일 C"><figcaption>C: "보일러 불 여기서 시작"</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="wizzy"><div class="w">
+  <h2>캐릭터: 코드 고양이에서 ChatGPT로, 다시 코드로</h2>
+  <div class="cmd"><b>내가 정한 조건 (요약)</b>
+    <p>처음엔 마법사 저금통이었다가 고양이로 바꿈. 먼작귀처럼 말랑한 손그림 느낌의 하얀 고양이</p>
+    <p>모자·목걸이·주황 포인트 없음, 꼬리는 살짝만. 눈은 크게, 입은 작게, 머리와 몸은 1:1</p>
+    <p>코는 윗변이 평평한 역삼각형 + 아래 세로선 + 양옆으로 넓게 꺾이는 입</p>
+    <p>선은 매끈하게(털 울퉁불퉁 X), 뭉툭한 발 말고 엎드린 고양이의 온전한 다리</p>
+    <p>이모티콘처럼 내용에 맞게 표정이 바뀌어야 함. 슬픈 사건에 해맑으면 안 됨</p>
+    <div class="r">→ 결국 ChatGPT 썸네일 속 위지(굵고 매끈한 검은 선, 흰 몸, 분홍 볼)를 SVG로 옮긴 버전으로 확정</div>
+  </div>
+  <p>WZD Pick의 얼굴은 하얀 고양이 '위지'다. 굵은 검은 선, 분홍 볼, 동그란 눈. 영상 오른쪽 아래에 앉아 대사를 따라 말하고 표정을 바꾼다. 그림 파일을 붙인 게 아니라 SVG 선과 면을 코드로 그려서, 표정·입·모자를 부품처럼 갈아 끼울 수 있다.</p>
+  <h3>코드 고양이 → ChatGPT 고양이 → 다시 코드로</h3>
+  <p>위지는 12월 1~2일 이틀 사이에 세 번 바뀌었다. 처음엔 마법사 저금통이었다가 고양이로 정했고, Claude Code가 코드로 그린 첫 고양이를 케이크 영상에 넣었다. 그런데 얇은 선에 몸이 길쭉하고 밋밋했다. 원하던 '말랑한 손그림' 느낌이 나지 않았다.</p>
+  <div class="ba">
+    <figure><span class="tag">1차 · Claude Code</span><img src="img/w_v1_code.jpg" alt="Claude Code로 그린 첫 위지: 얇은 선, 길쭉한 몸"><figcaption>케이크 영상 v2 속 첫 위지. 선이 가늘고 몸이 길쭉하다.</figcaption></figure>
+    <figure><span class="tag new">최종 · SVG</span><img src="img/w_v4_svg.jpg" alt="최종 위지: 굵고 매끈한 선, 동그란 눈, 분홍 볼"><figcaption>같은 영상 v4 속 위지. 굵고 매끈한 선, 큰 눈, 분홍 볼.</figcaption></figure>
+  </div>
+  <p>그래서 방향을 바꿨다. 썸네일을 그려 주던 ChatGPT에게 위지를 먼저 그리게 했다. 앉은 자세로 한 번, 원하던 '엎드린 고양이' 자세로 표정 시트까지 한 번. 그림체는 썸네일 속 고양이와 똑같았다.</p>
+  <div class="g2">
+    <figure><img src="img/w_v2_gpt.jpg" alt="ChatGPT가 그린 앉은 자세의 위지 4가지 표정"><figcaption>2차 · ChatGPT 첫 그림. 앉은 자세라 영상 구석에 두기엔 키가 컸다.</figcaption></figure>
+    <figure><img src="img/w_v3_sheet.jpg" alt="ChatGPT가 그린 엎드린 위지 표정 시트 6가지"><figcaption>3차 · ChatGPT 표정 시트. 엎드린 자세, 머리와 몸 1:1. 이걸 기준으로 확정.</figcaption></figure>
+  </div>
+  <p>마지막으로 이 그림을 Claude가 다시 SVG 선과 면으로 옮겼다. 그림 파일로는 표정을 바꿀 때마다 새로 그려야 하지만, 코드로 옮기면 눈썹과 입만 바꿔 표정을 수십 개로 늘리고 말에 맞춰 입을 움직일 수 있다. ChatGPT의 그림 실력과 코드의 움직임을 합친 셈이다. 썸네일과 영상 속 위지가 같은 고양이로 보이는 것도 이 덕분이다.</p>
+  <h3>표정과 입</h3>
+  <figure><img src="img/w_moods.jpg" alt="위지 표정 9가지: 기쁨, 궁금, 놀람, 윙크, 진지, 걱정, 슬픔, 울음, 겁먹음"><figcaption>표정 9가지. 대본의 줄마다 어떤 표정을 쓸지 장면표(spec.json)에 적으면 그 줄에서 표정이 바뀐다.</figcaption></figure>
+  <p>표정은 원래 그림의 눈은 그대로 두고 눈썹 각도와 입만 바꿔서 만들었다. 슬픔은 눈썹 안쪽을 올리고 눈가에 눈물을 고이게, 울음은 눈물이 흘러내리게, 겁먹음은 땀방울과 함께 몸을 떨게 했다. 모든 표정에서 숨 쉬듯 몸이 아주 조금 늘었다 줄었다 하고, 눈도 깜박인다.</p>
+  <figure><img src="img/w_talk.jpg" alt="위지 입 닫힘과 말할 때 비교"><figcaption>입 모양. 음성에 맞춰 프레임마다 입을 열지 닫을지 미리 계산해 두고(mouth.json), 말하는 동안만 입이 움직인다.</figcaption></figure>
+  <figure><img src="img/w_outfits.jpg" alt="위지 의상 8가지: 안전모, 털모자, 탐정 모자, 고글, 안경, 벙거지, 수면 모자, 나비넥타이"><figcaption>챕터마다 바꿔 입히려고 만든 의상 8가지. 막상 영상에 넣어 보니 어색해서 뺐다. 지금은 표정만 바꾼다.</figcaption></figure>
+  <div class="g2">
+    <figure><img src="img/w_f12.jpg" alt="보일러 영상 속 위지, 790건 vs 14건 카드"><figcaption>실제 영상 속 위지: "790건 중 가스누출은 단 14건"</figcaption></figure>
+    <figure><img src="img/w_f200.jpg" alt="보일러 영상 속 위지, 트래킹 설명 장면"><figcaption>릴레이 트래킹을 설명하는 장면의 위지</figcaption></figure>
+  </div>
+  <p>썸네일 속 위지는 ChatGPT가 그린다. 매번 같은 고양이가 나오도록, 프롬프트에 위지 생김새(둥근 하얀 고양이, 굵은 검은 선, 분홍 볼, 모자·옷 없음)를 적고 기준 이미지를 함께 넣는다. 썸네일에선 표정만으로 감정을 보여 준다.</p>
+</div></section>
+<section id="auto"><div class="w">
+  <h2>업로드·예약 자동화: 손으로 올리던 걸 확장 프로그램에게</h2>
+  <h3>크롬 확장으로 업로드</h3>
+  <p>YouTube API로 올리면 감사 전까지 비공개로 잠긴다. 썸네일은 ChatGPT 이미지가 가장 좋았다. 둘 다 브라우저에서 하던 일이라, 브라우저를 대신 조작하는 확장 프로그램을 직접 만들었다.</p>
+  <div class="cmd"><b>내가 한 명령</b>
+    <p>(썸네일은) 크롬 익스텐션을 만들어서 chatgpt 브라우저와 연계하는 api를 만들면 되지</p>
+    <p>유투브 업로드도 크롬 익스텐션으로 연결해서 진행하면 되자나</p>
+    <p>지금 한번 테스트 해보자</p>
+    <p>1.1로 바뀌었어. chatgpt와 업로드 기능 테스트해봐</p>
+    <div class="r">→ 로컬 대기열 서버 + 크롬 확장 제작. 채널이 다른 계정(Mallow Meows)으로 잡혀 있어 "전환했어" 후 업로드 성공</div>
+  </div>
+  <figure style="max-width:460px;margin-inline:auto"><img src="img/ext_card.png" alt="크롬 확장 Studio ChatGPT Bridge 1.24 카드" style="border:1px solid var(--line)"><figcaption>직접 만든 확장 'Studio ChatGPT Bridge' 1.24. D:\studio 로컬 큐의 작업을 받아 ChatGPT로 썸네일을 만들고 YouTube Studio에 비공개로 올린다.</figcaption></figure>
+  <ol>
+    <li>PC에서 <code>bridge\server.py</code>가 127.0.0.1:8765에 작업 대기열을 연다.</li>
+    <li>확장이 30초마다 새 작업을 가져간다. 썸네일, 업로드, 예약 세 종류다.</li>
+    <li>썸네일: ChatGPT 탭에 프롬프트와 레퍼런스(위지 고양이)를 넣고, 새로 생긴 이미지만 골라 PNG로 돌려준다.</li>
+    <li>업로드·예약: Studio 창을 열어 파일·제목·설명·태그·썸네일을 넣고, 결과 링크를 돌려준다.</li>
+    <li>확장 버전이 바뀌면 스스로 새로고침한다. 지금 1.24.</li>
+  </ol>
+  <h3>예약까지, 세 번 막히고 뚫었다</h3>
+  <p>매일 새벽에 만든 영상을 사람 없이 "저녁 7시 공개 예약"까지 걸어야 했다. 테스트로 보일러 본편을 오늘 13:00, Shorts를 13:30·14:30에 걸어 보면서 문제 세 개를 만났다.</p>
+  <div class="cmd"><b>내가 한 명령</b>
+    <p>매일오전 1시에 영상을 만들어서 예약으로 올리는것 까지 자동화 해보자</p>
+    <p>채널변경해뒀어 이제 될꺼야</p>
+    <p>지금 한번 시도해봐</p>
+    <p>뭐가 문제야? 안되는것 같은데</p>
+    <div class="r">→ 매일 예약 작업 생성, 예약 기능 추가, 오늘 13:00 실전 테스트 중 버그 3개 수정</div>
+  </div>
+  <div class="bugs">
+    <div><b>영상 주소가 사라짐</b><p>대기열 서버가 정해진 항목만 넘기고 있어서 확장이 <code>video/undefined</code> 페이지를 열었다. 예약에 필요한 영상 ID·시각을 넘기도록 고쳤다.</p></div>
+    <div><b>날짜가 내일로</b><p>날짜 칸에 글자는 들어갔지만 확정이 안 돼, 기본값인 내일(12/18)로 남았다. 날짜 칸의 입력 폼을 제출하는 방식으로 확정시켰다.</p></div>
+    <div><b>저장 버튼이 안 켜짐</b><p>가장 까다로웠다. 창이 화면에 안 보이면 Studio가 "바뀐 내용이 있다"를 알아채지 못한다. 새벽 1시엔 화면이 꺼져 있으니 매일 여기서 막혔을 것이다. 확장이 페이지를 '보이는 상태'로 처리하게 해서 해결했다.</p></div>
+  </div>
+  <p>확장 1.24로 S2 Shorts를 15:30으로 바꿨다가 다시 14:30으로 돌려 두 번 다 저장되는 것을 확인했다. 오후 1시에 보일러 본편은 계획대로 공개됐다.</p>
+  <figure><img src="img/studio_videos.jpg" alt="YouTube Studio 채널 콘텐츠 동영상 목록"><figcaption>YouTube Studio 동영상 목록 (12/17 15시). 맨 위가 오늘 공개된 보일러 본편, 그 아래가 A/B 테스트 중인 김치냉장고 본편.</figcaption></figure>
+</div></section>
+
+<section id="plan"><div class="w">
+  <h2>제작 방식: 대화 한 번에 한 장면에서, 명령 하나에 영상 한 편으로</h2>
+  <p>처음엔 장면 하나하나를 대화로 렌더하고 확인했다. 토큰이 너무 많이 들었다. 그래서 역할을 나눴다. Claude는 글(기획·대본·장면표)과 검수만 하고, 무거운 일은 모두 PC의 <code>D:\studio</code>가 명령 하나로 처리한다.</p>
+  <div class="cmd"><b>내가 한 명령</b>
+    <p>근데 여기까지의 내용을 자동화 할수는 없나? 매번 토큰을 너무 많이 쓰는것같아. 물론 대본이나 주제는 클로드로 하고 검수도 클로드로 해야하지만</p>
+    <p>이구조로 여러채널을 한번에 운영하고싶어 이컴퓨터에서</p>
+    <div class="r">→ D:\studio 공장 설계: 채널별 channel.json, 명령 하나로 도는 studio.py, 검수는 장면 시트 한 번</div>
+  </div>
+  <div class="flow">
+    <div class="ai"><b>주제·대본</b><span>Claude가 웹 검색으로 공식 숫자 확인 후 JSON 파일로 작성</span></div>
+    <div><b>음성·3D</b><span>supertonic TTS, Blender 렌더 (장면 라이브러리 재사용)</span></div>
+    <div><b>영상</b><span>Remotion이 챕터별 렌더 → 합치기 → 자동 점검</span></div>
+    <div><b>썸네일</b><span>크롬 확장이 ChatGPT에 프롬프트를 넣고 이미지를 받아옴</span></div>
+    <div><b>업로드·예약</b><span>같은 확장이 YouTube Studio를 조작해 비공개 업로드 후 예약</span></div>
+  </div>
+  <p>명령은 <code>python tools\studio.py all &lt;에피소드&gt;</code> 하나. 단계별로 <code>shots</code>, <code>voice</code>, <code>render</code>, <code>assemble</code>, <code>check</code>, <code>thumb</code>, <code>upload</code>, <code>shorts</code>, <code>schedule</code>을 따로 부를 수도 있다. 검수는 마지막에 나오는 장면 시트(대사별 캡처를 한 장에 모은 이미지)를 보고 한 번에 한다.</p>
+  <h3>검수는 장면 시트 한 번</h3>
+  <p>예전엔 장면을 하나씩 렌더해서 보여 주고 고쳤다. 지금은 영상이 다 나온 뒤 대사마다 한 칸씩 모은 장면 시트를 Claude가 보고, 카드 겹침·장면 불일치·잘못된 숫자를 한 번에 잡는다. Shorts도 본편에서 가장 놀라운 구간을 골라 세로 영상으로 자동으로 자른다.</p>
+  <div class="g2">
+    <figure><img src="img/k_lines.jpg" alt="김치냉장고 영상 장면 시트"><figcaption>김치냉장고 장면 시트</figcaption></figure>
+    <figure><img src="img/b_lines1.jpg" alt="보일러 영상 장면 시트 1"><figcaption>보일러 장면 시트 1: 오프닝과 790건</figcaption></figure>
+  </div>
+  <div class="g2" style="margin-top:12px">
+    <figure><img src="img/b_short1.jpg" alt="보일러 Shorts 1 프레임"><figcaption>Shorts 1: "보일러 불 790건, 가스는 단 14건"</figcaption></figure>
+    <figure><img src="img/b_short2.jpg" alt="보일러 Shorts 2 프레임"><figcaption>Shorts 2: "보일러 불 막는 30초 점검 5가지"</figcaption></figure>
+  </div>
+  <p>그 결과 1편 김치냉장고는 하루(09:34~17:00), 2편 보일러는 폴더 생성부터 Shorts까지 1시간 30분에 끝났다.</p>
+  <h3>매일 새벽 0시 42분, 영상 한 편</h3>
+  <p>이제 Claude의 예약 작업이 매일 새벽 PC에서 돈다. 규칙은 PC의 <code>D:\studio\DAILY.md</code> 한 파일에 있고, 작업은 그 파일을 읽고 순서대로 따른다. 규칙을 바꾸고 싶으면 이 파일만 고치면 된다.</p>
+  <div class="day">
+    <div><b>00:42</b><span>점검: 대기열 서버, 확장 버전, Blender 연결, 채널 접근</span></div>
+    <div><b>새벽</b><span>주제 선정 → 공식 숫자 확인 → 대본·장면표·썸네일 프롬프트</span></div>
+    <div><b>아침</b><span>3D·음성·썸네일 병렬 제작 → 렌더 → 검수 (최대 2번 수정)</span></div>
+    <div><b>19:00</b><span>본편 공개, Shorts는 19:30·20:30. 휴대폰으로 결과 알림</span></div>
+  </div>
+  <div class="cmd"><b>매일 새벽 예약 작업에 들어간 프롬프트 (핵심)</b>
+    <pre>You run my daily YouTube production for the WZD Pick channel on my Windows PC (D:\studio). Write everything to me in Korean.
+First, read D:\studio\DAILY.md and follow it exactly, step by step. Load the skills studio-episode and wzd-video-planning before writing any episode files.
+Hard rules:
+- Goal is views: a topic whose answer a stranger cannot guess from the title, with an official surprising number or a real recent incident.
+- Never publish immediately. Upload PRIVATE, then schedule main 19:00 KST, Shorts 19:30 and 20:30.
+- Review every lines sheet and the thumbnails before scheduling. After two failed fix rounds: private only, no schedule.
+- If any preflight check fails, stop and report what the user must do.
+Finish with a short report: topic, title, scheduled time, links, how to cancel, preview and thumbnail.</pre>
+  </div>
+  <div class="cmd"><b>내가 한 명령</b>
+    <p>지금 너가 예약부터 해서 한번에 영상 하나씩 만들어내자나. 내가 다른 계정의 클로드에 똑같이 시키고 싶어. 프롬프트 및 자세한 내용 정리해줘</p>
+    <div class="r">→ 다른 계정용 설정 가이드 문서 작성, 스킬 2개를 D:\studio\skills에 복사</div>
+  </div>
+  <p>안전장치도 넣었다.</p>
+  <ul>
+    <li>즉시 공개는 하지 않는다. 비공개로 올린 뒤 예약만 건다. 저녁 전에 보고 막을 수 있다.</li>
+    <li>검수에서 두 번 고쳐도 큰 문제가 남으면 예약하지 않고 비공개로만 올린 뒤 이유를 알린다.</li>
+    <li>점검 하나라도 실패하면 만들지 않고, 내가 할 일을 알려 준다. 예: 크롬 YouTube가 다른 채널에 있으면 "WZD Pick으로 바꿔 주세요".</li>
+    <li>매주 월요일엔 다른 작업이 주제 후보 3개를 점수표와 함께 <code>inbox</code>에 넣어 둔다.</li>
+  </ul>
+</div></section>
+
+<section id="now"><div class="w">
+  <h2>지금 어디까지 왔나</h2>
+  <p>보일러 영상은 오늘 오후에 공개됐고, Shorts 하나는 두 시간 만에 44회를 찍었다. 김치냉장고 본편은 썸네일 A/B 테스트가 돌아가는 중이다. 숫자는 아직 작지만, 이제 영상 한 편 만드는 데 내 손이 거의 들지 않는다.</p>
+  <div class="cmd"><b>내가 한 명령</b>
+    <p>이제 다 공개 되었나?</p>
+    <p>지금까지 한 내용 블로그 형식으로 html로 뽑아봐. 이미지랑 캡쳐 썸네일 등 최대한 활용해서 작성해</p>
+    <div class="r">→ 공개 상태 점검, 그리고 바로 이 글</div>
+  </div>
+  <figure><img src="img/studio_shorts.jpg" alt="YouTube Studio Shorts 목록"><figcaption>Shorts 목록 (12/17 15시). 위의 두 개가 오늘 예약 공개된 보일러 Shorts. 김치냉장고 Shorts 두 개는 아직 비공개.</figcaption></figure>
+  <p style="font-size:14px;color:var(--soft);margin-top:30px">영상 속 3D 장면은 이해를 돕기 위해 만든 그래픽이며, 썸네일은 AI 이미지다. 실제 로고·인물은 쓰지 않았다.</p>
+</div></section>
+
+</body>
+</html>
