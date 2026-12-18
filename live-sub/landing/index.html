@@ -3,16 +3,31 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>LiveSub — 외국어 영상 위에 한국어 자막, .srt 파일 번역까지</title>
+<title>LiveSub — 실시간 음성 번역 자막 · v1.4.0 SRT 파일 번역</title>
 <meta name="description" content="외국어 영상 소리를 기기 안에서 알아듣고 다른 앱 위에 한국어 자막을 띄우는 Android 앱 LiveSub. v1.4.0에서 .srt 자막 파일 번역까지. 日本語 · English · 中文 → 한국어." />
-<meta name="theme-color" content="#070b18" />
+<meta name="theme-color" content="#FFFFFF" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="LiveSub — 외국어 영상 위에 한국어 자막, .srt 파일 번역까지" />
+<meta property="og:site_name" content="LiveSub" />
+<meta property="og:title" content="LiveSub — 실시간 음성 번역 자막 · v1.4.0 SRT" />
 <meta property="og:description" content="영상 소리는 기기 안에서 알아듣고, 화면 위에 한국어 자막을 띄웁니다. v1.4.0에서 .srt 자막 파일 번역 추가." />
 <meta property="og:url" content="https://netgamer.github.io/live-sub/landing/" />
 <meta property="og:locale" content="ko_KR" />
+<meta property="og:image" content="https://netgamer.github.io/live-sub/landing/assets/og-livesub.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="어두운 영화관 스크린과 빛나는 음성 파형, 나무 테이블 위의 스마트폰" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="LiveSub — 실시간 음성 번역 자막 · v1.4.0 SRT" />
+<meta name="twitter:description" content="영상 소리는 기기 안에서 알아듣고, 화면 위에 한국어 자막을 띄웁니다. v1.4.0에서 .srt 자막 파일 번역 추가." />
+<meta name="twitter:image" content="https://netgamer.github.io/live-sub/landing/assets/og-livesub.jpg" />
 <link rel="canonical" href="https://netgamer.github.io/live-sub/landing/" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233ee6c4'/%3E%3Cpath d='M14 19h36a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H31l-9 8v-8h-8a2 2 0 0 1-2-2V21a2 2 0 0 1 2-2z' fill='%23071a2b'/%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230C0C0C'/%3E%3Crect x='14' y='21' width='36' height='4' fill='%23FFFFFF'/%3E%3Crect x='14' y='31' width='26' height='4' fill='%23FFFFFF'/%3E%3Crect x='24' y='41' width='26' height='4' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" />
 
 <!-- Google Analytics 4 — 랜딩 페이지 전용 태그(앱·미니앱 번들에는 넣지 않는다) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2D4ZETDX8"></script>
@@ -25,618 +40,513 @@
 
 <style>
   :root{
-    --bg:#070b18; --bg-2:#0b1327; --panel:#101a33; --panel-2:#13203e;
-    --line:rgba(255,255,255,.1); --line-2:rgba(255,255,255,.16);
-    --mint:#3ee6c4; --mint-d:#12b89a; --sky:#5aa7ff; --violet:#9d8cff; --amber:#ffc857; --coral:#ff8a8a;
-    --ink:#f4f7ff; --muted:#9aa8c7; --dim:#6d7b99;
-    --max:1160px; --radius:22px;
+    --white:#FFFFFF;
+    --ink:#111111;
+    --ink-2:#2B2B2B;
+    --muted:#6F6F6F;
+    --faint:#9A9A9A;
+    --hair:#E5E5E5;
+    --black:#0C0C0C;
+    --maxw:1440px;
+    --gutter:clamp(20px, 3vw, 40px);
+    --header-h:72px;
+    --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+    --serif:"Noto Serif KR","Nanum Myeongjo",Batang,serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   }
   *{box-sizing:border-box}
   [hidden]{display:none !important}
-  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-  html{scroll-behavior:smooth; scroll-padding-top:76px; -webkit-text-size-adjust:100%}
+  html{scroll-behavior:smooth; scroll-padding-top:calc(var(--header-h) + 8px); -webkit-text-size-adjust:100%; overflow-x:clip}
   body{
-    margin:0; background:var(--bg); color:var(--ink); letter-spacing:-.01em; line-height:1.55;
-    font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
-    -webkit-font-smoothing:antialiased; overflow-x:hidden;
-    background-image:
-      radial-gradient(900px 520px at 82% -6%, rgba(62,230,196,.13), transparent 60%),
-      radial-gradient(760px 480px at 6% 12%, rgba(90,167,255,.12), transparent 62%),
-      radial-gradient(820px 540px at 50% 108%, rgba(157,140,255,.1), transparent 60%);
-    background-repeat:no-repeat;
+    margin:0; background:var(--white); color:var(--ink);
+    font-family:var(--sans); font-size:16px; line-height:1.65; letter-spacing:-.011em;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    word-break:keep-all; overflow-wrap:break-word; overflow-x:clip;
   }
-  a{color:inherit}
-  img,svg{display:block; max-width:100%}
-  button{font:inherit}
-  .wrap{width:100%; max-width:var(--max); margin:0 auto; padding:0 20px}
-  section{scroll-margin-top:76px}
+  ::selection{background:var(--ink); color:#fff}
+  a{color:inherit; text-decoration:none}
+  img{display:block; max-width:100%}
+  button{font-family:inherit}
+  h1,h2,h3,h4,h5,p,figure,ul,ol{margin:0}
+  ul,ol{padding:0; list-style:none}
+  code{font-family:var(--mono)}
+  :focus-visible{outline:2px solid #fff; outline-offset:3px; box-shadow:0 0 0 5px rgba(0,0,0,.55)}
+  .wrap{width:min(100% - 2 * var(--gutter), var(--maxw)); margin:0 auto}
   .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+  .skip{position:absolute; left:12px; top:-64px; z-index:300; background:var(--ink); color:#fff; padding:10px 16px; font-weight:700; font-size:14px; transition:top .15s}
+  .skip:focus{top:10px}
+  .inline-link{color:var(--ink); font-weight:600; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px}
+  .inline-link:hover{color:#000; text-decoration-thickness:2px}
 
-  /* ── 버튼 ─────────────────────────────────────────── */
-  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; cursor:pointer;
-       text-decoration:none; font-weight:900; border-radius:14px; letter-spacing:-.02em; line-height:1.2;
-       transition:transform .14s ease, filter .14s ease, box-shadow .14s ease; text-align:center}
-  .btn:active{transform:translateY(2px)}
-  .btn-lg{min-height:54px; padding:0 22px; font-size:15.5px}
-  .btn-sm{min-height:40px; padding:0 14px; font-size:13px; border-radius:12px}
-  .btn-store{background:linear-gradient(180deg,#5af2d6,#16c2a2); color:#04211c;
-             box-shadow:0 4px 0 #0b7d69, 0 14px 26px rgba(30,200,170,.28), inset 0 1px 0 rgba(255,255,255,.45)}
-  .btn-store:hover{filter:brightness(1.06)}
-  .btn-ostore{background:linear-gradient(180deg,#ff9d9d,#f0607a); color:#2a0710;
-             box-shadow:0 4px 0 #a02c46, 0 14px 26px rgba(240,96,122,.24), inset 0 1px 0 rgba(255,255,255,.42)}
-  .btn-ostore:hover{filter:brightness(1.06)}
-  .btn-ostore .pre-badge{background:rgba(42,7,16,.22); color:#fff5f7}
-  .btn-ghost{background:rgba(255,255,255,.06); color:#eaf1ff; border:1px solid var(--line-2);
-             box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-  .btn-ghost:hover{background:rgba(255,255,255,.1)}
-  .pre-badge{display:inline-block; font-size:10.5px; font-weight:900; padding:2px 7px; border-radius:999px;
-             background:rgba(4,20,34,.22); color:#04211c; white-space:nowrap}
-  .btn-ghost .pre-badge{background:rgba(255,255,255,.1); color:#cfe0ff}
-  .lbl-mobile{display:none}
+  /* ── 상단 고정 헤더 : 히어로 위 투명 → 스크롤 시 순백 ───────────── */
+  .site-header{
+    position:fixed; left:0; right:0; top:0; z-index:100; height:var(--header-h);
+    color:#fff; background:transparent; border-bottom:1px solid transparent;
+    transition:background-color .35s ease, color .35s ease, border-color .35s ease;
+  }
+  .site-header.scrolled{background:#FFFFFF; color:var(--ink); border-bottom-color:var(--hair)}
+  .header-in{
+    height:100%; width:min(100% - 2 * var(--gutter), var(--maxw)); margin:0 auto;
+    display:grid; grid-template-columns:1fr auto 1fr; align-items:center; column-gap:16px;
+  }
+  .brand{justify-self:start; display:inline-flex; align-items:center; height:100%; font-size:22px; font-weight:800; letter-spacing:.32em; line-height:1; color:inherit}
+  .site-nav{justify-self:center; display:flex; align-items:center; gap:clamp(20px, 3.2vw, 52px)}
+  .site-nav a{position:relative; display:inline-flex; align-items:center; height:var(--header-h); font-size:15px; font-weight:600; letter-spacing:-.005em; color:inherit; transition:opacity .2s; white-space:nowrap}
+  .site-nav a::after{content:""; position:absolute; left:50%; bottom:18px; width:0; height:1px; background:currentColor; transform:translateX(-50%); opacity:.85; transition:width .28s ease}
+  .site-nav a:hover::after,.site-nav a:focus-visible::after{width:100%}
+  .site-nav a:hover{opacity:.86}
+  .header-right{justify-self:end; display:flex; align-items:center; gap:12px}
+  .hub-link{display:inline-flex; align-items:center; gap:6px; height:44px; font-size:13px; font-weight:600; letter-spacing:.15em; color:inherit; white-space:nowrap; transition:opacity .2s}
+  .hub-link:hover{opacity:.72}
 
-  /* ── 내비 ─────────────────────────────────────────── */
-  .nav{position:sticky; top:0; z-index:50; background:rgba(7,11,24,.82); backdrop-filter:blur(14px);
-       border-bottom:1px solid rgba(255,255,255,.07)}
-  .nav-in{display:flex; align-items:center; justify-content:space-between; gap:14px; height:64px}
-  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; min-width:0}
-  .logo{width:34px; height:34px; border-radius:10px; flex:0 0 auto; display:grid; place-items:center;
-        background:linear-gradient(135deg,var(--mint),var(--sky)); color:#04121f}
-  .brand-t{display:flex; flex-direction:column; line-height:1.15; font-weight:900; font-size:17px; white-space:nowrap}
-  .brand-t em{font-style:normal; font-weight:600; font-size:10.5px; color:var(--muted)}
-  .links{display:flex; gap:18px; font-size:13.5px; font-weight:700; color:#c4d0ea}
-  .links a{text-decoration:none; padding:6px 0; white-space:nowrap}
-  .links a:hover{color:#fff}
-  .nav-cta{flex:0 0 auto}
-  @media (max-width: 980px){ .links{display:none} }
-  @media (max-width: 560px){
-    .wrap{padding:0 16px}
-    .brand-t em{display:none}
-    .nav-cta .lbl-desktop{display:none}
-    .nav-cta .lbl-mobile{display:inline}
-    .nav-cta .pre-badge{display:none}
+  /* ── Section 1 : 풀스크린 시네마틱 히어로 ──────────────────────── */
+  .hero{position:relative; height:100vh; height:100svh; min-height:680px; background:#050505; overflow:hidden; color:#fff; isolation:isolate}
+  .hero picture{position:absolute; inset:0; display:block}
+  .hero-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; transform:scale(1.06); animation:heroZoom 9s cubic-bezier(.15,.5,.25,1) forwards}
+  @keyframes heroZoom{from{transform:scale(1.06)} to{transform:scale(1)}}
+  .hero-shade{
+    position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:
+      linear-gradient(180deg, rgba(0,0,0,.52) 0%, rgba(0,0,0,.20) 20%, rgba(0,0,0,.22) 44%, rgba(0,0,0,.30) 68%, rgba(0,0,0,.72) 100%),
+      radial-gradient(ellipse at 50% 47%, rgba(0,0,0,.44) 0%, rgba(0,0,0,.14) 46%, rgba(0,0,0,0) 70%);
+  }
+  .hero-inner{
+    position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:calc(var(--header-h) + 20px) var(--gutter) 96px;
+  }
+  .hero-title{
+    font-family:var(--serif); font-weight:700; font-size:clamp(58px, 9.4vw, 136px); line-height:1.02; letter-spacing:-.028em;
+    color:#fff; text-shadow:0 2px 40px rgba(0,0,0,.48);
+    opacity:0; transform:translateY(16px); animation:heroIn .95s ease .15s forwards;
+  }
+  .hero-sub{
+    margin-top:clamp(14px, 1.8vw, 26px); font-family:var(--sans); font-weight:500;
+    font-size:clamp(11px, 1.15vw, 16px); letter-spacing:.3em; text-indent:.3em; line-height:1.7;
+    color:rgba(255,255,255,.94); text-shadow:0 1px 18px rgba(0,0,0,.55);
+    opacity:0; transform:translateY(12px); animation:heroIn .95s ease .32s forwards;
+  }
+  .hero-actions{
+    margin-top:clamp(28px, 3.4vw, 46px); display:flex; flex-wrap:wrap; justify-content:center; gap:12px;
+    opacity:0; transform:translateY(12px); animation:heroIn .95s ease .48s forwards;
+  }
+  .hero-btn{
+    display:inline-flex; align-items:center; justify-content:center; min-width:clamp(150px, 15vw, 220px); height:clamp(50px, 4.4vw, 60px);
+    padding:0 26px; font-size:clamp(13.5px, 1.1vw, 16px); font-weight:600; letter-spacing:.015em; color:#fff; white-space:nowrap;
+    background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.52); border-radius:0;
+    -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); cursor:pointer;
+    transition:background .25s ease, color .25s ease, border-color .25s ease;
+  }
+  .hero-btn.is-primary{background:rgba(255,255,255,.17); border-color:rgba(255,255,255,.76)}
+  .hero-btn:hover,.hero-btn:focus-visible{background:#fff; color:#111; border-color:#fff}
+  @keyframes heroIn{to{opacity:1; transform:none}}
+  .hero-scroll{
+    position:absolute; left:50%; bottom:clamp(22px, 4vh, 42px); transform:translateX(-50%); z-index:3;
+    width:40px; height:56px; display:flex; justify-content:center; align-items:flex-start; opacity:.75; transition:opacity .25s;
+  }
+  .hero-scroll:hover{opacity:1}
+  .hero-scroll span{display:block; width:1px; height:44px; background:rgba(255,255,255,.85); animation:scrollLine 2.4s ease-in-out infinite; transform-origin:top}
+  @keyframes scrollLine{0%{transform:scaleY(.2); opacity:.3} 45%{transform:scaleY(1); opacity:1} 100%{transform:scaleY(.2); opacity:.3; transform-origin:bottom}}
+
+  /* ── 공통 섹션 ──────────────────────────────────────────────── */
+  .sec-head{max-width:860px; margin-bottom:clamp(34px, 4.2vw, 60px)}
+  .sec-kicker{font-size:13px; font-weight:800; letter-spacing:.16em; color:var(--ink); margin-bottom:18px}
+  .sec-kicker.light{color:#fff}
+  .sec-h2{font-family:var(--serif); font-weight:700; font-size:clamp(30px, 3.9vw, 52px); line-height:1.18; letter-spacing:-.03em; color:var(--ink)}
+  .sec-lead{margin-top:20px; max-width:720px; font-size:clamp(15px, 1.2vw, 17.5px); line-height:1.8; color:var(--muted)}
+  .sec-lead strong{color:var(--ink); font-weight:600}
+  .sec-lead code,.spec-list code,.check-list code,.privacy-note code,.faq code{font-family:var(--mono); font-size:.9em; background:#F4F4F2; border:1px solid #EAEAE6; padding:1px 5px; color:var(--ink-2)}
+
+  /* ── Section 2 : 핵심 기능 3열 스트립 ───────────────────────── */
+  .features{padding:clamp(84px, 9vw, 136px) 0 clamp(44px, 5vw, 76px); background:#fff}
+  .feat-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); border-top:1px solid var(--ink)}
+  .feat{padding:26px 0 0}
+  .feat + .feat{border-left:1px solid var(--hair); padding-left:clamp(20px, 2.8vw, 44px); margin-left:clamp(20px, 2.8vw, 44px)}
+  .feat-no{display:block; font-size:12px; font-weight:700; letter-spacing:.16em; color:var(--faint); margin-bottom:20px}
+  .feat h3{font-size:clamp(19px, 1.75vw, 25px); font-weight:700; line-height:1.4; letter-spacing:-.025em; color:var(--ink)}
+  .feat p{margin-top:14px; font-size:15px; line-height:1.8; color:var(--muted)}
+
+  /* ── Section 3·4 : 2단 쇼케이스 ─────────────────────────────── */
+  .show{padding:clamp(64px, 7.4vw, 112px) 0; background:#fff}
+  .show-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:stretch; gap:0}
+  .show-media{position:relative; margin:0; overflow:hidden; background:#0c0c0c; min-height:100%}
+  .show-media img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; transform:scale(1.001); transition:transform 1.3s cubic-bezier(.19,.75,.22,1)}
+  .show-media:hover img{transform:scale(1.04)}
+  .show-copy{padding:clamp(24px, 4.2vw, 68px) clamp(22px, 4.2vw, 68px); display:flex; flex-direction:column; justify-content:center}
+  .show--reverse .show-media{order:2}
+  .show--reverse .show-copy{order:1}
+  .show .sec-head{margin-bottom:0}
+  .show .sec-h2{font-size:clamp(28px, 3.2vw, 44px)}
+  .steps{margin-top:30px; border-top:1px solid var(--hair)}
+  .steps li{display:grid; grid-template-columns:26px 1fr; gap:10px; padding:18px 0; border-bottom:1px solid var(--hair)}
+  .step-no{font-size:14px; color:var(--faint); font-weight:600; line-height:1.5}
+  .steps h3{font-size:15.5px; font-weight:700; letter-spacing:-.015em; line-height:1.5; color:var(--ink)}
+  .steps p{margin-top:4px; font-size:13.5px; line-height:1.7; color:var(--muted)}
+  .steps p strong{color:var(--ink)}
+
+  /* 실시간 자막 인터랙티브 데모 */
+  .live-demo{margin-top:30px; background:var(--black); color:#fff; padding:clamp(20px, 2.2vw, 28px) clamp(20px, 2.4vw, 30px)}
+  .ld-head{display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px; font-size:11px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; color:#c9c9c9}
+  .ld-live{display:inline-flex; align-items:center; gap:8px}
+  .ld-live i{display:inline-block; width:6px; height:6px; border-radius:50%; background:#7DE3DC}
+  .ld-lang{margin-left:auto; letter-spacing:.04em; color:#9a9a9a; font-weight:600; text-transform:none; font-size:12px}
+  .ld-clock{letter-spacing:.06em; color:#7a7a7a; font-weight:600; font-variant-numeric:tabular-nums}
+  .ld-text{margin:16px 0 20px; font-size:clamp(17px, 1.5vw, 21px); font-weight:700; line-height:1.5; letter-spacing:-.02em; color:#fff; transition:opacity .18s ease; min-height:1.5em}
+  .ld-text.swap{opacity:0}
+  .ld-ctrl{display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+  .ld-label{font-size:11px; letter-spacing:.12em; color:#7a7a7a; margin-right:4px; text-transform:uppercase}
+  .lang-chip{appearance:none; background:transparent; color:#CFCFCF; border:1px solid rgba(255,255,255,.24); border-radius:0; padding:6px 12px; font-size:12.5px; font-weight:600; cursor:pointer; line-height:1.3; transition:background .2s, color .2s, border-color .2s}
+  .lang-chip:hover{border-color:rgba(255,255,255,.6); color:#fff}
+  .lang-chip.is-on{background:#fff; color:#111; border-color:#fff}
+
+  /* SRT 사양 목록 */
+  .spec-list{margin-top:30px; border-top:1px solid var(--ink)}
+  .spec-list li{display:grid; grid-template-columns:minmax(112px, 168px) 1fr; gap:16px; padding:15px 0; border-bottom:1px solid var(--hair); font-size:14px; line-height:1.7}
+  .spec-list b{font-size:13.5px; font-weight:700; color:var(--ink); letter-spacing:-.01em}
+  .spec-list span{color:var(--muted)}
+  .spec-list code{white-space:nowrap; font-size:11.5px}
+
+  /* SRT 체험 밴드 (다크) */
+  .show--srt{padding-bottom:0}
+  .demo-band{background:var(--black); color:#fff; padding:clamp(72px, 8vw, 116px) 0; margin-top:clamp(48px, 6vw, 88px)}
+  .demo-head{text-align:center; max-width:780px; margin:0 auto clamp(32px, 4vw, 52px)}
+  .demo-head .sec-h2{color:#fff; font-size:clamp(26px, 3.1vw, 42px)}
+  .demo-head .sec-lead{color:#9a9a9a; margin:16px auto 0}
+  .srt-studio{
+    max-width:840px; margin:0 auto; background:#131313; border:1px solid #2A2A2A;
+    padding:clamp(22px, 3vw, 38px); display:flex; flex-direction:column; gap:14px;
+  }
+  .srt-top{display:flex; justify-content:space-between; gap:12px; padding-bottom:14px; border-bottom:1px solid #262626; font-size:11px; font-weight:700; letter-spacing:.13em; color:#8a8a8a}
+  .srt-studio > .abtn{align-self:flex-start; min-width:132px}
+  .srt-status{margin-top:4px; font-size:clamp(18px, 1.8vw, 22px); font-weight:700; line-height:1.4; letter-spacing:-.02em; color:#fff}
+  .srt-detail{font-size:13.5px; line-height:1.65; color:#9a9a9a; min-height:22px}
+  .srt-btns{display:flex; flex-wrap:wrap; gap:8px}
+  .abtn{
+    appearance:none; background:transparent; color:#fff; border:1px solid rgba(255,255,255,.32); border-radius:0;
+    padding:11px 18px; font-size:13.5px; font-weight:600; letter-spacing:-.01em; line-height:1.2; cursor:pointer;
+    transition:background .2s, color .2s, border-color .2s;
+  }
+  .abtn:hover:not(:disabled),.abtn:focus-visible{background:#fff; color:#111; border-color:#fff}
+  .abtn:disabled{opacity:.35; cursor:default}
+  .abtn.primary{background:#fff; color:#111; border-color:#fff}
+  .abtn.primary:hover{background:#d8d8d8; border-color:#d8d8d8}
+  .abtn.danger{color:#c9c9c9; border-color:rgba(255,255,255,.18)}
+  .srt-meta{display:flex; align-items:center; flex-wrap:wrap; gap:12px 14px; margin-top:2px}
+  .srt-label{font-size:11.5px; font-weight:700; letter-spacing:.1em; color:#8a8a8a; text-transform:uppercase}
+  .srt-select{background:#0C0C0C; color:#fff; border:1px solid #333; border-radius:0; padding:9px 12px; font:inherit; font-size:13.5px; min-width:168px}
+  .srt-progress{height:2px; background:rgba(255,255,255,.14); overflow:hidden; margin-top:2px}
+  .srt-progress i{display:block; height:100%; width:0; background:#fff; transition:width .22s linear}
+  .srt-ghost{border:1px dashed #333; padding:26px 16px; text-align:center; font-size:13px; line-height:1.85; color:#9a9a9a}
+  .srt-ghost b{color:#fff}
+  .sg-arrow{display:block; font-size:16px; margin-bottom:6px; color:#fff}
+  .srt-notice{font-size:13.5px; color:#CFE9E4; line-height:1.6}
+  .srt-notice::before{content:"✓ "; font-weight:700}
+  .srt-preview{margin:2px 0 0; padding:16px 0 0; border-top:1px solid #262626; display:flex; flex-direction:column; gap:8px}
+  .srt-preview li{position:relative; padding-left:16px; font-size:14.5px; line-height:1.55; color:#F1F1F1}
+  .srt-preview li::before{content:""; position:absolute; left:0; top:.68em; width:6px; height:1px; background:#777}
+  .picker{margin-top:2px}
+  .sheet{border:1px solid #333; background:#0F0F0F; padding:16px 18px; display:flex; flex-direction:column; gap:12px}
+  .sheet h5{display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:700; letter-spacing:.04em; color:#D6D6D6}
+  .sheet .x{appearance:none; background:none; border:0; color:#999; cursor:pointer; font-size:14px; padding:2px 4px; line-height:1}
+  .sheet .x:hover{color:#fff}
+  .file-row{display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:#161616; border:1px solid #2C2C2C; border-radius:0; color:#fff; padding:12px 14px; cursor:pointer; font:inherit}
+  .file-row:hover{border-color:#6a6a6a}
+  .fi{width:34px; height:40px; border:1px solid #555; display:grid; place-items:center; font-size:9.5px; font-weight:800; letter-spacing:.06em; color:#CFCFCF; flex:0 0 auto}
+  .file-row b{display:block; font-size:14px}
+  .file-row .fr-sub{display:block; font-size:12px; color:#8E8E8E; margin-top:2px}
+  .fname-input{border:1px solid #333; background:#0C0C0C; padding:11px 14px; font-family:var(--mono); font-size:13.5px; color:#fff}
+  .demo-foot{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px 18px; margin-top:22px}
+  .demo-reset{appearance:none; background:none; border:0; border-bottom:1px solid #6D6D6D; border-radius:0; color:#DCDCDC; padding:2px 0; font-size:13px; cursor:pointer}
+  .demo-reset:hover,.demo-reset:focus-visible{color:#fff; border-color:#fff}
+  .demo-note{font-size:12px; color:#7A7A7A}
+  .trace{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); max-width:960px; margin:44px auto 0; border:1px solid #262626}
+  .trace-card{padding:22px 24px}
+  .trace-card + .trace-card{border-left:1px solid #262626}
+  .trace-card h4{margin-bottom:14px; font-size:11.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#9A9A9A}
+  .trace-card h4 span{margin-left:8px; font-weight:500; letter-spacing:.02em; text-transform:none; color:#E5E5E5}
+  .trace-card pre{margin:0; font-family:var(--mono); font-size:12.5px; line-height:1.8; white-space:pre-wrap; color:#CFCFCF}
+  .trace-card .ar{color:#6F6F6F}
+  .trace-card .tc{color:#8F8F8F}
+  .trace-card .tr{color:#fff; font-weight:600}
+
+  /* ── Section 5 : 언어 · 번역 방식 ───────────────────────────── */
+  .langs{padding:clamp(80px, 8vw, 128px) 0; border-top:1px solid var(--hair)}
+  .lang-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:clamp(28px, 4vw, 64px)}
+  .list-title{padding-bottom:14px; border-bottom:1px solid var(--ink); font-size:13px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--ink)}
+  .rows li{padding:16px 0; border-bottom:1px solid var(--hair)}
+  .rows b{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 8px; font-size:15.5px; font-weight:700; letter-spacing:-.015em; color:var(--ink)}
+  .rows em{font-style:normal; font-size:11.5px; font-weight:600; letter-spacing:0; color:var(--muted); border:1px solid var(--hair); padding:1px 6px}
+  .rows span{display:block; margin-top:4px; font-size:13.5px; line-height:1.65; color:var(--muted)}
+  .lang-board{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:clamp(28px, 4vw, 64px); margin-top:clamp(40px, 4.6vw, 64px)}
+  .lb-block h3{margin-bottom:14px; font-size:16px; font-weight:700; letter-spacing:-.015em; color:var(--ink)}
+  .lb-tags{display:flex; flex-wrap:wrap; gap:8px}
+  .lb-tags span{display:inline-flex; align-items:center; padding:7px 12px; border:1px solid var(--hair); background:#fff; font-size:13.5px; font-weight:600; color:var(--ink); line-height:1.3}
+  .lb-tags span.on{background:var(--ink); border-color:var(--ink); color:#fff}
+  .lb-block p{margin-top:14px; font-size:13.5px; line-height:1.75; color:var(--muted)}
+  .lb-block p code{font-family:var(--mono); font-size:.9em; background:#F4F4F2; border:1px solid #EAEAE6; padding:1px 5px; color:var(--ink-2)}
+  .privacy-note{margin-top:clamp(36px, 4vw, 56px); padding-top:24px; border-top:1px solid var(--hair); font-size:14px; line-height:1.8; color:var(--muted)}
+  .privacy-note b{color:var(--ink)}
+  .flow-line{display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin-top:12px; font-size:12.5px; color:var(--faint)}
+  .flow-line span{color:var(--muted)}
+
+  /* ── Section 6 : 스토어 공개 상태 · 설치 전 확인 ─────────────── */
+  .store{padding:clamp(80px, 8vw, 128px) 0; border-top:1px solid var(--hair)}
+  .store-grid{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:clamp(28px, 4vw, 64px); align-items:start}
+  .check-list{border-top:1px solid var(--ink)}
+  .check-list li{display:grid; grid-template-columns:22px 1fr; gap:12px; padding:18px 0; border-bottom:1px solid var(--hair); font-size:14.5px; line-height:1.78; color:var(--muted)}
+  .check-list b{color:var(--ink); font-weight:600}
+  .ck{display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; margin-top:4px; border:1px solid var(--ink); font-size:11px; font-weight:800; color:var(--ink); line-height:1}
+  .store-panel{border:1px solid var(--ink); padding:clamp(22px, 3vw, 36px)}
+  .store-row{display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px 0; border-bottom:1px solid var(--hair)}
+  .store-row:first-of-type{border-top:1px solid var(--hair); margin-top:6px}
+  .store-name{display:flex; flex-direction:column; gap:4px; font-size:15.5px; font-weight:700; letter-spacing:-.015em; color:var(--ink)}
+  .store-name small{font-size:12px; font-weight:500; letter-spacing:.01em; color:var(--faint)}
+  .store-state{flex:0 0 auto; padding:4px 9px; background:var(--ink); color:#fff; font-size:11.5px; font-weight:700; letter-spacing:.04em; white-space:nowrap}
+  .store-explain{margin-top:18px; font-size:13px; line-height:1.75; color:var(--muted)}
+  .store-explain b{color:var(--ink); font-weight:600}
+  .store-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+  .btn-dark{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:0 16px;
+    background:var(--ink); border:1px solid var(--ink); border-radius:0; color:#fff; font-size:13.5px; font-weight:600; letter-spacing:-.01em; white-space:nowrap;
+    cursor:pointer; transition:background .2s, color .2s;
+  }
+  .btn-dark:hover,.btn-dark:focus-visible{background:#fff; color:var(--ink)}
+  .pre-badge{font-size:11px; font-weight:500; opacity:.68; margin-left:2px}
+  .billing{margin-top:24px; padding-top:18px; border-top:1px solid var(--hair)}
+  .billing-head{font-size:11.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--faint)}
+  .billing-item{display:flex; justify-content:space-between; align-items:center; gap:14px; padding:12px 0; border-bottom:1px solid var(--hair)}
+  .billing-item b{display:block; font-size:14.5px; letter-spacing:-.015em; color:var(--ink)}
+  .billing-item small{display:block; margin-top:2px; font-size:12px; color:var(--faint)}
+  .billing-item em{font-style:normal; font-size:17px; font-weight:700; letter-spacing:-.01em; color:var(--ink)}
+  .billing-foot{margin-top:10px; font-size:12px; line-height:1.65; color:var(--faint)}
+
+  /* ── Section 7 : FAQ ────────────────────────────────────────── */
+  .faq-sec{padding:clamp(80px, 8vw, 128px) 0; border-top:1px solid var(--hair)}
+  .faq{border-top:1px solid var(--ink)}
+  .faq details{border-bottom:1px solid var(--hair)}
+  .faq summary{list-style:none; display:flex; align-items:flex-start; justify-content:space-between; gap:20px; padding:22px 0; cursor:pointer; font-size:clamp(15.5px, 1.35vw, 18px); font-weight:700; letter-spacing:-.02em; line-height:1.5; color:var(--ink)}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+"; flex:0 0 auto; font-size:20px; font-weight:400; line-height:1.25; color:var(--faint); transition:color .2s}
+  .faq details[open] summary::after{content:"−"; color:var(--ink)}
+  .faq details p{max-width:940px; padding:0 0 24px; font-size:14.5px; line-height:1.85; color:var(--muted)}
+  .faq details p strong{color:var(--ink); font-weight:600}
+
+  /* ── Section 8 : 마지막 CTA ─────────────────────────────────── */
+  .final{background:var(--black); color:#fff; padding:clamp(88px, 9vw, 144px) 0; text-align:center}
+  .final .sec-kicker{color:#fff; margin-bottom:20px}
+  .final-title{font-family:var(--serif); font-weight:700; font-size:clamp(32px, 4.4vw, 60px); line-height:1.18; letter-spacing:-.03em; color:#fff}
+  .final-lead{max-width:640px; margin:22px auto 0; font-size:clamp(14.5px, 1.15vw, 16.5px); line-height:1.85; color:#A3A3A3}
+  .final .hero-actions{justify-content:center; margin-top:36px}
+
+  /* ── Section 9 : 다크 사이트맵 푸터 ─────────────────────────── */
+  .footer{background:var(--black); color:#fff; border-top:1px solid rgba(255,255,255,.14)}
+  .footer-top{
+    width:min(100% - 2 * var(--gutter), var(--maxw)); margin:0 auto;
+    padding:clamp(56px, 6vw, 88px) 0 clamp(44px, 5vw, 68px);
+    display:grid; grid-template-columns:minmax(210px, 1.35fr) repeat(4, 1fr); gap:clamp(24px, 3vw, 44px);
+  }
+  .footer-logo{display:inline-block; font-size:22px; font-weight:800; letter-spacing:.32em; line-height:1; color:#fff}
+  .footer-lead{margin-top:20px; max-width:250px; font-size:14px; line-height:1.8; color:#9A9A9A}
+  .footer-col h3{padding:0 0 16px; font-size:13.5px; font-weight:700; letter-spacing:.03em; color:#fff}
+  .footer-col li a,.footer-col li .f-muted{display:inline-block; padding:6px 0; font-size:13.5px; line-height:1.45; color:#8F8F8F; transition:color .2s ease}
+  .footer-col li a:hover,.footer-col li a:focus-visible{color:#fff}
+  .footer-col li .f-muted{color:#6F6F6F}
+  .footer-bottom-wrap{border-top:1px solid rgba(255,255,255,.14)}
+  .footer-bottom{
+    width:min(100% - 2 * var(--gutter), var(--maxw)); margin:0 auto; padding:26px 0 34px;
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 24px;
+    font-size:12.5px; letter-spacing:.01em; color:#7C7C7C;
   }
 
-  /* ── 히어로 ─────────────────────────────────────────── */
-  .hero{position:relative; padding:52px 0 46px; overflow:hidden}
-  .hero-grid{display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); gap:44px; align-items:center}
-  .eyebrow{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:800; letter-spacing:.06em;
-           text-transform:uppercase; color:var(--mint); background:rgba(62,230,196,.1);
-           border:1px solid rgba(62,230,196,.26); padding:4px 11px; border-radius:999px}
-  h1{font-size:clamp(28px,4.1vw,48px); line-height:1.15; margin:14px 0 18px; font-weight:900; letter-spacing:-.035em; word-break:keep-all}
-  .grad{background:linear-gradient(100deg,var(--mint),var(--sky) 55%,var(--violet));
-        -webkit-background-clip:text; background-clip:text; color:transparent}
-  .lead{font-size:clamp(15px,1.7vw,18px); color:#b8c5e0; max-width:580px; margin:0 0 24px; line-height:1.72}
-  .lead strong{color:#fff}
-  .cta-row{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
-  .trust{list-style:none; padding:0; margin:22px 0 0; display:flex; flex-wrap:wrap; gap:8px}
-  .chip{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:#cfdcf5;
-        background:rgba(255,255,255,.05); border:1px solid var(--line); padding:6px 11px; border-radius:999px}
-  .chip.ok{color:#a6f6e4; border-color:rgba(62,230,196,.28); background:rgba(62,230,196,.08)}
-  .hero-visual{min-width:0}
-  @media (max-width: 960px){
-    .hero{padding:34px 0 36px}
-    .hero-grid{grid-template-columns:minmax(0,1fr); gap:30px}
+  /* ── 스토어 안내 토스트 ─────────────────────────────────────── */
+  .store-notice{
+    position:fixed; left:50%; bottom:24px; z-index:200; transform:translate(-50%, 20px);
+    display:flex; align-items:center; gap:12px; width:max-content; max-width:min(92vw, 560px);
+    padding:14px 16px; background:#111; color:#fff; border:1px solid #2a2a2a;
+    opacity:0; pointer-events:none; transition:opacity .28s ease, transform .28s ease;
   }
+  .store-notice.show{opacity:1; transform:translate(-50%, 0); pointer-events:auto}
+  .sn-ic{flex:0 0 auto; width:22px; height:22px; border:1px solid rgba(255,255,255,.6); display:grid; place-items:center; font-size:12px; font-weight:800}
+  .store-notice p{font-size:13px; line-height:1.6; color:#CFCFCF}
+  .store-notice p b{color:#fff; font-weight:600}
+  .store-notice .x{appearance:none; flex:0 0 auto; background:none; border:0; color:#9a9a9a; font-size:14px; cursor:pointer; padding:4px}
+  .store-notice .x:hover{color:#fff}
 
-  /* ── 폰 프레임 ─────────────────────────────────────── */
-  .phone{width:min(330px,100%); margin:0 auto; padding:9px; border-radius:46px;
-         background:linear-gradient(150deg,#33406a 0%,#0b1124 34%,#141d38 70%,#2a3760 100%);
-         box-shadow:0 30px 60px -20px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.08), inset 0 1px 0 rgba(255,255,255,.18)}
-  .screen{position:relative; height:660px; border-radius:38px; background:#0a1226; overflow:hidden;
-          display:flex; flex-direction:column; color:#eef4ff}
-  .sbar{height:28px; flex:0 0 28px; display:flex; align-items:center; justify-content:space-between;
-        padding:0 18px; font-size:11px; font-weight:700; color:#dbe6ff; position:relative; z-index:4; background:#0a1226}
-  .sbar .cam{position:absolute; left:50%; top:8px; width:11px; height:11px; margin-left:-5px; border-radius:50%;
-             background:#02040a; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-  .sbar .sicons{display:flex; align-items:center; gap:4px}
-  .sbar .sicons i{display:block; width:12px; height:8px; border-radius:2px; background:#cfe0ff; opacity:.85}
-  .sbar .sicons i.bat{width:17px; border-radius:3px; border:1px solid #cfe0ff; background:linear-gradient(90deg,#cfe0ff 70%,transparent 70%)}
+  /* ── 등장 애니메이션 ────────────────────────────────────────── */
+  html.anim-ready .reveal{opacity:0; transform:translateY(18px); transition:opacity .85s ease, transform .95s cubic-bezier(.2,.7,.2,1)}
+  html.anim-ready .reveal.in{opacity:1; transform:none}
 
-  /* ── 장면(플레이어) ─────────────────────────────────── */
-  .player{position:relative; flex:1; min-height:0; overflow:hidden}
-  .scene{position:absolute; inset:0; overflow:hidden}
-  .scene-drama .sky{position:absolute; inset:0; background:linear-gradient(180deg,#0d1948 0%,#352a72 34%,#bf5b88 62%,#ffad78 84%,#ffd59c 100%)}
-  .scene-drama .sun{position:absolute; right:17%; top:34%; width:76px; height:76px; border-radius:50%;
-                    background:radial-gradient(circle,#fff2c0 0 38%,#ffce7a 70%,rgba(255,190,110,0) 72%);
-                    box-shadow:0 0 64px 22px rgba(255,190,120,.34)}
-  .scene-drama .hill{position:absolute; width:130%; height:32%; border-radius:50% 50% 0 0 / 100% 100% 0 0; bottom:20%}
-  .scene-drama .h1{left:-34%; background:linear-gradient(180deg,#2b2464,#141735)}
-  .scene-drama .h2{left:34%; bottom:16%; background:linear-gradient(180deg,#221d55,#0e1130)}
-  .scene-drama .skyline{position:absolute; left:0; right:0; bottom:0; height:33%;
-    background:linear-gradient(180deg,rgba(8,10,30,0) 0%,rgba(8,10,30,.86) 52%,#070a1c 100%);
-    -webkit-clip-path:polygon(0 100%,0 46%,8% 46%,8% 26%,16% 26%,16% 50%,26% 50%,26% 15%,35% 15%,35% 42%,46% 42%,46% 28%,56% 28%,56% 52%,66% 52%,66% 20%,76% 20%,76% 46%,86% 46%,86% 32%,95% 32%,95% 56%,100% 56%,100% 100%);
-            clip-path:polygon(0 100%,0 46%,8% 46%,8% 26%,16% 26%,16% 50%,26% 50%,26% 15%,35% 15%,35% 42%,46% 42%,46% 28%,56% 28%,56% 52%,66% 52%,66% 20%,76% 20%,76% 46%,86% 46%,86% 32%,95% 32%,95% 56%,100% 56%,100% 100%)}
-  .scene-drama .base{position:absolute; left:0; right:0; bottom:0; height:15%; background:linear-gradient(180deg,rgba(7,10,28,0),#070a1c 45%)}
-  .scene-drama .vignette{position:absolute; inset:0; background:radial-gradient(120% 90% at 50% 28%,transparent 42%,rgba(3,6,18,.55) 100%)}
-  .scene-lecture{background:linear-gradient(180deg,#101b34 0%,#16233f 100%)}
-  .scene-lecture .board{position:absolute; left:8%; right:8%; top:16%; bottom:26%; border-radius:12px;
-    background:linear-gradient(180deg,#f5f8ff,#e7eefb); box-shadow:0 14px 30px rgba(0,0,0,.35); padding:16px 14px; color:#16233f}
-  .scene-lecture .board b{display:block; font-size:13px; letter-spacing:-.01em}
-  .scene-lecture .board span{display:block; margin-top:10px; font-size:11px; color:#39507a; font-family:ui-monospace,Menlo,Consolas,monospace}
-  .scene-lecture .board i{display:block; height:6px; border-radius:99px; background:#cfdcf3; margin-top:8px}
-  .scene-lecture .board i:nth-of-type(2){width:72%}
-  .scene-lecture .board i:nth-of-type(3){width:52%}
-  .scene-lecture .vignette{position:absolute; inset:0; background:radial-gradient(120% 90% at 50% 40%,transparent 45%,rgba(3,8,20,.55) 100%)}
-  .scene-bokeh{background:linear-gradient(160deg,#2a1650 0%,#17305e 55%,#0b1734 100%)}
-  .scene-bokeh .b1,.scene-bokeh .b2,.scene-bokeh .b3{position:absolute; border-radius:50%; filter:blur(2px); opacity:.7}
-  .scene-bokeh .b1{width:90px; height:90px; left:12%; top:18%; background:radial-gradient(circle,#ffd98a 0 30%,rgba(255,217,138,0) 70%)}
-  .scene-bokeh .b2{width:130px; height:130px; right:8%; top:34%; background:radial-gradient(circle,#7dffd9 0 24%,rgba(125,255,217,0) 70%)}
-  .scene-bokeh .b3{width:110px; height:110px; left:30%; bottom:18%; background:radial-gradient(circle,#ff9dc4 0 26%,rgba(255,157,196,0) 70%)}
-
-  .player-top{position:absolute; top:8px; left:10px; right:10px; display:flex; justify-content:space-between;
-              align-items:center; z-index:2; font-size:11px; color:#e7eeff}
-  .pchip{background:rgba(4,8,20,.55); border:1px solid rgba(255,255,255,.14); border-radius:999px; padding:3px 8px; font-weight:700}
-  .player-bottom{position:absolute; left:12px; right:12px; bottom:12px; z-index:2}
-  .pbar{height:4px; border-radius:99px; background:rgba(255,255,255,.22); overflow:hidden}
-  .pbar i{display:block; height:100%; width:35%; border-radius:99px; background:linear-gradient(90deg,var(--mint),var(--sky)); animation:heroProg 26s linear infinite}
-  .pctl{display:flex; justify-content:space-between; align-items:center; margin-top:8px; color:#dfe8ff; font-size:12px; font-weight:700}
-  .pctl .play{width:20px; height:20px; border-radius:50%; background:rgba(255,255,255,.16); display:grid; place-items:center; font-size:9px}
-  @keyframes heroProg{from{width:18%} to{width:96%}}
-
-  .overlay-caption{position:absolute; left:12px; right:12px; bottom:66px; z-index:3;
-    background:rgba(5,9,22,.86); border:1px solid rgba(255,255,255,.14); border-radius:16px;
-    padding:10px 12px 11px; box-shadow:0 10px 30px rgba(0,0,0,.45)}
-  .oc-head{display:flex; align-items:center; gap:6px; font-size:10.5px; color:#9fe9d6; font-weight:800; margin-bottom:5px}
-  .oc-lang{margin-left:auto; color:#b7c6e4; font-weight:700}
-  .live-dot{width:7px; height:7px; border-radius:50%; background:var(--mint); box-shadow:0 0 0 0 rgba(62,230,196,.55); animation:pulse 1.8s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,230,196,.55)} 70%{box-shadow:0 0 0 7px rgba(62,230,196,0)} 100%{box-shadow:0 0 0 0 rgba(62,230,196,0)}}
-  .oc-text{margin:0; font-size:15.5px; font-weight:800; line-height:1.45; letter-spacing:-.01em; text-shadow:0 1px 2px rgba(0,0,0,.55);
-           transition:opacity .18s ease, transform .18s ease}
-  .oc-text.swap{opacity:0; transform:translateY(4px)}
-
-  /* ── 히어로 체험 컨트롤 ─────────────────────────────── */
-  .demo-ctrl{margin:16px auto 0; max-width:360px; display:flex; flex-wrap:wrap; gap:6px; justify-content:center; align-items:center}
-  .demo-ctrl .ctrl-label{width:100%; text-align:center; font-size:11.5px; color:var(--muted); font-weight:700; letter-spacing:.02em; margin-bottom:2px}
-  .lang-chip{border:1px solid var(--line); background:rgba(255,255,255,.05); color:#d5e0f6; font-weight:800;
-             font-size:12.5px; padding:6px 11px; border-radius:999px; cursor:pointer}
-  .lang-chip.is-on{background:linear-gradient(180deg,#5af2d6,#16c2a2); color:#04211c; border-color:transparent}
-
-  /* ── 섹션 공통 ─────────────────────────────────────── */
-  .band{padding:78px 0; position:relative}
-  .band + .band{border-top:1px solid rgba(255,255,255,.06)}
-  .sec-head{max-width:760px; margin-bottom:34px}
-  h2{font-size:clamp(24px,3.2vw,38px); margin:12px 0 12px; line-height:1.24; letter-spacing:-.03em; font-weight:900; word-break:keep-all}
-  .sec-head p{color:#aebbd8; font-size:16px; line-height:1.72; margin:0}
-  .sec-head p strong{color:#fff}
-  @media (max-width: 640px){ .band{padding:56px 0} }
-
-  .two-col{display:grid; grid-template-columns:minmax(0,330px) minmax(0,1fr); gap:46px; align-items:center}
-  .two-col.top{align-items:start}
-  @media (max-width: 920px){ .two-col{grid-template-columns:minmax(0,1fr); gap:30px} }
-
-  /* ── 앱 UI 공용 조각 ─────────────────────────────────── */
-  .appbar{height:46px; flex:0 0 46px; display:flex; align-items:center; gap:10px; padding:0 14px;
-          font-size:15px; font-weight:800; border-bottom:1px solid rgba(255,255,255,.08); background:rgba(10,18,38,.92)}
-  .appbar .back{font-size:17px; color:#cfe0ff; line-height:1}
-  .app-body{flex:1; min-height:0; padding:12px 14px 14px; display:flex; flex-direction:column; gap:10px; overflow:hidden}
-  .uicard{background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.09); border-radius:14px; padding:10px 12px}
-  .uicard h4{margin:0 0 7px; font-size:11.5px; color:#9fb0d2; font-weight:800; letter-spacing:.02em}
-  .uichips{display:flex; flex-wrap:wrap; gap:6px}
-  .uichip{font-size:11.5px; font-weight:700; padding:5px 9px; border-radius:999px; border:1px solid rgba(255,255,255,.14);
-          color:#d8e2f8; background:rgba(255,255,255,.03)}
-  .uichip.on{background:var(--mint); color:#04211c; border-color:transparent; font-weight:800}
-  .uirow{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 0;
-         border-bottom:1px solid rgba(255,255,255,.06); font-size:12.5px; font-weight:700}
-  .uirow:last-child{border-bottom:0}
-  .uirow .sub{display:block; font-size:10.5px; color:#8b9bbd; font-weight:500; margin-top:2px}
-  .uirow .chev{color:#6f82a8; font-size:14px}
-  .uiradio{width:16px; height:16px; border-radius:50%; border:2px solid #5f7196; flex:0 0 auto}
-  .uiradio.on{border-color:var(--mint); background:radial-gradient(circle,var(--mint) 0 45%,transparent 50%)}
-  .uibtn{width:100%; height:42px; border-radius:12px; border:0; cursor:pointer; font-weight:900; font-size:13.5px;
-         background:linear-gradient(180deg,#5af2d6,#16c2a2); color:#04211c}
-  .uibtn.off{background:rgba(255,255,255,.08); color:#9fb0d2}
-  .ad-banner{margin-top:auto; height:42px; flex:0 0 42px; border-radius:10px; border:1px dashed rgba(255,255,255,.18);
-             display:flex; align-items:center; justify-content:center; gap:6px; font-size:10.5px; color:#8998b8;
-             background:rgba(255,255,255,.03)}
-  .ad-banner b{font-size:9.5px; font-weight:900; color:#cfe0ff; background:rgba(255,255,255,.1); padding:1px 5px; border-radius:4px}
-  .eng-screen .app-body{gap:7px; padding:9px 11px 10px}
-  .eng-screen .uicard{padding:8px 10px; border-radius:12px}
-  .eng-screen .uicard h4{margin-bottom:4px; font-size:10.5px}
-  .eng-screen .uirow{padding:5px 0; font-size:11.5px}
-  .eng-screen .uirow .sub{font-size:9.5px; margin-top:1px}
-  .eng-screen .ad-banner{height:32px; flex-basis:32px; font-size:9.5px}
-
-  /* ── 실시간 자막 섹션 ───────────────────────────────── */
-  .flow{display:flex; flex-direction:column; gap:12px}
-  .flow-step{display:grid; grid-template-columns:96px minmax(0,1fr); gap:14px; align-items:center; padding:12px;
-             border-radius:18px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08)}
-  .flow-step h3{margin:0 0 4px; font-size:15.5px; font-weight:900}
-  .flow-step p{margin:0; font-size:13px; color:#a9b8d6; line-height:1.62}
-  .flow-mini{width:96px; height:112px; border-radius:14px; background:#0a1226; border:1px solid rgba(255,255,255,.12);
-             position:relative; overflow:hidden; display:flex; flex-direction:column; padding:8px; font-size:8.5px; color:#cfe0ff; gap:4px}
-  .flow-mini .fm-title{font-size:8.5px; font-weight:800; color:#fff; line-height:1.3}
-  .flow-mini .fm-sub{font-size:7.5px; color:#8fa1c4; line-height:1.35}
-  .flow-mini .fm-btnrow{display:flex; gap:4px; margin-top:auto}
-  .flow-mini .fm-btn{flex:1; text-align:center; padding:3px 0; border-radius:5px; font-size:7.5px; font-weight:800; background:rgba(255,255,255,.1)}
-  .flow-mini .fm-btn.p{background:var(--mint); color:#04211c}
-  .flow-mini .fm-cap{margin-top:auto; background:rgba(5,9,22,.85); border:1px solid rgba(255,255,255,.16); border-radius:7px; padding:4px 5px; font-size:7.5px; font-weight:800; line-height:1.35}
-  .flow-mini .fm-dot-row{display:flex; gap:3px}
-  .flow-mini .fm-dot{flex:1; height:14px; border-radius:5px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); display:grid; place-items:center; font-size:7px}
-  .flow-mini .fm-dot.on{background:var(--mint); color:#04211c; font-weight:800; border-color:transparent}
-  .flow-mini .fm-perm{position:absolute; inset:14px 8px 8px; background:#101a33; border:1px solid rgba(255,255,255,.14); border-radius:8px; padding:6px; display:flex; flex-direction:column; gap:4px}
-  .privacy-strip{margin-top:14px; padding:14px 16px; border-radius:16px; font-size:13px; color:#c8d6f0; line-height:1.7;
-                 background:linear-gradient(135deg,rgba(62,230,196,.1),rgba(90,167,255,.08)); border:1px solid rgba(62,230,196,.22)}
-  .privacy-strip b{color:#fff}
-  .privacy-strip .flowline{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:8px; font-size:12px}
-  .privacy-strip .fnode{background:rgba(6,14,30,.55); border:1px solid rgba(255,255,255,.14); border-radius:999px; padding:4px 10px; font-weight:700; color:#e3edff}
-  .privacy-strip .farrow{color:var(--mint); font-weight:900}
-
-  /* ── SRT 섹션 ───────────────────────────────────────── */
-  .srt-phone-wrap{min-width:0}
-  .srt-body{flex:1; min-height:0; display:flex; flex-direction:column; padding:12px 14px 14px; gap:8px; position:relative}
-  .srt-status{font-size:14.5px; font-weight:800; line-height:1.38}
-  .srt-detail{font-size:11.5px; color:#a9b8d6; line-height:1.5; min-height:34px}
-  .srt-btns{display:flex; gap:6px}
-  .abtn{flex:1; min-height:36px; border-radius:9px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.07);
-        color:#e9f1ff; font-weight:800; font-size:11.5px; cursor:pointer; padding:0 6px}
-  .abtn:disabled{opacity:.38; cursor:default}
-  .srt-body > .abtn, .sheet > .abtn{flex:0 0 auto; width:100%}
-  .abtn.primary{background:linear-gradient(180deg,#5af2d6,#16c2a2); color:#04211c; border:0}
-  .abtn.danger{color:#ffb4b4; border-color:rgba(255,120,120,.4)}
-  .srt-label{font-size:11px; color:#93a4c5; font-weight:800; margin-top:2px}
-  .srt-select{width:100%; height:36px; border-radius:9px; background:#111c36; color:#eaf2ff; border:1px solid rgba(255,255,255,.16);
-              font-size:12.5px; font-weight:700; padding:0 8px}
-  .srt-progress{height:6px; flex:0 0 6px; border-radius:99px; background:rgba(255,255,255,.12); overflow:hidden}
-  .srt-progress i{display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--mint),var(--sky)); transition:width .18s linear}
-  .srt-notice{font-size:11.5px; color:#8ff5df; background:rgba(62,230,196,.12); border:1px solid rgba(62,230,196,.3);
-              border-radius:9px; padding:6px 9px; font-weight:700}
-  .srt-ghost{margin-top:4px; border:1px dashed rgba(255,255,255,.2); border-radius:12px; padding:11px 12px; font-size:11.5px; line-height:1.65; color:#9fb2d4; background:rgba(255,255,255,.02)}
-  .srt-ghost b{color:#8ff5df}
-  .srt-ghost .sg-arrow{display:inline-grid; place-items:center; width:18px; height:18px; margin-right:4px; border-radius:50%; background:rgba(62,230,196,.16); color:#7ff0da; font-weight:900; font-size:11px; vertical-align:middle}
-  .srt-preview{list-style:none; margin:2px 0 0; padding:0; flex:1; min-height:0; overflow:hidden; display:flex; flex-direction:column; gap:5px}
-  .srt-preview li{font-size:11.5px; line-height:1.42; color:#e6eeff; padding:6px 9px; border-radius:9px;
-                  background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.07); overflow-wrap:anywhere}
-  .picker{position:absolute; inset:0; background:rgba(3,6,16,.72); backdrop-filter:blur(3px); z-index:8;
-          display:flex; flex-direction:column; justify-content:flex-end}
-  .picker[hidden]{display:none}
-  .sheet{background:#101a33; border-radius:18px 18px 0 0; border-top:1px solid rgba(255,255,255,.14);
-         padding:12px 14px 16px; display:flex; flex-direction:column; gap:8px}
-  .sheet h5{margin:0; font-size:12.5px; color:#b9c8e6; font-weight:800; display:flex; justify-content:space-between; align-items:center}
-  .sheet .x{background:none; border:0; color:#9fb0d2; font-size:15px; cursor:pointer; padding:2px 6px}
-  .file-row{display:flex; align-items:center; gap:9px; width:100%; text-align:left; background:rgba(255,255,255,.055);
-            border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:9px 10px; color:#eef4ff; cursor:pointer}
-  .file-row .fi{width:30px; height:30px; border-radius:8px; background:rgba(62,230,196,.16); color:#7ff0da;
-                display:grid; place-items:center; font-size:9.5px; font-weight:900; flex:0 0 auto}
-  .file-row b{display:block; font-size:12px}
-  .file-row span{display:block; font-size:10px; color:#93a4c5}
-  .fname-input{width:100%; height:36px; border-radius:9px; background:#0b1428; border:1px solid rgba(255,255,255,.18);
-               color:#eef4ff; font-size:12.5px; padding:0 10px; font-weight:800; display:flex; align-items:center}
-  .demo-reset{margin:14px auto 0; display:block; background:rgba(255,255,255,.05); border:1px solid var(--line);
-              color:#cfe0ff; font-weight:800; font-size:12.5px; padding:8px 14px; border-radius:999px; cursor:pointer}
-  .demo-reset:hover{background:rgba(255,255,255,.1)}
-
-  .side-stack{display:flex; flex-direction:column; gap:16px; min-width:0}
-  .entry-card{display:grid; grid-template-columns:156px minmax(0,1fr); gap:16px; align-items:center; padding:16px;
-              border-radius:20px; background:rgba(255,255,255,.03); border:1px solid var(--line)}
-  .entry-card h3{margin:0 0 5px; font-size:16px; font-weight:900}
-  .entry-card p{margin:0; font-size:13px; color:#a9b8d6; line-height:1.65}
-  .mini-settings{background:#0a1226; border-radius:14px; border:1px solid rgba(255,255,255,.12); padding:8px; font-size:9.5px; color:#c7d5ef}
-  .mini-settings .ms-title{font-size:9px; font-weight:800; color:#8fa1c4; padding:2px 6px 5px}
-  .mini-settings .ms-row{display:flex; justify-content:space-between; align-items:center; padding:5px 6px; border-radius:6px}
-  .mini-settings .ms-row.hl{background:rgba(62,230,196,.16); color:#8ff5df; font-weight:800; box-shadow:inset 0 0 0 1px rgba(62,230,196,.35)}
-  .feat{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; list-style:none; margin:0; padding:0}
-  .feat li{padding:12px 13px; border-radius:16px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08);
-           font-size:12.5px; line-height:1.6; color:#c0cde8; min-width:0}
-  .feat li b{display:flex; align-items:center; gap:7px; color:#fff; font-size:13px; margin-bottom:4px}
-  .feat li .ic{width:18px; height:18px; border-radius:6px; background:rgba(62,230,196,.16); color:#7ff0da; display:grid; place-items:center; font-size:10px; flex:0 0 auto}
-  .feat code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11px; background:rgba(255,255,255,.07);
-             padding:1px 5px; border-radius:5px; color:#d7f8f0; word-break:break-word}
-  @media (max-width: 600px){
-    .feat{grid-template-columns:minmax(0,1fr)}
-    .entry-card{grid-template-columns:minmax(0,1fr)}
-    .mini-settings{max-width:220px}
+  /* ── 반응형 ─────────────────────────────────────────────────── */
+  @media (max-width: 980px){
+    .feat-grid{grid-template-columns:1fr}
+    .feat{padding-top:24px}
+    .feat + .feat{border-left:0; border-top:1px solid var(--hair); padding-left:0; margin-left:0; margin-top:24px}
+    .lang-grid,.lang-board{grid-template-columns:1fr}
+    .store-grid{grid-template-columns:1fr}
+    .footer-top{grid-template-columns:repeat(2, minmax(0,1fr))}
+    .footer-brand{grid-column:1 / -1; margin-bottom:8px}
+    .footer-lead{max-width:420px}
   }
-  .trace{margin-top:26px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
-  .trace-card{background:#060b19; border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:14px 16px;
-              font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11.5px; line-height:1.72;
-              color:#b9c9e6; min-width:0; overflow-wrap:anywhere}
-  .trace-card h4{font-family:Pretendard,"Noto Sans KR",sans-serif; margin:0 0 8px; font-size:12px; color:#8ea2c6;
-                 font-weight:800; display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap}
-  .trace-card h4 span{color:#7ff0da; font-weight:800; font-size:11px}
-  .trace-card pre{margin:0; white-space:pre-wrap; word-break:break-word; font:inherit}
-  .trace-card .tc{color:#5eead4}
-  .trace-card .tr{color:#fff}
-  .trace-card .ar{color:#ffc857}
-  @media (max-width: 760px){ .trace{grid-template-columns:minmax(0,1fr)} }
-
-  /* ── 사용 장면 ─────────────────────────────────────── */
-  .scenes-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px}
-  .scene-col{min-width:0; text-align:center}
-  .scene-col h3{margin:16px 0 6px; font-size:17px; font-weight:900}
-  .scene-col p{margin:0; font-size:13px; color:#a9b8d6; line-height:1.65}
-  .phone.sm{width:min(250px,100%); padding:7px; border-radius:36px}
-  .phone.sm .screen{height:480px; border-radius:30px}
-  .phone.sm .sbar{height:22px; flex-basis:22px; font-size:9px; padding:0 12px}
-  .phone.sm .sbar .cam{display:none}
-  .phone.sm .player-top{font-size:9px; top:6px; left:8px; right:8px}
-  .phone.sm .player-bottom{left:8px; right:8px; bottom:8px}
-  .phone.sm .pctl{font-size:9px; margin-top:5px}
-  .phone.sm .overlay-caption{left:8px; right:8px; bottom:46px; padding:7px 8px; border-radius:12px}
-  .phone.sm .oc-head{font-size:8px; margin-bottom:3px}
-  .phone.sm .oc-text{font-size:11.5px; line-height:1.4}
-  .phone.sm .scene-drama .sun{width:52px; height:52px}
-  .phone.sm .scene-lecture .board{left:7%; right:7%; top:13%; bottom:22%; padding:10px 9px}
-  .phone.sm .scene-lecture .board b{font-size:10px}
-  .phone.sm .scene-lecture .board span{font-size:8.5px; margin-top:6px}
-  .phone.sm .appbar{height:36px; flex-basis:36px; font-size:11.5px; padding:0 10px}
-  .phone.sm .srt-body{padding:9px 10px 10px; gap:5px}
-  .phone.sm .srt-status{font-size:11.5px}
-  .phone.sm .srt-detail{font-size:9px; min-height:0}
-  .phone.sm .srt-preview li{font-size:9.5px; padding:4px 7px; line-height:1.4}
-  .phone.sm .srt-notice{font-size:9px; padding:4px 7px}
-  .phone.sm .abtn{min-height:28px; font-size:9.5px; flex:0 0 auto}
-  @media (max-width: 960px){
-    .scenes-grid{grid-template-columns:minmax(0,1fr); gap:34px; max-width:360px; margin:0 auto}
+  @media (max-width: 900px){
+    .show{padding:clamp(48px, 8vw, 72px) 0}
+    .show-grid{grid-template-columns:1fr}
+    .show-media{order:2; min-height:0; aspect-ratio:4 / 5; max-height:560px; width:100%}
+    .show--reverse .show-media{order:2}
+    .show--reverse .show-copy{order:1}
+    .show-copy{padding:clamp(26px, 5vw, 40px) 0}
+    .show--reverse .show-copy{padding:0 0 clamp(26px, 5vw, 40px)}
+    .show:not(.show--srt) .show-copy{padding-bottom:0}
+    .show--srt{padding-bottom:0}
+    .trace{grid-template-columns:1fr}
+    .trace-card + .trace-card{border-left:0; border-top:1px solid #262626}
   }
-
-  /* ── 번역 방식 ─────────────────────────────────────── */
-  .lang-board{display:flex; flex-direction:column; gap:14px; min-width:0}
-  .lb-block{padding:16px 18px; border-radius:18px; background:rgba(255,255,255,.03); border:1px solid var(--line)}
-  .lb-block h3{margin:0 0 10px; font-size:15px; font-weight:900}
-  .lb-arrow{margin-top:10px; font-size:12.5px; color:#a9b8d6; line-height:1.7}
-  .lb-arrow b{color:#8ff5df}
-  .lang-board .uichip{font-size:12.5px; padding:6px 11px}
-
-  /* ── 설치 전 확인 ───────────────────────────────────── */
-  .check-grid{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:26px; align-items:start}
-  .check-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
-  .check-list li{display:grid; grid-template-columns:24px minmax(0,1fr); gap:10px; padding:12px 14px; border-radius:14px;
-                 background:rgba(255,255,255,.03); border:1px solid var(--line); font-size:13.5px; line-height:1.65; color:#c2cfe9}
-  .check-list li b{color:#fff}
-  .check-list .ck{width:24px; height:24px; border-radius:8px; display:grid; place-items:center; font-size:12px; font-weight:900;
-                  background:rgba(62,230,196,.14); color:#7ff0da}
-  .check-list .ck.warn{background:rgba(255,200,87,.14); color:#ffd479}
-  .store-state{display:flex; flex-direction:column; gap:10px; padding:16px 18px; border-radius:18px;
-               background:rgba(255,255,255,.03); border:1px solid var(--line)}
-  .store-state h3{margin:0 0 2px; font-size:15px; font-weight:900}
-  .store-row{display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:12px; background:rgba(6,12,26,.55);
-             border:1px solid rgba(255,255,255,.09); font-size:13px; font-weight:700}
-  .store-row .si{width:28px; height:28px; border-radius:8px; display:grid; place-items:center; background:rgba(255,255,255,.08); font-size:13px; flex:0 0 auto}
-  .store-row .sb{display:block; font-size:11px; color:#93a4c5; font-weight:600; margin-top:1px}
-  .store-row .st{margin-left:auto; font-size:11px; font-weight:800; color:#ffd479; background:rgba(255,200,87,.12);
-                 border:1px solid rgba(255,200,87,.3); border-radius:999px; padding:3px 9px; white-space:nowrap}
-  .store-row a.st-link{text-decoration:underline; text-underline-offset:3px; color:#8ff5df}
-  .store-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:4px}
-  .billing{padding:14px 16px; border-radius:18px; background:#060b19; border:1px solid rgba(255,255,255,.1); margin-top:12px}
-  .billing-head{font-size:11px; color:#8fa1c4; font-weight:800; margin-bottom:8px}
-  .billing-item{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border-radius:12px;
-                background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.09)}
-  .billing-item b{display:block; font-size:13px}
-  .billing-item span{display:block; font-size:10.5px; color:#8fa1c4; margin-top:2px}
-  .billing-item em{font-style:normal; font-weight:900; font-size:14px; color:#8ff5df; white-space:nowrap}
-  .billing-foot{margin-top:8px; font-size:11px; color:#8fa1c4; line-height:1.6}
-  @media (max-width: 860px){ .check-grid{grid-template-columns:minmax(0,1fr)} }
-
-  /* ── FAQ ───────────────────────────────────────────── */
-  .faq{display:flex; flex-direction:column; gap:10px; max-width:860px}
-  details{background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:14px; padding:0 18px}
-  details[open]{border-color:rgba(62,230,196,.28); background:rgba(62,230,196,.045)}
-  summary{cursor:pointer; list-style:none; padding:16px 0; font-weight:800; font-size:15.5px; display:flex;
-          justify-content:space-between; gap:12px; align-items:center}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+"; font-size:20px; color:var(--mint); font-weight:700; flex:0 0 auto; line-height:1}
-  details[open] summary::after{content:"–"}
-  details p{margin:0 0 16px; color:#b3c0dc; font-size:14px; line-height:1.78}
-  details p code{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12px; background:rgba(255,255,255,.07); padding:1px 5px; border-radius:5px; color:#d7f8f0}
-
-  /* ── 마지막 CTA · 푸터 ──────────────────────────────── */
-  .final-wrap{padding:0 0 60px}
-  .final{position:relative; overflow:hidden; border-radius:26px; padding:40px 26px; text-align:center;
-         background:linear-gradient(135deg,rgba(62,230,196,.16),rgba(90,167,255,.12) 55%,rgba(157,140,255,.14));
-         border:1px solid rgba(255,255,255,.14)}
-  .final h2{margin:0 0 10px}
-  .final p{margin:0 auto 22px; max-width:620px; color:#c7d4ee; font-size:15px; line-height:1.7}
-  .final .cta-row{justify-content:center}
-  footer{border-top:1px solid rgba(255,255,255,.07); padding:26px 0 96px; color:#8b9bbd; font-size:12.5px; line-height:1.9}
-  footer .wrap{display:flex; flex-direction:column; gap:6px; align-items:center; text-align:center}
-  footer a{color:#cfe0ff; font-weight:700; text-decoration:underline; text-underline-offset:3px}
-  footer .fnav{display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:center}
-
-  /* ── 모바일 고정 CTA · 스토어 안내 ───────────────────── */
-  .sticky{display:none; position:fixed; left:0; right:0; bottom:0; z-index:45; padding:10px 14px calc(10px + env(safe-area-inset-bottom));
-          background:rgba(7,11,24,.92); backdrop-filter:blur(12px); border-top:1px solid rgba(255,255,255,.1);
-          align-items:center; gap:10px}
-  .sticky .st-txt{min-width:0; flex:1; font-size:12px; font-weight:700; color:#cfe0ff; line-height:1.35}
-  .sticky .st-txt b{display:block; font-size:13px; color:#fff}
-  .sticky .btn{flex:0 0 auto}
-  .sticky .st-btns{display:flex; gap:8px; flex:0 0 auto}
-  .store-notice{position:fixed; left:50%; bottom:26px; transform:translate(-50%,16px); width:min(460px,calc(100vw - 28px));
-                z-index:60; display:flex; gap:10px; align-items:flex-start; padding:13px 14px; border-radius:16px;
-                background:#121d39; border:1px solid rgba(62,230,196,.4); box-shadow:0 20px 50px rgba(0,0,0,.55);
-                opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease}
-  .store-notice.show{opacity:1; transform:translate(-50%,0); pointer-events:auto}
-  .store-notice .sn-ic{width:26px; height:26px; border-radius:8px; display:grid; place-items:center; flex:0 0 auto;
-                       background:rgba(62,230,196,.16); color:#7ff0da; font-weight:900; font-size:12px}
-  .store-notice p{margin:0; font-size:12.5px; line-height:1.6; color:#dbe6ff}
-  .store-notice p b{color:#fff}
-  .store-notice .x{background:none; border:0; color:#9fb0d2; font-size:15px; cursor:pointer; padding:0 4px; flex:0 0 auto}
-
   @media (max-width: 760px){
-    .sticky{display:flex}
-    .store-notice{bottom:86px}
-    footer{padding-bottom:104px}
+    :root{--header-h:60px}
+    .header-in{grid-template-columns:auto 1fr; column-gap:12px}
+    .brand{font-size:18px; letter-spacing:.26em}
+    .site-nav{justify-self:end; gap:14px}
+    .site-nav a{font-size:13px}
+    .site-nav a::after{bottom:14px}
+    .header-right{display:none}
+    .hero-scroll{height:46px}
+    .hero-scroll span{height:34px}
+    .sec-head{margin-bottom:30px}
+    .spec-list li{grid-template-columns:1fr; gap:4px}
+    .demo-band{padding:clamp(56px, 10vw, 80px) 0}
+    .faq summary{padding:18px 0}
+    .footer-col h3{padding-bottom:10px}
   }
-  @media (max-width: 430px){
-    .sticky .st-txt{display:none}
-    .sticky .st-btns{flex:1 1 auto}
-    .sticky .st-btns .btn{flex:1 1 0; padding:0 10px}
+  @media (max-width: 480px){
+    .brand{font-size:16px; letter-spacing:.2em}
+    .site-nav{gap:10px}
+    .site-nav a{font-size:12px}
+    .hero-inner{padding-left:16px; padding-right:16px; padding-bottom:84px}
+    .hero-actions{gap:8px}
+    .hero-btn{min-width:0; padding:0 16px; height:46px; font-size:13px}
+    .hero-sub{letter-spacing:.2em; text-indent:.2em}
+    .footer-top{gap:28px 20px}
   }
-
-  /* 등장 애니메이션 */
-  .reveal{opacity:0; transform:translateY(14px); transition:opacity .55s ease, transform .55s ease}
-  .reveal.in{opacity:1; transform:none}
-  @media (prefers-reduced-motion: reduce){
-    .reveal{opacity:1; transform:none; transition:none}
-    .pbar i, .live-dot{animation:none}
+  @media (max-width: 360px){
+    .site-nav{gap:8px}
+    .site-nav a{font-size:11.5px}
+    .brand{font-size:15px; letter-spacing:.16em}
+  }
+  @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
+    .hero-img{animation:none; transform:none}
+    .hero-title,.hero-sub,.hero-actions{animation:none; opacity:1; transform:none}
+    .hero-scroll span{animation:none}
+    html.anim-ready .reveal{opacity:1; transform:none; transition:none}
+    .show-media img,.show-media:hover img{transition:none; transform:none}
   }
 </style>
-<noscript><style>.reveal{opacity:1; transform:none}</style></noscript>
 </head>
 <body>
+<a class="skip" href="#features">본문으로 건너뛰기</a>
 
-<header class="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="LiveSub 홈으로">
-      <span class="logo" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="13" rx="3.2" fill="#071a2b"/><path d="M7 20l3.2-3h3.6L10.6 20H7z" fill="#071a2b"/><rect x="6" y="8.4" width="8" height="1.8" rx=".9" fill="#3ee6c4"/><rect x="6" y="11.6" width="12" height="1.8" rx=".9" fill="#5aa7ff"/></svg>
-      </span>
-      <span class="brand-t">LiveSub<em>실시간 번역 자막</em></span>
-    </a>
-    <nav class="links" aria-label="페이지 이동">
-      <a href="#live">실시간 자막</a>
-      <a href="#srt">SRT 파일 번역</a>
-      <a href="#scenes">사용 장면</a>
-      <a href="#engines">번역 방식</a>
-      <a href="#check">설치 전 확인</a>
-      <a href="#faq">자주 묻는 질문</a>
+<header class="site-header" id="siteHeader">
+  <div class="header-in">
+    <a class="brand" href="#top" aria-label="LiveSub 맨 위로">LIVESUB</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="#features">기능</a>
+      <a href="#srt">SRT 번역</a>
+      <a href="#engines">언어</a>
+      <a href="#store">스토어</a>
+      <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-store btn-sm nav-cta store-link" href="https://play.google.com/store/apps/details?id=com.netgamer.livesub&amp;referrer=utm_source%3Dweb_landing%26utm_medium%3Dbanner%26utm_campaign%3Dlivesub" target="_blank" rel="noopener" data-cta="store" data-store="google_play" data-placement="nav">
-      <span class="lbl-desktop">Google Play에서 받기</span><span class="lbl-mobile">출시 준비 중</span><span class="pre-badge">출시 준비 중</span>
-    </a>
+    <div class="header-right">
+      <a class="hub-link" href="https://netgamer.github.io/wzd-hub/?utm_source=livesub_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_hub" target="_blank" rel="noopener" data-outbound data-base="https://netgamer.github.io/wzd-hub/" data-campaign="wzd_hub" data-cta="hub" data-placement="header">WZD HUB</a>
+    </div>
   </div>
 </header>
 
 <main id="top">
 
   <!-- ───────────── 히어로 ───────────── -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <span class="eyebrow">Android · v1.4.0</span>
-        <h1>외국어 영상 위에<br /><span class="grad">한국어 자막이 따라옵니다</span></h1>
-        <p class="lead">LiveSub는 폰에서 재생되는 소리를 <strong>기기 안에서</strong> 알아듣고, 다른 앱 위에 한국어 자막을 띄웁니다. <strong>v1.4.0</strong>부터는 <strong>.srt 자막 파일</strong>도 통째로 번역합니다.</p>
-        <div class="cta-row">
-          <a class="btn btn-store btn-lg store-link" href="https://play.google.com/store/apps/details?id=com.netgamer.livesub&amp;referrer=utm_source%3Dweb_landing%26utm_medium%3Dbanner%26utm_campaign%3Dlivesub" target="_blank" rel="noopener" data-cta="store" data-store="google_play" data-placement="hero">
-            <span aria-hidden="true">▶</span> Google Play에서 받기 <span class="pre-badge">출시 준비 중</span>
-          </a>
-          <a class="btn btn-ostore btn-lg store-link" href="https://onesto.re/0001014904?utm_source=web_landing&amp;utm_medium=banner&amp;utm_campaign=livesub" target="_blank" rel="noopener" data-cta="store" data-store="onestore" data-placement="hero">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h2.2l2.1 9.2h9.1L19.4 8H7.2" stroke="#2a0710" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.6" cy="18.4" r="1.5" fill="#2a0710"/><circle cx="16.8" cy="18.4" r="1.5" fill="#2a0710"/></svg> 원스토어에서 받기 <span class="pre-badge">출시 준비 중</span>
-          </a>
-          <a class="btn btn-ghost btn-lg" href="#srt" data-cta="jump_srt" data-placement="hero">SRT 파일 번역 체험하기</a>
-        </div>
-        <ul class="trust">
-          <li class="chip ok">소리(오디오)는 기기 안에서만</li>
-          <li class="chip">日本語 · English · 中文 → 한국어</li>
-          <li class="chip">v1.4.0 SRT 파일 번역 추가</li>
-        </ul>
+  <section class="hero" aria-label="LiveSub">
+    <picture>
+      <source media="(max-width: 768px)" srcset="assets/hero-livesub-mobile.webp" width="672" height="1456" />
+      <img class="hero-img" src="assets/hero-livesub-wide.webp" width="1344" height="756" alt="어두운 영화관 스크린과 빛나는 음성 파형, 나무 테이블 위의 스마트폰" fetchpriority="high" decoding="async" />
+    </picture>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <h1 class="hero-title">LiveSub</h1>
+      <p class="hero-sub">실시간 음성 번역 자막 · v1.4.0 SRT</p>
+      <div class="hero-actions">
+        <a class="hero-btn is-primary store-link" href="https://play.google.com/store/apps/details?id=com.netgamer.livesub&amp;referrer=utm_source%3Dlivesub_landing%26utm_medium%3Dreferral%26utm_campaign%3Dlivesub" target="_blank" rel="noopener" data-cta="store" data-store="google_play" data-placement="hero">Google Play 출시 준비 중</a>
+        <a class="hero-btn store-link" href="https://onesto.re/0001014904?utm_source=livesub_landing&amp;utm_medium=referral&amp;utm_campaign=livesub" target="_blank" rel="noopener" data-cta="store" data-store="onestore" data-placement="hero">원스토어 출시 준비 중</a>
+        <a class="hero-btn" href="#srt" data-cta="jump_srt" data-placement="hero">SRT 번역 체험 ↓</a>
       </div>
+    </div>
+    <a class="hero-scroll" href="#features" aria-label="기능으로 내려가기"><span></span></a>
+  </section>
 
-      <div class="hero-visual">
-        <div class="phone">
-          <div class="screen" aria-label="다른 앱 영상 위에 뜬 LiveSub 한국어 자막 목업">
-            <div class="sbar"><span>8:12</span><span class="cam" aria-hidden="true"></span><span class="sicons" aria-hidden="true"><i></i><i></i><i class="bat"></i></span></div>
-            <div class="player">
-              <div class="scene scene-drama" aria-hidden="true">
-                <span class="sky"></span><span class="sun"></span><span class="hill h1"></span><span class="hill h2"></span><span class="skyline"></span><span class="base"></span><span class="vignette"></span>
-              </div>
-              <div class="player-top">
-                <span class="pchip">동영상 재생 · EP.04</span>
-                <span class="pchip" id="heroClock">00:12</span>
-              </div>
-              <div class="overlay-caption" id="heroCaption" aria-live="polite">
-                <div class="oc-head"><span class="live-dot" aria-hidden="true"></span><span>LiveSub 실시간 번역</span><span class="oc-lang" id="heroLangLabel">English → 한국어</span></div>
-                <p class="oc-text" id="heroText">이렇게 요리하는 법은 어디서 배웠어요?</p>
-              </div>
-              <div class="player-bottom">
-                <div class="pbar"><i></i></div>
-                <div class="pctl"><span class="play" aria-hidden="true">▶</span><span>00:12 / 42:10</span><span aria-hidden="true">CC · HD</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="demo-ctrl" role="group" aria-label="듣는 언어 체험">
-          <span class="ctrl-label">듣는 언어를 바꿔 보세요 — 자막이 바뀝니다</span>
-          <button type="button" class="lang-chip is-on" data-live-lang="en">English</button>
-          <button type="button" class="lang-chip" data-live-lang="ja">日本語</button>
-          <button type="button" class="lang-chip" data-live-lang="zh">中文</button>
-          <button type="button" class="lang-chip" data-live-lang="auto">자동 감지</button>
-        </div>
+  <!-- ───────────── 핵심 기능 3열 ───────────── -->
+  <section class="features" id="features" aria-labelledby="features-title" data-placement="features">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="sec-kicker">FEATURES</p>
+        <h2 class="sec-h2" id="features-title">영상 위에, 자막 파일 속에.</h2>
+        <p class="sec-lead">LiveSub는 폰에서 재생되는 소리를 <strong>기기 안에서</strong> 알아듣고 다른 앱 위에 한국어 자막을 띄웁니다. <strong>v1.4.0</strong>부터는 <strong>.srt 자막 파일</strong>도 통째로 번역합니다.</p>
+      </header>
+      <div class="feat-grid reveal">
+        <article class="feat">
+          <span class="feat-no">01</span>
+          <h3>실시간 기기 내 자막</h3>
+          <p>폰에서 재생되는 소리를 기기 안에서 받아 적고, 다른 앱 위의 자막 창에 한국어로 띄웁니다. 듣는 언어는 日本語 · English · 中文 또는 자동 감지.</p>
+        </article>
+        <article class="feat">
+          <span class="feat-no">02</span>
+          <h3>v1.4.0 .srt 자막 파일 통째 번역</h3>
+          <p>타임코드와 번호, 서식 태그는 원본 그대로 두고 본문만 번역합니다. 저장 언어 6개, 최대 2MB · 300블록 · 2만 자.</p>
+        </article>
+        <article class="feat">
+          <span class="feat-no">03</span>
+          <h3>오디오 외부 전송 없음</h3>
+          <p>음성 인식은 기기 안에서 실행되고 영상 소리는 서버로 올라가지 않습니다. 번역 방식에 따라 전송되는 것은 인식된 글자뿐이며, 온디바이스(ML Kit)는 전송 없이 번역합니다.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- ───────────── 실시간 자막 ───────────── -->
-  <section class="band" id="live">
+  <!-- ───────────── 실시간 자막 쇼케이스 ───────────── -->
+  <section class="show" id="live" aria-labelledby="live-title" data-placement="live">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">실시간 자막</span>
-        <h2>보고 있는 영상 위에,<br />한국어 자막이 따라붙습니다</h2>
-        <p>듣는 언어는 <strong>日本語 · English · 中文 (+자동 감지)</strong>, 번역 결과는 <strong>한국어</strong>로 표시됩니다. 영상 앱을 바꾸지 않아도 다른 앱 위에 자막 창이 뜹니다.</p>
-      </div>
+      <div class="show-grid">
+        <figure class="show-media reveal">
+          <img src="assets/feature-live.webp" width="896" height="1120" alt="어두운 거실, TV 화면 앞에서 영상을 보는 사람과 화면 위로 떠오른 자막 빛과 음성 파형" loading="lazy" decoding="async" />
+        </figure>
+        <div class="show-copy reveal">
+          <p class="sec-kicker">01 — LIVE</p>
+          <h2 class="sec-h2" id="live-title">보고 있는 영상 위에, 한국어 자막이 따라붙습니다</h2>
+          <p class="sec-lead">영상 앱을 바꾸지 않아도 다른 앱 위에 자막 창이 뜹니다. 자막을 켜기 전 화면 공유를 허용하면 내부 오디오만 잡고, 화면 이미지는 저장하거나 전송하지 않습니다.</p>
+          <ol class="steps">
+            <li>
+              <span class="step-no" aria-hidden="true">①</span>
+              <div><h3>화면 공유를 허용하면 내부 오디오만 잡습니다</h3><p>음성 인식은 기기 안에서 실행됩니다 — SenseVoice · ReazonSpeech · Whisper.cpp · Silero VAD.</p></div>
+            </li>
+            <li>
+              <span class="step-no" aria-hidden="true">②</span>
+              <div><h3>영상 언어를 고르고 자막을 켭니다</h3><p>듣는 언어를 고르면 자막이 꺼지지 않도록 계속 동작합니다. 설정에서 번역 방식과 말투, 자막 크기·위치도 바꿀 수 있습니다.</p></div>
+            </li>
+            <li>
+              <span class="step-no" aria-hidden="true">③</span>
+              <div><h3>다른 앱 위에 자막 창이 뜹니다</h3><p>영상 앱을 그대로 두고 자막만 위에 띄웁니다. <strong>오버레이 자막 창에는 광고가 표시되지 않습니다.</strong></p></div>
+            </li>
+          </ol>
 
-      <div class="two-col">
-        <div>
-          <div class="phone">
-            <div class="screen">
-              <div class="sbar"><span>8:12</span><span class="cam" aria-hidden="true"></span><span class="sicons" aria-hidden="true"><i></i><i></i><i class="bat"></i></span></div>
-              <div class="appbar">LiveSub</div>
-              <div class="app-body">
-                <div class="uicard">
-                  <h4>영상 언어</h4>
-                  <div class="uichips">
-                    <span class="uichip">日本語</span><span class="uichip on">English</span><span class="uichip">中文</span><span class="uichip">자동 감지</span>
-                  </div>
-                </div>
-                <div class="uicard">
-                  <h4>번역 방식</h4>
-                  <div class="uirow"><span>Google 번역<span class="sub">인식된 글자만 전송 · 기본값</span></span><span class="uiradio on" aria-hidden="true"></span></div>
-                  <div class="uirow"><span>온디바이스 (ML Kit)<span class="sub">완전 오프라인 · 기기 안에서 번역</span></span><span class="uiradio" aria-hidden="true"></span></div>
-                </div>
-                <div class="uicard">
-                  <h4>자막 표시</h4>
-                  <div class="uichips"><span class="uichip on">한국어 자막</span><span class="uichip">글자 크기</span><span class="uichip">위치</span></div>
-                </div>
-                <button type="button" class="uibtn" tabindex="-1">자막 시작</button>
-                <div class="ad-banner" aria-hidden="true"><b>광고</b> AdMob 하단 배너 (앱 화면)</div>
-              </div>
+          <div class="live-demo" role="group" aria-label="듣는 언어 체험">
+            <div class="ld-head">
+              <span class="ld-live"><i aria-hidden="true"></i>LiveSub 실시간 번역</span>
+              <span class="ld-lang" id="heroLangLabel">English → 한국어</span>
+              <span class="ld-clock" id="heroClock">00:12</span>
             </div>
-          </div>
-        </div>
-
-        <div>
-          <div class="flow">
-            <div class="flow-step">
-              <div class="flow-mini" aria-hidden="true">
-                <div class="fm-perm">
-                  <div class="fm-title">화면 공유 권한</div>
-                  <div class="fm-sub">내부 오디오를 잡기 위해 사용해요</div>
-                  <div class="fm-btnrow"><span class="fm-btn">취소</span><span class="fm-btn p">시작</span></div>
-                </div>
-              </div>
-              <div>
-                <h3>① 화면 공유를 허용하면 내부 오디오만 잡습니다</h3>
-                <p>화면 이미지는 저장하거나 전송하지 않습니다. 음성 인식은 기기 안에서 실행됩니다 (SenseVoice · ReazonSpeech · Whisper.cpp · Silero VAD).</p>
-              </div>
-            </div>
-            <div class="flow-step">
-              <div class="flow-mini" aria-hidden="true">
-                <div class="fm-title">영상 언어</div>
-                <div class="fm-dot-row"><span class="fm-dot">日</span><span class="fm-dot on">EN</span><span class="fm-dot">中</span><span class="fm-dot">자동</span></div>
-                <div class="fm-sub">번역 결과는 한국어로 고정</div>
-                <div class="fm-btnrow"><span class="fm-btn p">자막 시작</span></div>
-              </div>
-              <div>
-                <h3>② 영상 언어를 고르고 자막을 켭니다</h3>
-                <p>듣는 언어를 고르면 자막이 꺼지지 않도록 계속 동작합니다. 설정에서 번역 방식과 말투, 자막 크기·위치도 바꿀 수 있습니다.</p>
-              </div>
-            </div>
-            <div class="flow-step">
-              <div class="flow-mini" aria-hidden="true">
-                <div class="scene scene-drama" style="position:absolute;inset:0"><span class="sky"></span><span class="sun"></span><span class="hill h1"></span><span class="hill h2"></span><span class="skyline"></span><span class="base"></span></div>
-                <div class="fm-cap" style="position:relative;z-index:2;margin-top:auto">이렇게 요리하는 법은 어디서 배웠어요?</div>
-              </div>
-              <div>
-                <h3>③ 다른 앱 위에 자막 창이 뜹니다</h3>
-                <p>영상 앱을 그대로 두고 자막만 위에 띄웁니다. <strong>오버레이 자막 창에는 광고가 표시되지 않습니다.</strong></p>
-              </div>
-            </div>
-          </div>
-
-          <div class="privacy-strip">
-            <b>소리(오디오)는 어디로도 전송되지 않습니다.</b> 번역 방식에 따라 전송되는 것은 오디오가 아니라 <b>인식된 글자</b>뿐입니다.
-            <div class="flowline">
-              <span class="fnode">영상 소리</span><span class="farrow">→</span><span class="fnode">기기 안 음성 인식</span><span class="farrow">→</span><span class="fnode">한국어 자막</span><span class="farrow">→</span><span class="fnode">온디바이스면 전송 없음 · Google 번역은 글자만 전송</span>
+            <p class="ld-text" id="heroText" aria-live="polite">이렇게 요리하는 법은 어디서 배웠어요?</p>
+            <div class="ld-ctrl">
+              <span class="ld-label">듣는 언어</span>
+              <button type="button" class="lang-chip is-on" data-live-lang="en">English</button>
+              <button type="button" class="lang-chip" data-live-lang="ja">日本語</button>
+              <button type="button" class="lang-chip" data-live-lang="zh">中文</button>
+              <button type="button" class="lang-chip" data-live-lang="auto">자동 감지</button>
             </div>
           </div>
         </div>
@@ -645,99 +555,93 @@
   </section>
 
   <!-- ───────────── SRT 파일 번역 (v1.4.0) ───────────── -->
-  <section class="band" id="srt">
+  <section class="show show--reverse show--srt" id="srt" aria-labelledby="srt-title" data-placement="srt">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">v1.4.0 NEW · SRT 파일 번역</span>
-        <h2>자막 파일(.srt)도<br />통째로 번역합니다</h2>
-        <p><strong>설정 탭 → 자막 파일 번역 (SRT)</strong>에서 .srt 파일을 고르고, 번역할 언어를 정하고, 번역된 .srt로 저장합니다. 타임코드·번호·태그는 원본 그대로 둡니다.</p>
-      </div>
-
-      <div class="two-col top">
-        <div class="srt-phone-wrap">
-          <div class="phone">
-            <div class="screen">
-              <div class="sbar"><span>8:12</span><span class="cam" aria-hidden="true"></span><span class="sicons" aria-hidden="true"><i></i><i></i><i class="bat"></i></span></div>
-              <div class="appbar"><span class="back" aria-hidden="true">←</span><b>자막 파일 번역</b></div>
-              <div class="srt-body">
-                <div class="srt-status" id="srtStatus">아직 파일을 고르지 않았어요</div>
-                <div class="srt-detail" id="srtDetail">SRT(.srt) 파일을 골라 주세요. 타임코드를 그대로 두고 본문만 번역합니다.</div>
-                <div class="srt-btns">
-                  <button type="button" class="abtn" id="srtPick">파일 선택</button>
-                  <button type="button" class="abtn" id="srtStart" disabled>번역 시작</button>
-                  <button type="button" class="abtn danger" id="srtCancel" hidden>취소</button>
-                </div>
-                <div class="srt-label" id="srtTargetLabel">번역할 언어</div>
-                <select class="srt-select" id="srtTarget" aria-label="번역할 언어">
-                  <option value="ko" selected>한국어</option>
-                  <option value="en">English</option>
-                  <option value="ja">日本語</option>
-                  <option value="zh-Hans">中文(简体)</option>
-                  <option value="es">Español</option>
-                  <option value="vi">Tiếng Việt</option>
-                </select>
-                <div class="srt-progress" id="srtProgress" hidden><i id="srtBar"></i></div>
-                <div class="srt-ghost" id="srtGhost">
-                  <span class="sg-arrow" aria-hidden="true">↑</span>
-                  <b>파일 선택</b>을 눌러 보세요<br />샘플 movie.en.srt — 6블록 · 7줄로 실제 화면 그대로 진행합니다.
-                </div>
-                <button type="button" class="abtn primary" id="srtSave" hidden>저장 (.srt)</button>
-                <div class="srt-notice" id="srtNotice" hidden>선택한 폴더에 저장했어요.</div>
-                <ul class="srt-preview" id="srtPreview" hidden></ul>
-
-                <div class="picker" id="srtPicker" hidden>
-                  <div class="sheet" role="dialog" aria-label="파일 선택">
-                    <h5>파일 선택<button type="button" class="x" id="pickerClose" aria-label="닫기">✕</button></h5>
-                    <button type="button" class="file-row" id="pickSample">
-                      <span class="fi">SRT</span>
-                      <span><b>movie.en.srt</b><span>2.1 KB · 다운로드 · 방금 전</span></span>
-                    </button>
-                  </div>
-                </div>
-
-                <div class="picker" id="srtSaveSheet" hidden>
-                  <div class="sheet" role="dialog" aria-label="저장 (.srt)">
-                    <h5>저장 (.srt)<button type="button" class="x" id="saveClose" aria-label="닫기">✕</button></h5>
-                    <div class="fname-input" id="saveName">movie.ko.srt</div>
-                    <div class="srt-detail" style="min-height:0">다운로드 폴더 · 저장소 권한 없이 선택한 위치에 저장</div>
-                    <button type="button" class="abtn primary" id="saveConfirm">여기에 저장</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <button type="button" class="demo-reset" id="srtReset">체험 다시 하기</button>
-        </div>
-
-        <div class="side-stack">
-          <div class="entry-card">
-            <div class="mini-settings" aria-hidden="true">
-              <div class="ms-title">설정</div>
-              <div class="ms-row"><span>화면</span><span>›</span></div>
-              <div class="ms-row"><span>번역 방식</span><span>›</span></div>
-              <div class="ms-row hl"><span>자막 파일 번역 (SRT)</span><span>›</span></div>
-              <div class="ms-row"><span>자막 크기 · 위치</span><span>›</span></div>
-            </div>
-            <div>
-              <h3>설정 탭에서 시작합니다</h3>
-              <p>메뉴가 없는 화면에서도 <strong>설정 탭 → “자막 파일 번역 (SRT)”</strong> 행으로 들어갑니다. 왼쪽 폰에서 <strong>파일 선택 → 번역 시작 → 저장 (.srt)</strong> 전체 흐름을 눌러 볼 수 있습니다.</p>
-            </div>
-          </div>
-
-          <ul class="feat">
-            <li><b><span class="ic">⏱</span>타임코드·번호 그대로</b>번역 후에도 <code>00:00:04,100 --&gt; 00:00:06,480</code> 같은 타임코드와 블록 번호를 원본 그대로 보존합니다.</li>
-            <li><b><span class="ic">&lt;/&gt;</span>태그도 보존</b><code>&lt;i&gt;…&lt;/i&gt;</code>, <code>{\an8}</code> 같은 서식 태그는 자리표시자로 빼 두었다가 원래 위치에 되돌립니다.</li>
-            <li><b><span class="ic">⇄</span>무료 번역 → 오프라인 폴백</b>기기에서 Google 웹 번역을 먼저 쓰고, 막히거나 실패하면 ML Kit 온디바이스 번역으로 내려갑니다.</li>
-            <li><b><span class="ic">💾</span>저장소 권한 없이 저장</b>시스템 파일 선택(SAF)으로 저장합니다. <code>movie.en.srt</code> → <code>movie.ko.srt</code>처럼 언어 접미사를 붙입니다.</li>
-            <li><b><span class="ic">≡</span>한 번에 넣는 한도</b>최대 2MB · 300블록 · 2만 자. 20줄씩 묶어 번역하고, 실패한 배치는 원문을 남겨 파일이 깨지지 않습니다.</li>
-            <li><b><span class="ic">🌐</span>6개 언어로 저장</b>한국어 · English · 日本語 · 中文(简体) · Español · Tiếng Việt. 이 화면에는 광고가 표시되지 않습니다.</li>
+      <div class="show-grid">
+        <div class="show-copy reveal">
+          <p class="sec-kicker">02 — SRT TRANSLATOR · v1.4.0</p>
+          <h2 class="sec-h2" id="srt-title">자막 파일(.srt)도<br />통째로 번역합니다</h2>
+          <p class="sec-lead"><strong>설정 탭 → 자막 파일 번역 (SRT)</strong>에서 .srt 파일을 고르고, 번역할 언어를 정한 뒤 번역된 .srt로 저장합니다. 타임코드·번호·태그는 원본 그대로 둡니다.</p>
+          <ul class="spec-list">
+            <li><b>타임코드·번호 그대로</b><span><code>00:00:04,100 --&gt; 00:00:06,480</code> 같은 타임코드와 블록 번호를 원본 그대로 보존합니다.</span></li>
+            <li><b>태그도 보존</b><span><code>&lt;i&gt;…&lt;/i&gt;</code>, <code>{\an8}</code> 같은 서식 태그는 자리표시자로 빼 두었다가 원래 위치에 되돌립니다.</span></li>
+            <li><b>무료 번역 → 오프라인 폴백</b><span>기기에서 Google 웹 번역을 먼저 쓰고, 막히거나 실패하면 ML Kit 온디바이스 번역으로 내려갑니다.</span></li>
+            <li><b>저장소 권한 없이 저장</b><span>시스템 파일 선택(SAF)으로 저장합니다. <code>movie.en.srt</code> → <code>movie.ko.srt</code>처럼 언어 접미사를 붙입니다.</span></li>
+            <li><b>한 번에 넣는 한도</b><span>최대 2MB · 300블록 · 2만 자. 20줄씩 묶어 번역하고, 실패한 배치는 원문을 남겨 파일이 깨지지 않습니다.</span></li>
+            <li><b>6개 언어로 저장</b><span>한국어 · English · 日本語 · 中文(简体) · Español · Tiếng Việt. 이 화면에는 광고가 표시되지 않습니다.</span></li>
           </ul>
         </div>
+        <figure class="show-media reveal">
+          <img src="assets/feature-srt.webp" width="896" height="1120" alt="어두운 편집 스튜디오의 모니터에 떠 있는 자막 타임라인과 스탠드 조명, 필름 릴과 대본" loading="lazy" decoding="async" />
+        </figure>
       </div>
+    </div>
 
-      <div class="trace">
-        <div class="trace-card">
-          <h4>원본 <span>movie.en.srt</span></h4>
+    <div class="demo-band" data-placement="srt_demo">
+      <div class="wrap">
+        <header class="demo-head reveal">
+          <p class="sec-kicker light">SRT TRANSLATOR DEMO</p>
+          <h2 class="sec-h2">파일 선택부터 저장까지, 그대로 눌러 보세요</h2>
+          <p class="sec-lead">설정 탭 → “자막 파일 번역 (SRT)” 화면 흐름을 샘플 <code style="background:#1c1c1c;border-color:#333;color:#e5e5e5">movie.en.srt</code>로 재현했습니다.</p>
+        </header>
+
+        <div class="srt-studio reveal">
+          <div class="srt-top"><span>SETTINGS · 자막 파일 번역 (SRT)</span><span>v1.4.0</span></div>
+          <div class="srt-status" id="srtStatus">아직 파일을 고르지 않았어요</div>
+          <div class="srt-detail" id="srtDetail">SRT(.srt) 파일을 골라 주세요. 타임코드를 그대로 두고 본문만 번역합니다.</div>
+          <div class="srt-btns">
+            <button type="button" class="abtn" id="srtPick">파일 선택</button>
+            <button type="button" class="abtn" id="srtStart" disabled>번역 시작</button>
+            <button type="button" class="abtn danger" id="srtCancel" hidden>취소</button>
+          </div>
+          <div class="srt-meta">
+            <label class="srt-label" id="srtTargetLabel" for="srtTarget">번역할 언어</label>
+            <select class="srt-select" id="srtTarget" aria-label="번역할 언어">
+              <option value="ko" selected>한국어</option>
+              <option value="en">English</option>
+              <option value="ja">日本語</option>
+              <option value="zh-Hans">中文(简体)</option>
+              <option value="es">Español</option>
+              <option value="vi">Tiếng Việt</option>
+            </select>
+          </div>
+          <div class="srt-progress" id="srtProgress" hidden><i id="srtBar"></i></div>
+          <div class="srt-ghost" id="srtGhost">
+            <span class="sg-arrow" aria-hidden="true">↑</span>
+            <b>파일 선택</b>을 눌러 보세요<br />샘플 movie.en.srt — 6블록 · 7줄로 실제 화면 그대로 진행합니다.
+          </div>
+          <button type="button" class="abtn primary" id="srtSave" hidden>저장 (.srt)</button>
+          <div class="srt-notice" id="srtNotice" hidden>선택한 폴더에 저장했어요.</div>
+          <ul class="srt-preview" id="srtPreview" hidden></ul>
+
+          <div class="picker" id="srtPicker" hidden>
+            <div class="sheet" role="dialog" aria-label="파일 선택">
+              <h5>파일 선택<button type="button" class="x" id="pickerClose" aria-label="닫기">✕</button></h5>
+              <button type="button" class="file-row" id="pickSample">
+                <span class="fi">SRT</span>
+                <span><b>movie.en.srt</b><span class="fr-sub">2.1 KB · 다운로드 · 방금 전</span></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="picker" id="srtSaveSheet" hidden>
+            <div class="sheet" role="dialog" aria-label="저장 (.srt)">
+              <h5>저장 (.srt)<button type="button" class="x" id="saveClose" aria-label="닫기">✕</button></h5>
+              <div class="fname-input" id="saveName">movie.ko.srt</div>
+              <div class="srt-detail" style="min-height:0">다운로드 폴더 · 저장소 권한 없이 선택한 위치에 저장</div>
+              <button type="button" class="abtn primary" id="saveConfirm">여기에 저장</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-foot reveal">
+          <button type="button" class="demo-reset" id="srtReset">체험 다시 하기</button>
+          <span class="demo-note">실제 앱 화면 흐름 그대로 — 파일 선택 → 번역 시작 → 저장 (.srt)</span>
+        </div>
+
+        <div class="trace reveal">
+          <div class="trace-card">
+            <h4>원본 <span>movie.en.srt</span></h4>
 <pre><span class="ar">1</span>
 <span class="tc">00:00:01,240 --&gt; 00:00:03,860</span>
 Where did you learn to cook like this?
@@ -745,9 +649,9 @@ Where did you learn to cook like this?
 <span class="ar">2</span>
 <span class="tc">00:00:04,100 --&gt; 00:00:06,480</span>
 My grandmother taught me, &lt;i&gt;every Sunday&lt;/i&gt;.</pre>
-        </div>
-        <div class="trace-card">
-          <h4>저장 결과 <span>movie.ko.srt</span></h4>
+          </div>
+          <div class="trace-card">
+            <h4>저장 결과 <span>movie.ko.srt</span></h4>
 <pre><span class="ar">1</span>
 <span class="tc">00:00:01,240 --&gt; 00:00:03,860</span>
 <span class="tr">이렇게 요리하는 법은 어디서 배웠어요?</span>
@@ -755,194 +659,107 @@ My grandmother taught me, &lt;i&gt;every Sunday&lt;/i&gt;.</pre>
 <span class="ar">2</span>
 <span class="tc">00:00:04,100 --&gt; 00:00:06,480</span>
 <span class="tr">할머니가 &lt;i&gt;일요일마다&lt;/i&gt; 가르쳐 주셨어요.</span></pre>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ───────────── 사용 장면 ───────────── -->
-  <section class="band" id="scenes">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">사용 장면</span>
-        <h2>이럴 때 씁니다</h2>
-        <p>영상 앱은 그대로 두고, LiveSub가 소리를 듣고 자막을 띄웁니다. 손에 있는 .srt 파일이 있으면 파일째 번역해 재생기에 그대로 씁니다.</p>
-      </div>
-
-      <div class="scenes-grid">
-        <div class="scene-col">
-          <div class="phone sm">
-            <div class="screen">
-              <div class="sbar"><span>8:12</span><span class="sicons" aria-hidden="true"><i></i><i></i><i class="bat"></i></span></div>
-              <div class="player">
-                <div class="scene scene-drama" aria-hidden="true"><span class="sky"></span><span class="sun"></span><span class="hill h1"></span><span class="hill h2"></span><span class="skyline"></span><span class="base"></span><span class="vignette"></span></div>
-                <div class="player-top"><span class="pchip">동영상 재생</span><span class="pchip">00:12</span></div>
-                <div class="overlay-caption">
-                  <div class="oc-head"><span class="live-dot" aria-hidden="true"></span><span>LiveSub 실시간 번역</span><span class="oc-lang">English → 한국어</span></div>
-                  <p class="oc-text">이렇게 요리하는 법은 어디서 배웠어요?</p>
-                </div>
-                <div class="player-bottom"><div class="pbar"><i></i></div></div>
-              </div>
-            </div>
-          </div>
-          <h3>자막 없는 해외 드라마 · 예능</h3>
-          <p>재생 중인 영상 소리를 기기 안에서 알아듣고 한국어 자막을 위에 띄웁니다.</p>
-        </div>
-
-        <div class="scene-col">
-          <div class="phone sm">
-            <div class="screen">
-              <div class="sbar"><span>8:12</span><span class="sicons" aria-hidden="true"><i></i><i></i><i class="bat"></i></span></div>
-              <div class="player">
-                <div class="scene scene-lecture" aria-hidden="true">
-                  <div class="board"><b>Neural Networks · Week 4</b><span>θ ← θ − η ∇J(θ)</span><i></i><i></i><i></i></div>
-                  <span class="vignette"></span>
-                </div>
-                <div class="player-top"><span class="pchip">온라인 강의</span><span class="pchip">12:40</span></div>
-                <div class="overlay-caption">
-                  <div class="oc-head"><span class="live-dot" aria-hidden="true"></span><span>LiveSub 실시간 번역</span><span class="oc-lang">English → 한국어</span></div>
-                  <p class="oc-text">경사하강법은 오차를 줄이는 방향으로 가중치를 조금씩 옮깁니다.</p>
-                </div>
-                <div class="player-bottom"><div class="pbar"><i></i></div></div>
-              </div>
-            </div>
-          </div>
-          <h3>해외 강의 · 컨퍼런스 영상</h3>
-          <p>강의 화면을 가리지 않게 자막 창만 위에 띄웁니다. 온디바이스 번역을 고르면 인터넷 없이도 번역됩니다.</p>
-        </div>
-
-        <div class="scene-col">
-          <div class="phone sm">
-            <div class="screen">
-              <div class="sbar"><span>8:12</span><span class="sicons" aria-hidden="true"><i></i><i></i><i class="bat"></i></span></div>
-              <div class="appbar"><span class="back" aria-hidden="true">←</span><b>자막 파일 번역</b></div>
-              <div class="srt-body">
-                <div class="srt-status">완료 · 6블록 · 번역 7줄 · 원문 유지 0줄</div>
-                <div class="srt-detail">엔진 google-web · 감지 EN</div>
-                <div class="srt-notice">선택한 폴더에 저장했어요.</div>
-                <ul class="srt-preview">
-                  <li>이렇게 요리하는 법은 어디서 배웠어요?</li>
-                  <li>할머니가 일요일마다 가르쳐 주셨어요.</li>
-                  <li>할머니의 낡은 요리책을 아직 갖고 있어요.</li>
-                  <li>그럼 오늘 밤 그걸로 뭐 좀 만들어 봐요.</li>
-                  <li>잘못돼도 웃지 않기로 약속해요.</li>
-                </ul>
-                <button type="button" class="abtn primary" tabindex="-1">저장 (.srt)</button>
-              </div>
-            </div>
-          </div>
-          <h3>드라마 · 영화 .srt 파일</h3>
-          <p>가지고 있던 자막 파일을 골라 한국어로 번역하고 <code>movie.ko.srt</code>로 저장해 재생기에서 그대로 봅니다.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ───────────── 번역 방식 · 언어 ───────────── -->
-  <section class="band" id="engines">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">번역 방식 · 언어</span>
-        <h2>기기 안 인식부터<br />온디바이스 번역까지 고를 수 있습니다</h2>
-        <p>기본값은 <strong>Google 번역</strong>으로 인식된 글자만 전송합니다. <strong>온디바이스(ML Kit)</strong>를 고르면 인터넷 없이 기기 안에서 번역합니다.</p>
-      </div>
-
-      <div class="two-col">
-        <div>
-          <div class="phone">
-            <div class="screen eng-screen">
-              <div class="sbar"><span>8:12</span><span class="cam" aria-hidden="true"></span><span class="sicons" aria-hidden="true"><i></i><i></i><i class="bat"></i></span></div>
-              <div class="appbar"><span class="back" aria-hidden="true">←</span><b>설정</b></div>
-              <div class="app-body">
-                <div class="uicard">
-                  <h4>번역 방식</h4>
-                  <div class="uirow"><span>온디바이스 (ML Kit)<span class="sub">완전 오프라인 · 기기 안에서 번역</span></span><span class="uiradio" aria-hidden="true"></span></div>
-                  <div class="uirow"><span>Google 번역 (기본값)<span class="sub">인식된 글자와 직전 문장 1개만 전송</span></span><span class="uiradio on" aria-hidden="true"></span></div>
-                  <div class="uirow"><span>Gemini 문맥 번역 (API 키 필요)<span class="sub">최근 대화 3문장 · 말투 설정 함께 전송</span></span><span class="uiradio" aria-hidden="true"></span></div>
-                </div>
-                <div class="uicard">
-                  <h4>음성 인식</h4>
-                  <div class="uirow"><span>SenseVoice<span class="sub">일 · 영 · 중 · 한 다국어 · 내장</span></span><span class="uiradio" aria-hidden="true"></span></div>
-                  <div class="uirow"><span>ReazonSpeech<span class="sub">日本語 전용</span></span><span class="uiradio" aria-hidden="true"></span></div>
-                  <div class="uirow"><span>Whisper.cpp<span class="sub">기기 안 실행</span></span><span class="uiradio" aria-hidden="true"></span></div>
-                  <div class="uirow"><span>Silero VAD<span class="sub">말소리 구간 감지 · 내장</span></span><span class="uiradio" aria-hidden="true"></span></div>
-                  <div class="uirow"><span>OpenAI Whisper · Gemini 음성인식<span class="sub">API 키를 넣고 직접 고를 때만 동작</span></span><span class="uiradio" aria-hidden="true"></span></div>
-                </div>
-                <div class="uicard">
-                  <div class="uirow" style="padding:2px 0"><span style="color:#8ff5df">자막 파일 번역 (SRT)</span><span class="chev">›</span></div>
-                </div>
-                <div class="ad-banner" aria-hidden="true"><b>광고</b> AdMob 하단 배너 (앱 화면)</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="lang-board">
-          <div class="lb-block">
-            <h3>실시간 자막 — 듣는 언어</h3>
-            <div class="uichips">
-              <span class="uichip">日本語</span><span class="uichip">English</span><span class="uichip">中文</span><span class="uichip">자동 감지</span>
-            </div>
-            <div class="lb-arrow">번역 입력 4개(日本語 · English · 中文 · 한국어) → <b>한국어 자막 고정</b>. 앱 UI는 한국어입니다.</div>
-          </div>
-          <div class="lb-block">
-            <h3>SRT 파일 번역 — 저장 언어 6개</h3>
-            <div class="uichips">
-              <span class="uichip on">한국어</span><span class="uichip">English</span><span class="uichip">日本語</span><span class="uichip">中文(简体)</span><span class="uichip">Español</span><span class="uichip">Tiếng Việt</span>
-            </div>
-            <div class="lb-arrow">번역할 언어를 고르면 <code>movie.en.srt</code>가 <code>movie.&lt;언어&gt;.srt</code>로 저장됩니다.</div>
-          </div>
-          <div class="privacy-strip" style="margin-top:0">
-            <b>오디오는 기기 밖으로 나가지 않습니다.</b> OpenAI Whisper · Gemini 음성인식은 사용자가 API 키를 넣고 엔진을 직접 고를 때만 동작합니다. API 키는 기기 안에 암호화해 저장합니다.
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ───────────── 설치 전 확인 ───────────── -->
-  <section class="band" id="check">
+  <!-- ───────────── 언어 · 번역 방식 ───────────── -->
+  <section class="langs" id="engines" aria-labelledby="langs-title" data-placement="languages">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">설치 전 확인</span>
-        <h2>받기 전에 알아 두면 좋은 것</h2>
-        <p>LiveSub는 무료로 받고, 광고가 표시되는 앱입니다. 광고 제거는 한 번 결제입니다. 아직 스토어 공개 전이라 지금은 설치할 수 없습니다.</p>
+      <header class="sec-head reveal">
+        <p class="sec-kicker">LANGUAGES &amp; ENGINES</p>
+        <h2 class="sec-h2" id="langs-title">기기 안 인식부터<br />온디바이스 번역까지 고를 수 있습니다</h2>
+        <p class="sec-lead">기본값은 <strong>Google 번역</strong>으로 인식된 글자만 전송합니다. <strong>온디바이스(ML Kit)</strong>를 고르면 인터넷 없이 기기 안에서 번역합니다.</p>
+      </header>
+
+      <div class="lang-grid">
+        <div class="lang-col reveal">
+          <h3 class="list-title">번역 방식</h3>
+          <ul class="rows">
+            <li><div><b>Google 번역 <em>기본값</em></b><span>인식된 글자와 직전 문장 1개만 전송</span></div></li>
+            <li><div><b>온디바이스 (ML Kit)</b><span>완전 오프라인 · 기기 안에서 번역</span></div></li>
+            <li><div><b>Gemini 문맥 번역 <em>API 키 필요</em></b><span>최근 대화 3문장 · 말투 설정 함께 전송</span></div></li>
+          </ul>
+        </div>
+        <div class="lang-col reveal">
+          <h3 class="list-title">음성 인식</h3>
+          <ul class="rows">
+            <li><div><b>SenseVoice</b><span>일 · 영 · 중 · 한 다국어 · 내장</span></div></li>
+            <li><div><b>ReazonSpeech</b><span>日本語 전용</span></div></li>
+            <li><div><b>Whisper.cpp</b><span>기기 안 실행</span></div></li>
+            <li><div><b>Silero VAD</b><span>말소리 구간 감지 · 내장</span></div></li>
+            <li><div><b>OpenAI Whisper · Gemini 음성인식</b><span>API 키를 넣고 직접 고를 때만 동작</span></div></li>
+          </ul>
+        </div>
       </div>
 
-      <div class="check-grid">
-        <ul class="check-list">
-          <li><span class="ck">✓</span><span><b>Android 10 이상</b> · v1.4.0 (versionCode 14). <b>회원가입 없음</b> — 이름·전화번호·주소를 받지 않습니다.</span></li>
-          <li><span class="ck warn">!</span><span><b>광고 포함</b> — AdMob 하단 배너와 자막을 켜기 전 전면 광고. 전면 광고는 자막을 3회 켤 때마다 1회, 최소 10분 간격으로만 표시됩니다. <b>오버레이 자막 창에는 광고가 표시되지 않습니다.</b></span></li>
-          <li><span class="ck">✓</span><span><b>광고 제거 (프리미엄)</b> — <code>remove_ads</code> · <b>4,900원 1회 결제</b>(정기 결제 아님 · 구매 복원 지원 · Google Play 결제).</span></li>
-          <li><span class="ck">✓</span><span><b>소리는 기기 안에서만</b> — 음성 인식은 기기 안에서 실행되고 오디오는 서버로 업로드되지 않습니다. 번역을 위해 전송되는 것은 방식에 따라 <b>인식된 글자</b>뿐입니다.</span></li>
-          <li><span class="ck warn">!</span><span><b>DRM 보호 앱 · 통화</b> — 내부 오디오 캡처가 제한되는 앱(DRM 스트리밍 등)이나 통화에서는 자막이 동작하지 않을 수 있습니다.</span></li>
-          <li><span class="ck">✓</span><span><b>개인정보처리방침</b> — 어떤 정보가 오가는지 <a href="https://netgamer.github.io/livesub/privacy-policy.html" target="_blank" rel="noopener" data-cta="privacy" data-placement="check" style="color:#8ff5df; text-decoration:underline; text-underline-offset:3px">전문 보기</a>.</span></li>
+      <div class="lang-board">
+        <div class="lb-block reveal">
+          <h3>실시간 자막 — 듣는 언어</h3>
+          <div class="lb-tags">
+            <span>日本語</span><span>English</span><span>中文</span><span>자동 감지</span>
+          </div>
+          <p>번역 입력 4개(日本語 · English · 中文 · 한국어) → <b>한국어 자막 고정</b>. 앱 UI는 한국어입니다.</p>
+        </div>
+        <div class="lb-block reveal">
+          <h3>SRT 파일 번역 — 저장 언어 6개</h3>
+          <div class="lb-tags">
+            <span class="on">한국어</span><span>English</span><span>日本語</span><span>中文(简体)</span><span>Español</span><span>Tiếng Việt</span>
+          </div>
+          <p>번역할 언어를 고르면 <code>movie.en.srt</code>가 <code>movie.&lt;언어&gt;.srt</code>로 저장됩니다.</p>
+        </div>
+      </div>
+
+      <div class="privacy-note reveal">
+        <b>오디오는 기기 밖으로 나가지 않습니다.</b> OpenAI Whisper · Gemini 음성인식은 사용자가 API 키를 넣고 엔진을 직접 고를 때만 동작합니다. API 키는 기기 안에 암호화해 저장합니다.
+        <div class="flow-line">
+          <span>영상 소리</span><b aria-hidden="true">→</b><span>기기 안 음성 인식</span><b aria-hidden="true">→</b><span>한국어 자막</span><b aria-hidden="true">→</b><span>온디바이스면 전송 없음 · Google 번역은 글자만 전송</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── 스토어 공개 상태 · 설치 전 확인 ───────────── -->
+  <section class="store" id="store" aria-labelledby="store-title" data-placement="store">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="sec-kicker">STORE &amp; BEFORE YOU INSTALL</p>
+        <h2 class="sec-h2" id="store-title">받기 전에 알아 두면 좋은 것</h2>
+        <p class="sec-lead">LiveSub는 무료로 받고, 광고가 표시되는 앱입니다. 광고 제거는 한 번 결제입니다. 아직 스토어 공개 전이라 지금은 설치할 수 없습니다.</p>
+      </header>
+
+      <div class="store-grid">
+        <ul class="check-list reveal">
+          <li><span class="ck" aria-hidden="true">✓</span><div><b>Android 10 이상</b> · v1.4.0 (versionCode 14). <b>회원가입 없음</b> — 이름·전화번호·주소를 받지 않습니다.</div></li>
+          <li><span class="ck warn" aria-hidden="true">!</span><div><b>광고 포함</b> — AdMob 하단 배너와 자막을 켜기 전 전면 광고. 전면 광고는 자막을 3회 켤 때마다 1회, 최소 10분 간격으로만 표시됩니다. <b>오버레이 자막 창에는 광고가 표시되지 않습니다.</b></div></li>
+          <li><span class="ck" aria-hidden="true">✓</span><div><b>광고 제거 (프리미엄)</b> — <code>remove_ads</code> · <b>4,900원 1회 결제</b>(정기 결제 아님 · 구매 복원 지원 · Google Play 결제).</div></li>
+          <li><span class="ck" aria-hidden="true">✓</span><div><b>소리는 기기 안에서만</b> — 음성 인식은 기기 안에서 실행되고 오디오는 서버로 업로드되지 않습니다. 번역을 위해 전송되는 것은 방식에 따라 <b>인식된 글자</b>뿐입니다.</div></li>
+          <li><span class="ck warn" aria-hidden="true">!</span><div><b>DRM 보호 앱 · 통화</b> — 내부 오디오 캡처가 제한되는 앱(DRM 스트리밍 등)이나 통화에서는 자막이 동작하지 않을 수 있습니다.</div></li>
+          <li><span class="ck" aria-hidden="true">✓</span><div><b>개인정보처리방침</b> — 어떤 정보가 오가는지 <a class="inline-link" href="https://netgamer.github.io/livesub/privacy-policy.html" target="_blank" rel="noopener" data-cta="privacy" data-placement="check">전문 보기</a>.</div></li>
         </ul>
 
-        <div>
-          <div class="store-state">
-            <h3>스토어 공개 상태</h3>
-            <div class="store-row">
-              <span class="si" aria-hidden="true">▶</span>
-              <span>Google Play<span class="sb">com.netgamer.livesub · 개발자 JONGYICUP</span></span>
-              <span class="st">출시 준비 중</span>
-            </div>
-            <div class="store-row">
-              <span class="si" aria-hidden="true">🛒</span>
-              <span>원스토어<span class="sb">상품 0001014904 · onesto.re/0001014904</span></span>
-              <span class="st">출시 준비 중</span>
-            </div>
-            <p style="margin:2px 0 0; font-size:12.5px; color:#93a4c5; line-height:1.65">Google Play 페이지는 공개 전이라 지금 열면 찾을 수 없음(404)으로 나옵니다. 원스토어 상품 페이지(상품 ID 0001014904)도 아직 공개 전이라 '판매가 중지되었거나, 이용할 수 없는 상품입니다' 안내가 나옵니다. 공개되면 이 랜딩의 <b>Google Play</b> · <b>원스토어</b> 버튼이 바로 스토어로 연결됩니다.</p>
-            <div class="store-actions">
-              <a class="btn btn-store btn-sm store-link" href="https://play.google.com/store/apps/details?id=com.netgamer.livesub&amp;referrer=utm_source%3Dweb_landing%26utm_medium%3Dbanner%26utm_campaign%3Dlivesub" target="_blank" rel="noopener" data-cta="store" data-store="google_play" data-placement="check">Google Play에서 받기 <span class="pre-badge">출시 준비 중</span></a>
-              <a class="btn btn-ostore btn-sm store-link" href="https://onesto.re/0001014904?utm_source=web_landing&amp;utm_medium=banner&amp;utm_campaign=livesub" target="_blank" rel="noopener" data-cta="store" data-store="onestore" data-placement="check">원스토어에서 받기 <span class="pre-badge">출시 준비 중</span></a>
-            </div>
+        <div class="store-panel reveal">
+          <h3 class="list-title">스토어 공개 상태</h3>
+          <div class="store-row">
+            <span class="store-name">Google Play<small>com.netgamer.livesub · 개발자 JONGYICUP</small></span>
+            <span class="store-state">출시 준비 중</span>
+          </div>
+          <div class="store-row">
+            <span class="store-name">원스토어<small>상품 0001014904 · onesto.re/0001014904</small></span>
+            <span class="store-state">출시 준비 중</span>
+          </div>
+          <p class="store-explain">Google Play 페이지는 공개 전이라 지금 열면 찾을 수 없음(404)으로 나옵니다. 원스토어 상품 페이지(상품 ID 0001014904)도 아직 공개 전이라 '판매가 중지되었거나, 이용할 수 없는 상품입니다' 안내가 나옵니다. 공개되면 이 랜딩의 <b>Google Play</b> · <b>원스토어</b> 버튼이 바로 스토어로 연결됩니다.</p>
+          <div class="store-actions">
+            <a class="btn-dark store-link" href="https://play.google.com/store/apps/details?id=com.netgamer.livesub&amp;referrer=utm_source%3Dlivesub_landing%26utm_medium%3Dreferral%26utm_campaign%3Dlivesub" target="_blank" rel="noopener" data-cta="store" data-store="google_play" data-placement="store">Google Play에서 받기 <span class="pre-badge">출시 준비 중</span></a>
+            <a class="btn-dark store-link" href="https://onesto.re/0001014904?utm_source=livesub_landing&amp;utm_medium=referral&amp;utm_campaign=livesub" target="_blank" rel="noopener" data-cta="store" data-store="onestore" data-placement="store">원스토어에서 받기 <span class="pre-badge">출시 준비 중</span></a>
           </div>
 
-          <div class="billing" aria-label="Google Play 결제 화면 목업">
+          <div class="billing" aria-label="Google Play 결제 화면">
             <div class="billing-head">Google Play 결제</div>
             <div class="billing-item">
-              <span><b>광고 제거 (프리미엄)</b><span>remove_ads · 1회 결제</span></span>
+              <span><b>광고 제거 (프리미엄)</b><small>remove_ads · 1회 결제</small></span>
               <em>₩4,900</em>
             </div>
             <div class="billing-foot">정기 결제 아님 · 구매 복원 지원 · 앱을 다시 설치해도 구매 복원으로 되살릴 수 있습니다.</div>
@@ -953,14 +770,14 @@ My grandmother taught me, &lt;i&gt;every Sunday&lt;/i&gt;.</pre>
   </section>
 
   <!-- ───────────── FAQ ───────────── -->
-  <section class="band" id="faq">
+  <section class="faq-sec" id="faq" aria-labelledby="faq-title" data-placement="faq">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">자주 묻는 질문</span>
-        <h2>궁금한 점</h2>
-      </div>
+      <header class="sec-head reveal">
+        <p class="sec-kicker">FAQ</p>
+        <h2 class="sec-h2" id="faq-title">궁금한 점</h2>
+      </header>
 
-      <div class="faq">
+      <div class="faq reveal">
         <details data-faq="live">
           <summary>실시간 자막은 어떻게 동작하나요?</summary>
           <p>폰에서 재생되는 소리를 기기 안에서 받아 적고, 인식된 글자를 선택한 번역 방식으로 한국어로 바꿔 다른 앱 위의 자막 창에 띄웁니다. 듣는 언어는 日本語 · English · 中文 또는 자동 감지 중에 고르고, 번역 결과는 한국어로 고정됩니다.</p>
@@ -998,48 +815,79 @@ My grandmother taught me, &lt;i&gt;every Sunday&lt;/i&gt;.</pre>
   </section>
 
   <!-- ───────────── 마지막 CTA ───────────── -->
-  <section class="final-wrap">
-    <div class="wrap">
-      <div class="final reveal">
-        <span class="eyebrow">LiveSub v1.4.0</span>
-        <h2>외국어 영상 위에 한국어 자막,<br />이제 .srt 파일까지</h2>
-        <p>출시가 공개되면 Google Play와 원스토어에서 바로 받을 수 있습니다. 그동안 위의 SRT 파일 번역 체험으로 실제 화면 흐름을 먼저 확인해 보세요.</p>
-        <div class="cta-row">
-          <a class="btn btn-store btn-lg store-link" href="https://play.google.com/store/apps/details?id=com.netgamer.livesub&amp;referrer=utm_source%3Dweb_landing%26utm_medium%3Dbanner%26utm_campaign%3Dlivesub" target="_blank" rel="noopener" data-cta="store" data-store="google_play" data-placement="final">
-            <span aria-hidden="true">▶</span> Google Play에서 받기 <span class="pre-badge">출시 준비 중</span>
-          </a>
-          <a class="btn btn-ostore btn-lg store-link" href="https://onesto.re/0001014904?utm_source=web_landing&amp;utm_medium=banner&amp;utm_campaign=livesub" target="_blank" rel="noopener" data-cta="store" data-store="onestore" data-placement="final">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h2.2l2.1 9.2h9.1L19.4 8H7.2" stroke="#2a0710" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.6" cy="18.4" r="1.5" fill="#2a0710"/><circle cx="16.8" cy="18.4" r="1.5" fill="#2a0710"/></svg> 원스토어에서 받기 <span class="pre-badge">출시 준비 중</span>
-          </a>
-          <a class="btn btn-ghost btn-lg" href="#srt" data-cta="jump_srt" data-placement="final">SRT 파일 번역 다시 보기</a>
-        </div>
+  <section class="final" aria-labelledby="final-title" data-placement="final">
+    <div class="wrap reveal">
+      <p class="sec-kicker light">LIVESUB v1.4.0</p>
+      <h2 class="final-title" id="final-title">외국어 영상 위에 한국어 자막,<br />이제 .srt 파일까지</h2>
+      <p class="final-lead">출시가 공개되면 Google Play와 원스토어에서 바로 받을 수 있습니다. 그동안 위의 SRT 파일 번역 체험으로 실제 화면 흐름을 먼저 확인해 보세요.</p>
+      <div class="hero-actions">
+        <a class="hero-btn is-primary store-link" href="https://play.google.com/store/apps/details?id=com.netgamer.livesub&amp;referrer=utm_source%3Dlivesub_landing%26utm_medium%3Dreferral%26utm_campaign%3Dlivesub" target="_blank" rel="noopener" data-cta="store" data-store="google_play" data-placement="final">Google Play 출시 준비 중</a>
+        <a class="hero-btn store-link" href="https://onesto.re/0001014904?utm_source=livesub_landing&amp;utm_medium=referral&amp;utm_campaign=livesub" target="_blank" rel="noopener" data-cta="store" data-store="onestore" data-placement="final">원스토어 출시 준비 중</a>
+        <a class="hero-btn" href="#srt" data-cta="jump_srt" data-placement="final">SRT 번역 다시 보기</a>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="fnav">
-      <a href="#live">실시간 자막</a>
-      <a href="#srt">SRT 파일 번역</a>
-      <a href="#check">설치 전 확인</a>
-      <a href="#faq">자주 묻는 질문</a>
-      <a href="https://netgamer.github.io/livesub/privacy-policy.html" target="_blank" rel="noopener" data-cta="privacy" data-placement="footer">개인정보처리방침</a>
-      <a href="https://netgamer.github.io/wzd-hub/?utm_source=livesub_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_hub" target="_blank" rel="noopener" data-cta="hub" data-placement="footer">WZD 허브</a>
-      <a href="https://netgamer.github.io/dragon-survivor/?utm_source=livesub_landing&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-cta="ds" data-placement="footer">드래곤 서바이버</a>
+<!-- ───────────── 다크 사이트맵 푸터 ───────────── -->
+<footer class="footer" data-placement="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="footer-logo" href="#top" aria-label="LiveSub 맨 위로">LIVESUB</a>
+      <p class="footer-lead">외국어 영상 위에 한국어 자막. 소리는 기기 안에서, 자막 파일은 통째로.</p>
     </div>
-    <div>© 2026 LiveSub · 개발자 JONGYICUP · 패키지 com.netgamer.livesub · Android v1.4.0</div>
+
+    <nav class="footer-col" aria-labelledby="f-livesub">
+      <h3 id="f-livesub">LiveSub</h3>
+      <ul>
+        <li><a href="#features">기능</a></li>
+        <li><a href="#srt">SRT 번역</a></li>
+        <li><a href="#engines">언어</a></li>
+        <li><a href="#store">스토어</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-labelledby="f-wzd">
+      <h3 id="f-wzd">WZD</h3>
+      <ul>
+        <li><a href="https://netgamer.github.io/wzd-hub/?utm_source=livesub_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_hub" target="_blank" rel="noopener" data-outbound data-base="https://netgamer.github.io/wzd-hub/" data-campaign="wzd_hub" data-cta="hub" data-placement="footer">WZD 통합 허브</a></li>
+        <li><a href="https://netgamer.github.io/dragon-survivor/?utm_source=livesub_landing&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-outbound data-base="https://netgamer.github.io/dragon-survivor/" data-campaign="dragon_survivor" data-cta="ds" data-placement="footer">드래곤 서바이버</a></li>
+        <li><a href="https://netgamer.github.io/egg-gacha/?utm_source=livesub_landing&amp;utm_medium=referral&amp;utm_campaign=egg_gacha" target="_blank" rel="noopener" data-outbound data-base="https://netgamer.github.io/egg-gacha/" data-campaign="egg_gacha" data-cta="egg_gacha" data-placement="footer">신비한 알 뽑기</a></li>
+        <li><a href="https://netgamer.github.io/wzd-music/?utm_source=livesub_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" data-outbound data-base="https://netgamer.github.io/wzd-music/" data-campaign="wzd_music" data-cta="wzd_music" data-placement="footer">WZD 음원 · Pick</a></li>
+        <li><a href="https://netgamer.github.io/daangn-agency/?utm_source=livesub_landing&amp;utm_medium=referral&amp;utm_campaign=daangn&amp;utm_content=landing" target="_blank" rel="noopener" data-outbound data-base="https://netgamer.github.io/daangn-agency/" data-campaign="daangn" data-content="landing" data-cta="daangn" data-placement="footer">당근 비즈프로필 운영 대행</a></li>
+        <li><a href="https://netgamer.github.io/dragon-survivor-blog/?utm_source=livesub_landing&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-outbound data-base="https://netgamer.github.io/dragon-survivor-blog/" data-campaign="dragon_survivor" data-cta="ds_blog" data-placement="footer">드래곤 서바이버 제작 일지</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-labelledby="f-channels">
+      <h3 id="f-channels">채널</h3>
+      <ul>
+        <li><a href="https://www.youtube.com/@wzd_pick?utm_source=livesub_landing&amp;utm_medium=referral&amp;utm_campaign=wzdpick" target="_blank" rel="noopener" data-outbound data-base="https://www.youtube.com/@wzd_pick" data-campaign="wzdpick" data-cta="youtube" data-placement="footer">WZD Pick 유튜브</a></li>
+        <li><a href="https://blog.naver.com/wzdmaster?utm_source=livesub_landing&amp;utm_medium=referral&amp;utm_campaign=wzdpick" target="_blank" rel="noopener" data-outbound data-base="https://blog.naver.com/wzdmaster" data-campaign="wzdpick" data-cta="naver_blog" data-placement="footer">네이버 블로그 WzdMaster</a></li>
+        <li><a href="https://www.threads.com/@junho1?utm_source=livesub_landing&amp;utm_medium=referral&amp;utm_campaign=wzdpick" target="_blank" rel="noopener" data-outbound data-base="https://www.threads.com/@junho1" data-campaign="wzdpick" data-cta="threads" data-placement="footer">Threads @junho1</a></li>
+        <li><a href="https://netgamer.github.io/ai-youtube-blog/?utm_source=livesub_landing&amp;utm_medium=referral&amp;utm_campaign=wzdpick" target="_blank" rel="noopener" data-outbound data-base="https://netgamer.github.io/ai-youtube-blog/" data-campaign="wzdpick" data-cta="ai_youtube_blog" data-placement="footer">AI 유튜브 제작기</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-labelledby="f-info">
+      <h3 id="f-info">앱 정보</h3>
+      <ul>
+        <li><a href="https://netgamer.github.io/livesub/privacy-policy.html" target="_blank" rel="noopener" data-cta="privacy" data-placement="footer">개인정보처리방침</a></li>
+        <li><span class="f-muted">패키지 com.netgamer.livesub</span></li>
+        <li><span class="f-muted">개발자 JONGYICUP</span></li>
+        <li><span class="f-muted">Android 10 이상 · v1.4.0</span></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="footer-bottom-wrap">
+    <div class="footer-bottom">
+      <p>© 2026 LiveSub · 개발자 JONGYICUP</p>
+      <p>외부 링크에는 utm_source=livesub_landing이 붙습니다. 링크 확인 2026년 12월 18일.</p>
+    </div>
   </div>
 </footer>
-
-<div class="sticky" role="complementary" aria-label="설치 안내">
-  <div class="st-txt"><b>LiveSub v1.4.0</b>실시간 자막 + SRT 파일 번역</div>
-  <div class="st-btns">
-    <a class="btn btn-store btn-sm store-link" href="https://play.google.com/store/apps/details?id=com.netgamer.livesub&amp;referrer=utm_source%3Dweb_landing%26utm_medium%3Dbanner%26utm_campaign%3Dlivesub" target="_blank" rel="noopener" data-cta="store" data-store="google_play" data-placement="sticky">Google Play <span class="pre-badge">준비 중</span></a>
-    <a class="btn btn-ostore btn-sm store-link" href="https://onesto.re/0001014904?utm_source=web_landing&amp;utm_medium=banner&amp;utm_campaign=livesub" target="_blank" rel="noopener" data-cta="store" data-store="onestore" data-placement="sticky">원스토어 <span class="pre-badge">준비 중</span></a>
-  </div>
-</div>
 
 <div class="store-notice" id="store-notice" role="status" aria-live="polite" aria-hidden="true">
   <span class="sn-ic" aria-hidden="true">!</span>
@@ -1050,26 +898,58 @@ My grandmother taught me, &lt;i&gt;every Sunday&lt;/i&gt;.</pre>
 <script>
 (function () {
   "use strict";
+  document.documentElement.classList.add("anim-ready");
+
   // GA4 속성 G-D2D4ZETDX8 — 랜딩 페이지 전용(앱·미니앱 번들에는 넣지 않는다)
-  // 유입 경로: URL 의 utm_* 를 우선 쓰고, 없으면 referrer 로 판별한다(직접 유입은 (direct)).
-  // (기존에는 {web_landing/banner/<campaign>} 하드코딩이라 직접·허브 유입도 같은 캠페인으로 기록됐다)
-  var UTM = (function () {
-    try {
-      var q = new URLSearchParams(location.search);
-      var ref = document.referrer || "";
-      var host = "";
-      if (ref) { try { host = new URL(ref).hostname; } catch (e) { host = ""; } }
-      var ext = host && host !== location.hostname;
-      return {
-        source: q.get("utm_source") || (ext ? host : "(direct)"),
-        medium: q.get("utm_medium") || (ext ? "referral" : "(none)"),
-        campaign: q.get("utm_campaign") || "(not_set)"
-      };
-    } catch (e) {
-      return { source: "(direct)", medium: "(none)", campaign: "(not_set)" };
+  // 유입 경로: URL 의 utm_* 를 우선 쓰고, 없으면 이 페이지의 기본값(livesub_landing/referral/livesub)을 쓴다.
+  var LANDING_VERSION = "v2-2026-12-18";
+  var DEFAULT_UTM = { source: "livesub_landing", medium: "referral", campaign: "livesub" };
+  var q = null;
+  try { q = new URLSearchParams(location.search); } catch (e) { q = null; }
+  function rawParam(name) {
+    if (!q) return "";
+    var v = q.get(name);
+    return v === null ? "" : String(v).trim();
+  }
+  function pick(name, fallback) { var v = rawParam(name); return v ? v : fallback; }
+  var UTM = {
+    source: pick("utm_source", DEFAULT_UTM.source),
+    medium: pick("utm_medium", DEFAULT_UTM.medium),
+    campaign: pick("utm_campaign", DEFAULT_UTM.campaign),
+    content: pick("utm_content", "")
+  };
+
+  function outboundQuery(campaign, content) {
+    var s = "utm_source=" + encodeURIComponent(UTM.source)
+      + "&utm_medium=" + encodeURIComponent(UTM.medium)
+      + "&utm_campaign=" + encodeURIComponent(campaign);
+    if (content) s += "&utm_content=" + encodeURIComponent(content);
+    return s;
+  }
+  // 외부 링크 UTM: utm_source/medium은 유입 UTM(없으면 기본값),
+  // utm_campaign/content는 URL 값이 있으면 우선하고 없으면 링크별 목적지 캠페인·자리를 쓴다.
+  var outboundLinks = [].slice.call(document.querySelectorAll("a[data-outbound]"));
+  outboundLinks.forEach(function (a) {
+    var base = a.getAttribute("data-base") || "";
+    if (!base) return;
+    var campaign = rawParam("utm_campaign") || a.getAttribute("data-campaign") || UTM.campaign;
+    var content = rawParam("utm_content") || a.getAttribute("data-content") || "";
+    var sep = base.indexOf("?") >= 0 ? "&" : "?";
+    a.setAttribute("href", base + sep + outboundQuery(campaign, content));
+  });
+  // 스토어 링크 UTM: 기본값은 livesub_landing/referral/livesub, URL의 utm_* 가 있으면 우선한다.
+  var storeLinks = [].slice.call(document.querySelectorAll("a.store-link"));
+  storeLinks.forEach(function (a) {
+    var store = a.getAttribute("data-store");
+    var campaign = rawParam("utm_campaign") || "livesub";
+    var qs = outboundQuery(campaign, rawParam("utm_content"));
+    if (store === "google_play") {
+      a.setAttribute("href", "https://play.google.com/store/apps/details?id=com.netgamer.livesub&referrer=" + encodeURIComponent(qs));
+    } else if (store === "onestore") {
+      a.setAttribute("href", "https://onesto.re/0001014904?" + qs);
     }
-  })();
-  var LANDING_VERSION = "v1-2026-12-18";
+  });
+
   // Google Play 공개(404 → 200)가 확인되면 "live"로 바꿉니다. 그전까지 스토어 CTA는 안내 창을 띄웁니다.
   var STORE_STATE = "prelaunch";
   // 원스토어 상품 0001014904 — 상품 페이지가 정상 공개(HTTP 200·상품 정보 표시)되면 "live"로 바꿉니다.
@@ -1099,11 +979,22 @@ My grandmother taught me, &lt;i&gt;every Sunday&lt;/i&gt;.</pre>
       utm_medium: UTM.medium,
       utm_campaign: UTM.campaign
     };
+    if (UTM.content) payload.utm_content = UTM.content;
     if (params) for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) payload[k] = params[k];
     try { if (typeof window.gtag === "function") window.gtag("event", name, payload); } catch (e) {}
   }
 
   track("landing_view", { placement: "landing" });
+
+  /* ── 헤더 : 히어로 위 투명 → 스크롤 시 순백 ── */
+  var header = document.getElementById("siteHeader");
+  function onHeaderScroll() {
+    if (!header) return;
+    if (window.scrollY > 24) header.classList.add("scrolled");
+    else header.classList.remove("scrolled");
+  }
+  window.addEventListener("scroll", onHeaderScroll, { passive: true });
+  onHeaderScroll();
 
   /* ── 스토어 출시 전 안내 ── */
   var notice = document.getElementById("store-notice");
@@ -1180,6 +1071,7 @@ My grandmother taught me, &lt;i&gt;every Sunday&lt;/i&gt;.</pre>
   /* ── 스크롤 깊이 25/50/75/100% ── */
   var marks = [25, 50, 75, 100], sent = {};
   function onScroll() {
+    onHeaderScroll();
     var doc = document.documentElement;
     var max = doc.scrollHeight - window.innerHeight;
     if (max <= 0) return;
@@ -1346,7 +1238,6 @@ My grandmother taught me, &lt;i&gt;every Sunday&lt;/i&gt;.</pre>
     }
   ];
   var SRT_TOTAL_LINES = 7;
-  var SRT_CHARS = 228;
 
   var srtStatus = document.getElementById("srtStatus");
   var srtDetail = document.getElementById("srtDetail");
