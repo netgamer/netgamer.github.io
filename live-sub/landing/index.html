@@ -1026,6 +1026,8 @@ My grandmother taught me, &lt;i&gt;every Sunday&lt;/i&gt;.</pre>
       <a href="#check">설치 전 확인</a>
       <a href="#faq">자주 묻는 질문</a>
       <a href="https://netgamer.github.io/livesub/privacy-policy.html" target="_blank" rel="noopener" data-cta="privacy" data-placement="footer">개인정보처리방침</a>
+      <a href="https://netgamer.github.io/wzd-hub/?utm_source=livesub_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_hub" target="_blank" rel="noopener" data-cta="hub" data-placement="footer">WZD 허브</a>
+      <a href="https://netgamer.github.io/dragon-survivor/?utm_source=livesub_landing&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-cta="ds" data-placement="footer">드래곤 서바이버</a>
     </div>
     <div>© 2026 LiveSub · 개발자 JONGYICUP · 패키지 com.netgamer.livesub · Android v1.4.0</div>
   </div>
@@ -1049,7 +1051,24 @@ My grandmother taught me, &lt;i&gt;every Sunday&lt;/i&gt;.</pre>
 (function () {
   "use strict";
   // GA4 속성 G-D2D4ZETDX8 — 랜딩 페이지 전용(앱·미니앱 번들에는 넣지 않는다)
-  var UTM = { source: "web_landing", medium: "banner", campaign: "livesub" };
+  // 유입 경로: URL 의 utm_* 를 우선 쓰고, 없으면 referrer 로 판별한다(직접 유입은 (direct)).
+  // (기존에는 {web_landing/banner/<campaign>} 하드코딩이라 직접·허브 유입도 같은 캠페인으로 기록됐다)
+  var UTM = (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      var ref = document.referrer || "";
+      var host = "";
+      if (ref) { try { host = new URL(ref).hostname; } catch (e) { host = ""; } }
+      var ext = host && host !== location.hostname;
+      return {
+        source: q.get("utm_source") || (ext ? host : "(direct)"),
+        medium: q.get("utm_medium") || (ext ? "referral" : "(none)"),
+        campaign: q.get("utm_campaign") || "(not_set)"
+      };
+    } catch (e) {
+      return { source: "(direct)", medium: "(none)", campaign: "(not_set)" };
+    }
+  })();
   var LANDING_VERSION = "v1-2026-12-18";
   // Google Play 공개(404 → 200)가 확인되면 "live"로 바꿉니다. 그전까지 스토어 CTA는 안내 창을 띄웁니다.
   var STORE_STATE = "prelaunch";
