@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>WZD — 만든 것들의 입구 · 게임 · 앱 · 서비스 · 기록</title>
+<meta name="description" content="드래곤 서바이버·LiveSub·신비한 알 뽑기·Fishslop, 당근 비즈프로필 대행, WZD Pick·wzdmaster·Threads·제작 일지까지. 지금 열리는 곳으로 바로 가는 WZD 통합 허브." />
+<meta name="theme-color" content="#0a0b10" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="WZD — 만든 것들의 입구" />
+<meta property="og:description" content="게임 세 편, 앱 둘, 대행 서비스 하나, 그리고 그것을 만든 기록. 지금 열리는 곳으로 바로 갑니다." />
+<meta property="og:url" content="https://netgamer.github.io/wzd-hub/" />
+<meta property="og:locale" content="ko_KR" />
+<link rel="canonical" href="https://netgamer.github.io/wzd-hub/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffcf5c'/%3E%3Cpath d='M13 21h7l4 14 5-14h6l5 14 4-14h7l-7 24h-7l-5-13-5 13h-7z' fill='%230a0b10'/%3E%3C/svg%3E" />
+
+<!-- Google Analytics 4 — 허브 페이지 전용 태그(앱·미니앱 번들에는 넣지 않는다) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D2D4ZETDX8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-D2D4ZETDX8');
+</script>
+
+<style>
+  :root{
+    --bg:#0a0b10; --bg2:#0d0f16; --panel:#12141d; --panel2:#171a25; --panel3:#1d212e;
+    --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+    --ink:#f6f7fb; --muted:#a2a9bb; --dim:#7a8194;
+    --gold:#ffcf5c; --gold2:#e9a83a; --mint:#48e0b8; --sky:#6aa8ff; --violet:#a692ff; --rose:#ff7a85; --green:#3ddc97; --amber:#ffc14d;
+    --max:1180px; --r:20px;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth; scroll-padding-top:84px; -webkit-text-size-adjust:100%; overflow-x:clip}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); line-height:1.6; letter-spacing:-.011em;
+    font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+    -webkit-font-smoothing:antialiased; overflow-x:clip;
+    background-image:
+      radial-gradient(900px 520px at 84% -8%, rgba(255,207,92,.10), transparent 62%),
+      radial-gradient(820px 500px at 4% 4%, rgba(106,168,255,.10), transparent 60%),
+      radial-gradient(700px 460px at 50% 112%, rgba(72,224,184,.07), transparent 62%);
+    background-repeat:no-repeat;
+  }
+  a{color:inherit; text-decoration:none}
+  img,svg{display:block; max-width:100%}
+  button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
+  .wrap{width:100%; max-width:var(--max); margin:0 auto; padding:0 22px}
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+  .skip{position:absolute; left:12px; top:-60px; z-index:200; background:var(--gold); color:#111; padding:10px 16px; border-radius:10px; font-weight:800; transition:top .2s}
+  .skip:focus{top:12px}
+  :focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:8px}
+
+  /* ── 내비 ───────────────────────────────────────── */
+  .nav{position:sticky; top:0; z-index:60; backdrop-filter:blur(14px); background:rgba(10,11,16,.78); border-bottom:1px solid var(--line)}
+  .nav-in{display:flex; align-items:center; gap:14px; min-height:68px}
+  .brand{display:flex; align-items:center; gap:11px; font-weight:900; letter-spacing:-.02em; flex:0 0 auto}
+  .brand-mark{width:38px; height:38px; border-radius:11px; background:linear-gradient(145deg,var(--gold),#f0a93c); color:#0a0b10;
+              display:grid; place-items:center; font-weight:900; font-size:16px; letter-spacing:-.06em; box-shadow:0 6px 18px rgba(255,207,92,.22)}
+  .brand-txt{display:flex; flex-direction:column; line-height:1.15}
+  .brand-txt b{font-size:15.5px; letter-spacing:.02em}
+  .brand-txt span{font-size:11px; color:var(--dim); font-weight:700; letter-spacing:.02em}
+  .nav-links{display:flex; align-items:center; gap:4px; margin-left:auto}
+  .nav-links a{padding:8px 12px; border-radius:10px; font-size:13.5px; font-weight:700; color:var(--muted); white-space:nowrap}
+  .nav-links a:hover{color:var(--ink); background:rgba(255,255,255,.05)}
+  .nav-pill{display:inline-flex; align-items:center; gap:7px; margin-left:10px; padding:7px 12px; border-radius:999px;
+            border:1px solid rgba(72,224,184,.34); background:rgba(72,224,184,.08); color:#bff3e3; font-size:11.5px; font-weight:800; white-space:nowrap}
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--mint); box-shadow:0 0 0 3px rgba(72,224,184,.16); flex:0 0 auto}
+  .dot.amber{background:var(--amber); box-shadow:0 0 0 3px rgba(255,193,77,.16)}
+  .dot.gray{background:#8b93a6; box-shadow:0 0 0 3px rgba(139,147,166,.16)}
+
+  /* ── 히어로 ─────────────────────────────────────── */
+  .hero{padding-top:52px; padding-bottom:26px}
+  .hero-in{display:grid; grid-template-columns:1.02fr .98fr; gap:38px; align-items:center}
+  .eyebrow{display:inline-flex; align-items:center; gap:9px; font-size:11.5px; font-weight:900; letter-spacing:.16em; color:var(--gold); text-transform:uppercase}
+  .eyebrow::before{content:""; width:22px; height:2px; background:var(--gold); border-radius:2px}
+  h1{margin:16px 0 14px; font-size:clamp(34px,4.4vw,54px); line-height:1.13; letter-spacing:-.038em; font-weight:900}
+  h1 em{font-style:normal; color:var(--gold); background:linear-gradient(180deg,transparent 62%,rgba(255,207,92,.22) 62%)}
+  .hero-p{max-width:520px; margin:0; color:var(--muted); font-size:15.5px}
+  .hero-facts{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px}
+  .fact{display:flex; align-items:baseline; gap:6px; padding:9px 13px; border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,.025)}
+  .fact b{font-size:17px; font-weight:900; letter-spacing:-.02em}
+  .fact span{font-size:11.5px; color:var(--dim); font-weight:700}
+  .hero-cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 18px; border-radius:13px;
+       font-weight:900; font-size:14px; letter-spacing:-.02em; border:1px solid transparent; transition:transform .14s, filter .14s, background .14s}
+  .btn:active{transform:translateY(2px)}
+  .btn-gold{background:linear-gradient(180deg,#ffd875,#f0ac36); color:#141007; box-shadow:0 10px 26px rgba(240,172,54,.22)}
+  .btn-gold:hover{filter:brightness(1.05)}
+  .btn-ghost{border-color:var(--line2); background:rgba(255,255,255,.04); color:var(--ink)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+  .btn-sm{min-height:40px; padding:0 14px; font-size:12.5px; border-radius:11px}
+
+  /* hero deck (제품 화면 콜라주) */
+  .deck{position:relative; height:392px; perspective:1200px}
+  .deck-card{position:absolute; border-radius:18px; overflow:hidden; border:1px solid var(--line2);
+             box-shadow:0 26px 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08)}
+  .deck-media{position:relative; overflow:hidden; height:100%}
+  .d1{width:63%; height:74%; left:2%; top:2%; transform:rotate(-6deg); background:linear-gradient(165deg,#0c2c26,#07130f 60%,#0b1f1b)}
+  .d1::after{content:""; position:absolute; inset:0; background:radial-gradient(60% 50% at 70% 22%, rgba(72,224,184,.28), transparent 70%)}
+  .egg{position:absolute; left:50%; top:52%; width:118px; height:150px; transform:translate(-50%,-50%) rotate(3deg);
+       background:linear-gradient(160deg,#fdf3d8,#e7d3a3 55%,#b89a63); border-radius:50% 50% 48% 48%/60% 60% 40% 40%; box-shadow:0 18px 34px rgba(0,0,0,.45)}
+  .egg::before{content:""; position:absolute; left:52%; top:0; bottom:0; width:3px; background:linear-gradient(180deg,rgba(11,30,26,0),#0b1e1a 22%,#0b1e1a 78%,rgba(11,30,26,0)); transform:rotate(8deg)}
+  .egg::after{content:""; position:absolute; left:16%; top:26%; width:26%; height:20%; border-radius:50%; background:rgba(255,255,255,.5); filter:blur(6px)}
+  .chip{position:absolute; z-index:3; padding:4px 9px; border-radius:999px; font-size:10px; font-weight:900; letter-spacing:.02em;
+        background:rgba(8,10,14,.72); border:1px solid rgba(255,255,255,.16); color:#e9eefb; backdrop-filter:blur(6px); white-space:nowrap}
+  .d1 .chip.c1{left:12px; top:12px; color:#ffe6a3; border-color:rgba(255,207,92,.4)}
+  .d1 .chip.c2{right:10px; bottom:12px; color:#bff3e3; border-color:rgba(72,224,184,.38)}
+  .d2{width:58%; height:52%; right:0; top:26%; transform:rotate(5deg); background:#05070c}
+  .video{position:absolute; inset:0; background:linear-gradient(200deg,#1a2740,#0c1830 55%,#141a2c)}
+  .video::before{content:""; position:absolute; inset:0; background:
+      radial-gradient(40% 40% at 30% 34%, rgba(255,255,255,.12), transparent 70%),
+      radial-gradient(36% 44% at 74% 58%, rgba(106,168,255,.28), transparent 72%),
+      radial-gradient(30% 30% at 52% 72%, rgba(255,122,133,.18), transparent 72%)}
+  .sub{position:absolute; left:9%; right:9%; bottom:16%; z-index:2; text-align:center; font-size:12.5px; font-weight:800; color:#fff;
+       text-shadow:0 2px 8px rgba(0,0,0,.9); background:rgba(0,0,0,.34); border-radius:6px; padding:5px 7px; line-height:1.4}
+  .lang-tag{position:absolute; left:10px; top:10px; z-index:2; font-size:9.5px; font-weight:900; color:#0b1020; background:#bff3e3; padding:3px 7px; border-radius:999px}
+  .d2 .chip.c3{right:10px; top:10px; color:#ffd6da; border-color:rgba(255,122,133,.4)}
+  .d3{width:44%; height:40%; left:6%; bottom:0; transform:rotate(-3deg); background:linear-gradient(165deg,#1b1414,#0d0a0c 70%)}
+  .bars{position:absolute; left:14px; right:14px; bottom:30px; display:flex; align-items:flex-end; gap:7px; height:66px}
+  .bars i{flex:1; border-radius:4px 4px 2px 2px; background:linear-gradient(180deg,#ff7a85,#a8303c)}
+  .d3 .chip.c4{left:12px; top:10px; color:#ffd0d4; border-color:rgba(255,122,133,.38)}
+  .d3 .tiny{position:absolute; left:14px; bottom:10px; font-size:9.5px; font-weight:900; color:#f0b6bb; letter-spacing:.04em}
+  .glow{position:absolute; z-index:-1; inset:0; background:radial-gradient(55% 55% at 52% 50%, rgba(255,207,92,.15), transparent 72%); filter:blur(8px)}
+
+  /* ── 상태 스트립 ─────────────────────────────────── */
+  .status-strip{margin:8px 0 6px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012)); overflow:hidden}
+  .status-head{display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; padding:13px 18px; border-bottom:1px solid var(--line); font-size:12px; font-weight:800; color:var(--muted)}
+  .status-head .when{min-width:0}
+  .status-head b{color:var(--ink); font-size:12.5px}
+  .status-head .when{margin-left:auto; color:var(--dim); font-weight:700; font-size:11.5px}
+  .status-rows{display:grid; grid-template-columns:repeat(4,1fr)}
+  .srow{padding:13px 18px; border-right:1px solid var(--line); display:flex; flex-direction:column; gap:3px}
+  .srow:last-child{border-right:0}
+  .srow .nm{display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:800}
+  .srow .st{font-size:11.5px; color:var(--dim); font-weight:700; padding-left:14px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; letter-spacing:0}
+
+  /* ── 필터 ──────────────────────────────────────── */
+  .filters{position:sticky; top:68px; z-index:40; padding:16px 0 10px; background:linear-gradient(180deg,var(--bg) 62%,rgba(10,11,16,0)); margin-top:26px}
+  .filter-bar{display:flex; align-items:center; gap:14px}
+  .filter-in{display:flex; align-items:center; gap:8px; overflow-x:auto; scrollbar-width:none; padding-bottom:2px; flex:1 1 auto; min-width:0}
+  .filter-in::-webkit-scrollbar{display:none}
+  .chipbtn{display:inline-flex; align-items:center; gap:7px; padding:9px 14px; border-radius:999px; border:1px solid var(--line);
+           background:rgba(255,255,255,.03); font-size:13px; font-weight:800; color:var(--muted); white-space:nowrap; transition:all .16s}
+  .chipbtn em{font-style:normal; font-size:11px; font-weight:900; color:var(--dim); background:rgba(255,255,255,.07); padding:1px 6px; border-radius:999px}
+  .chipbtn:hover{color:var(--ink); border-color:var(--line2)}
+  .chipbtn[aria-pressed="true"]{background:var(--gold); color:#141007; border-color:transparent; box-shadow:0 8px 22px rgba(255,207,92,.18)}
+  .chipbtn[aria-pressed="true"] em{color:#141007; background:rgba(0,0,0,.14)}
+  .count{flex:0 0 auto; font-size:12px; color:var(--dim); font-weight:800; white-space:nowrap}
+
+  /* ── 카드 그리드 ────────────────────────────────── */
+  .grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; padding:6px 0 8px}
+  .card{position:relative; display:flex; flex-direction:column; border:1px solid var(--line); border-radius:var(--r); overflow:hidden;
+        background:linear-gradient(180deg,var(--panel),#0f1119); transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease}
+  .card:hover{transform:translateY(-4px); border-color:var(--line2); box-shadow:0 22px 46px rgba(0,0,0,.42)}
+  .card.is-hidden{display:none}
+  .cover{position:relative; aspect-ratio:16/10; overflow:hidden; background:#0b0d14}
+  .cover svg{width:100%; height:100%; transition:transform .5s ease}
+  .card:hover .cover svg{transform:scale(1.045)}
+  .badge{position:absolute; left:12px; top:12px; z-index:3; display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px;
+         font-size:10.5px; font-weight:900; letter-spacing:.01em; color:#eaf7f2; background:rgba(8,10,14,.74);
+         border:1px solid rgba(255,255,255,.16); backdrop-filter:blur(8px)}
+  .badge.good .dot{background:var(--green); box-shadow:0 0 0 3px rgba(61,220,151,.16)}
+  .badge.wait{color:#ffe6b8; border-color:rgba(255,193,77,.34)}
+  .badge.neutral{color:#dfe4f0}
+  .kind{position:absolute; right:12px; top:12px; z-index:3; font-size:10px; font-weight:900; letter-spacing:.09em; text-transform:uppercase;
+        color:rgba(255,255,255,.82); background:rgba(8,10,14,.5); border:1px solid rgba(255,255,255,.14); padding:4px 8px; border-radius:7px; backdrop-filter:blur(6px)}
+  .body{padding:17px 18px 18px; display:flex; flex-direction:column; gap:9px; flex:1}
+  .body h3{margin:0; font-size:17.5px; line-height:1.32; font-weight:900; letter-spacing:-.026em}
+  .body p{margin:0; font-size:13px; color:var(--muted); line-height:1.62}
+  .meta{display:flex; flex-wrap:wrap; gap:6px; margin-top:2px}
+  .meta span{font-size:10.5px; font-weight:800; color:#b8c0d2; border:1px solid var(--line); background:rgba(255,255,255,.035); padding:3px 8px; border-radius:7px; white-space:nowrap}
+  .cta-row{display:flex; align-items:center; gap:12px; margin-top:auto; padding-top:12px; border-top:1px solid var(--line)}
+  .go{display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:900; color:var(--gold)}
+  .go::after{content:"↗"; font-size:12px; transition:transform .16s}
+  .card:hover .go::after{transform:translate(2px,-2px)}
+  .alt{font-size:11.5px; font-weight:800; color:var(--dim); margin-left:auto}
+  .card-link{position:relative; z-index:2}
+  .card-link::after{content:""; position:absolute; inset:-9999px -9999px; z-index:1}
+  .card-actions{position:relative; z-index:3}
+
+  /* ── 하단 정보 ──────────────────────────────────── */
+  .info{margin:34px 0 0; display:grid; grid-template-columns:1.4fr 1fr; gap:20px}
+  .panel{border:1px solid var(--line); border-radius:18px; background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01)); padding:22px}
+  .panel h2{margin:0 0 10px; font-size:16px; font-weight:900; letter-spacing:-.02em}
+  .panel p{margin:0; font-size:12.5px; color:var(--muted); line-height:1.75}
+  .panel p + p{margin-top:8px}
+  .panel ul{margin:10px 0 0; padding:0; list-style:none; display:grid; gap:7px}
+  .panel li{font-size:12.5px; color:var(--muted); display:flex; gap:8px; align-items:flex-start; line-height:1.6}
+  .panel li b{color:#dde3f1; font-weight:800}
+  .panel code{font-size:11.5px; color:#ffe1a8; background:rgba(255,207,92,.08); border:1px solid rgba(255,207,92,.18); padding:1px 5px; border-radius:5px}
+  footer{margin-top:34px; border-top:1px solid var(--line); padding:22px 0 44px}
+  .foot-in{display:flex; flex-wrap:wrap; align-items:center; gap:14px; font-size:11.5px; color:var(--dim)}
+  .foot-links{display:flex; gap:14px; margin-left:auto; flex-wrap:wrap}
+  .foot-links a{font-weight:800; color:var(--muted)}
+  .foot-links a:hover{color:var(--ink)}
+
+  @media (max-width:1024px){
+    .hero-in{grid-template-columns:1fr; gap:26px}
+    .deck{height:330px; max-width:560px}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .status-rows{grid-template-columns:repeat(2,1fr)}
+    .srow:nth-child(2){border-right:0}
+    .srow:nth-child(1),.srow:nth-child(2){border-bottom:1px solid var(--line)}
+    .info{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 16px}
+    .nav-links{display:none}
+    .nav-pill{margin-left:auto; font-size:10.5px; padding:6px 10px}
+    .nav-pill .long{display:none}
+    .hero{padding-top:34px; padding-bottom:16px}
+    h1{font-size:33px}
+    .hero-p{font-size:14px}
+    .deck{height:290px}
+    .d1{width:62%; height:70%; left:4%; top:3%; transform:rotate(-4deg)}
+    .egg{width:92px; height:118px}
+    .d2{width:55%; height:50%; right:5%; top:28%; transform:rotate(3deg)}
+    .d3{display:none}
+    .filters{top:68px; margin-top:18px}
+    .grid{grid-template-columns:1fr; gap:16px}
+    .filter-bar{flex-direction:column; align-items:stretch; gap:6px}
+    .count{text-align:right; padding-right:2px}
+    .d2 .sub{font-size:11px}
+    .body h3{font-size:16.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important; transition:none !important}
+  }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#index">자산 목록으로 건너뛰기</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="WZD 허브 홈">
+      <span class="brand-mark" aria-hidden="true">WZD</span>
+      <span class="brand-txt"><b>WZD</b><span>만든 것들의 입구</span></span>
+    </a>
+    <nav class="nav-links" aria-label="카테고리 바로가기">
+      <a href="#index" data-jump="all">전체</a>
+      <a href="#index" data-jump="game">게임</a>
+      <a href="#index" data-jump="app">앱</a>
+      <a href="#index" data-jump="service">서비스</a>
+      <a href="#index" data-jump="content">콘텐츠·SNS</a>
+    </nav>
+    <span class="nav-pill"><i class="dot" aria-hidden="true"></i>11곳 <span class="long">공개 중 · 2026.12.18 확인</span></span>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" aria-labelledby="heroTitle">
+    <div class="hero-in">
+      <div>
+        <span class="eyebrow">WZD INDEX · 2026 겨울</span>
+        <h1 id="heroTitle">만든 것과, 쓰는 것과,<br /><em>숫자로 확인한 것.</em></h1>
+        <p class="hero-p">게임 세 편, 앱 둘, 동네 가게 대행 하나, 그리고 그것을 만든 기록. 소개 대신 지금 열리는 화면으로 바로 보냅니다.</p>
+        <div class="hero-facts">
+          <span class="fact"><b>3</b><span>바로 플레이하는 게임</span></span>
+          <span class="fact"><b>2</b><span>제작 일지</span></span>
+          <span class="fact"><b>3</b><span>운영 채널</span></span>
+          <span class="fact"><b>11</b><span>목적지 전체</span></span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="https://netgamer.github.io/dragon-survivor/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-item="ds-web" data-cta="play" data-placement="hero">
+            드래곤 서바이버 바로 플레이 <span aria-hidden="true">↗</span>
+          </a>
+          <a class="btn btn-ghost" href="#index">전체 11곳 보기</a>
+        </div>
+      </div>
+
+      <div class="deck" aria-hidden="true">
+        <div class="glow"></div>
+        <div class="deck-card d1">
+          <div class="deck-media">
+            <span class="chip c1">WAVE 12 · 6대 던전</span>
+            <div class="egg"></div>
+            <span class="chip c2">보스 14종 · 무료</span>
+          </div>
+        </div>
+        <div class="deck-card d2">
+          <div class="deck-media">
+            <div class="video"></div>
+            <span class="lang-tag">日本語 → 한국어</span>
+            <span class="chip c3">LiveSub</span>
+            <div class="sub">내일 회의, 9시부터 괜찮으세요?</div>
+          </div>
+        </div>
+        <div class="deck-card d3">
+          <div class="deck-media">
+            <span class="chip c4">WZD Pick</span>
+            <div class="bars"><i style="height:38%"></i><i style="height:62%"></i><i style="height:100%"></i><i style="height:54%"></i><i style="height:78%"></i></div>
+            <span class="tiny">숫자로 비교합니다</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 실측 상태 -->
+    <div class="status-strip" id="status">
+      <div class="status-head">
+        <b>지금 상태</b> <span class="mono">HTTP · 2026-12-18 KST</span>
+        <span class="when">랜딩·게임·스토어 응답을 직접 확인한 값</span>
+      </div>
+      <div class="status-rows">
+        <div class="srow"><span class="nm"><i class="dot" aria-hidden="true"></i>드래곤 서바이버 웹 게임</span><span class="st mono">200 · 지금 플레이</span></div>
+        <div class="srow"><span class="nm"><i class="dot" aria-hidden="true"></i>드래곤 서바이버 랜딩</span><span class="st mono">200 · 배포됨</span></div>
+        <div class="srow"><span class="nm"><i class="dot amber" aria-hidden="true"></i>LiveSub 랜딩</span><span class="st mono">200 · 12/18 배포 · 스토어 출시 준비 중</span></div>
+        <div class="srow"><span class="nm"><i class="dot" aria-hidden="true"></i>크몽 #930340</span><span class="st mono">200 · 판매 중</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="index" class="wrap" aria-labelledby="indexTitle">
+    <h2 id="indexTitle" class="sr-only">전체 자산 목록</h2>
+
+    <div class="filters">
+      <div class="filter-bar">
+        <div class="filter-in" role="group" aria-label="카테고리 필터">
+          <button class="chipbtn" type="button" data-filter="all" aria-pressed="true">전체 <em data-count="all">11</em></button>
+          <button class="chipbtn" type="button" data-filter="game" aria-pressed="false">게임 <em data-count="game">3</em></button>
+          <button class="chipbtn" type="button" data-filter="app" aria-pressed="false">앱 <em data-count="app">2</em></button>
+          <button class="chipbtn" type="button" data-filter="service" aria-pressed="false">서비스 <em data-count="service">1</em></button>
+          <button class="chipbtn" type="button" data-filter="content" aria-pressed="false">콘텐츠·SNS <em data-count="content">5</em></button>
+        </div>
+        <span class="count" id="resultCount" aria-live="polite">11곳 표시 중</span>
+      </div>
+    </div>
+
+    <div class="grid" id="cardGrid">
+
+      <!-- 1. 드래곤 서바이버 웹 -->
+      <article class="card" data-category="game" data-item="ds-web">
+        <div class="cover">
+          <span class="badge good"><i class="dot" aria-hidden="true"></i>지금 플레이</span>
+          <span class="kind">게임</span>
+          <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="금이 간 알과 드래곤 날개, 웨이브 표시">
+            <defs>
+              <linearGradient id="dsBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2e27"/><stop offset=".55" stop-color="#07140f"/><stop offset="1" stop-color="#0d2119"/></linearGradient>
+              <radialGradient id="dsGlow" cx=".62" cy=".34" r=".6"><stop offset="0" stop-color="#4ff0c0" stop-opacity=".42"/><stop offset="1" stop-color="#4ff0c0" stop-opacity="0"/></radialGradient>
+              <linearGradient id="dsEgg" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#fff6dd"/><stop offset=".6" stop-color="#e8d3a1"/><stop offset="1" stop-color="#a98b56"/></linearGradient>
+              <radialGradient id="dsInner" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7a6" stop-opacity=".85"/><stop offset="1" stop-color="#ffe7a6" stop-opacity="0"/></radialGradient>
+              <linearGradient id="dsWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f7d63"/><stop offset="1" stop-color="#07483c"/></linearGradient>
+            </defs>
+            <rect width="400" height="250" fill="url(#dsBg)"/>
+            <rect width="400" height="250" fill="url(#dsGlow)"/>
+            <g opacity=".5" stroke="#1d6a58" stroke-width="1" fill="none">
+              <path d="M0 200 L70 168 L138 196 L210 160 L286 194 L360 164 L400 186"/>
+              <path d="M0 224 L64 198 L132 226 L206 190 L282 222 L356 194 L400 214"/>
+            </g>
+            <g fill="url(#dsWing)" opacity=".5">
+              <path d="M198 136c-24-28-56-42-92-39 18 11 29 26 33 45-17-11-37-11-52 0 22 6 38 19 46 36 18-18 40-29 65-33z"/>
+              <path d="M202 136c24-28 56-42 92-39-18 11-29 26-33 45 17-11 37-11 52 0-22 6-38 19-46 36-18-18-40-29-65-33z"/>
+              <path d="M150 96l-42-16M250 96l42-16" stroke="url(#dsWing)" stroke-width="2" fill="none" opacity=".7"/>
+            </g>
+            <ellipse cx="200" cy="148" rx="56" ry="68" fill="url(#dsEgg)"/>
+            <ellipse cx="200" cy="120" rx="34" ry="34" fill="url(#dsInner)"/>
+            <ellipse cx="200" cy="148" rx="56" ry="68" fill="none" stroke="#7d6636" stroke-opacity=".35"/>
+            <path d="M204 82v30l-16 12 14 16-12 18 16 16-10 22 14 18-8 22" stroke="#ffcf5c" stroke-width="9" fill="none" stroke-linejoin="round" opacity=".18"/>
+            <path d="M204 82v30l-16 12 14 16-12 18 16 16-10 22 14 18-8 22" stroke="#3a2a12" stroke-width="3" fill="none" stroke-linejoin="round"/>
+            <g fill="#9cf9d9"><circle cx="192" cy="106" r="3.2"/><circle cx="209" cy="104" r="3.2"/></g>
+            <g fill="#ffd875" opacity=".9">
+              <path d="M196 82l7-10-3 10z"/><path d="M232 60l6-8-2 9z"/><path d="M262 96l7-6-4 8z"/>
+            </g>
+            <ellipse cx="178" cy="124" rx="15" ry="11" fill="#fff" opacity=".4"/>
+            <g fill="#ffe08a">
+              <circle cx="132" cy="66" r="2.4"/><circle cx="286" cy="128" r="2"/><circle cx="258" cy="66" r="1.6"/><circle cx="118" cy="182" r="1.8"/>
+            </g>
+            <g font-family="system-ui,sans-serif" font-weight="800">
+              <rect x="20" y="196" width="104" height="26" rx="13" fill="#07120f" stroke="#2f6b5c" stroke-opacity=".7"/>
+              <text x="34" y="213" font-size="11" fill="#bff3e3">6대 던전 · 보스 14종</text>
+              <rect x="132" y="196" width="104" height="26" rx="13" fill="#07120f" stroke="#7a6320" stroke-opacity=".8"/>
+              <text x="146" y="213" font-size="11" fill="#ffe6a3">설치 없음 · 무료</text>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <h3><a class="card-link" href="https://netgamer.github.io/dragon-survivor/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-item="ds-web" data-cta="card" data-placement="grid">드래곤 서바이버</a></h3>
+          <p>알을 깨고 6파츠 드래곤을 만들어 6대 던전을 버티는 뱀서라이크. 설치 없이 브라우저에서 한 판, 이어서 폰으로.</p>
+          <div class="meta"><span>HTML5 웹</span><span>무료</span><span>세로·가로 대응</span></div>
+          <div class="cta-row card-actions">
+            <a class="go" href="https://netgamer.github.io/dragon-survivor/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-item="ds-web" data-cta="play" data-placement="card">브라우저에서 플레이</a>
+            <span class="alt">WAVE · HATCH · EVOLVE</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. 드래곤 서바이버 랜딩 -->
+      <article class="card" data-category="app" data-item="ds-landing">
+        <div class="cover">
+          <span class="badge good"><i class="dot" aria-hidden="true"></i>배포됨 · 12/18</span>
+          <span class="kind">앱</span>
+          <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="폰 화면과 세 개의 스토어 버튼">
+            <defs>
+              <linearGradient id="dlBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#131521"/><stop offset="1" stop-color="#080a10"/></linearGradient>
+              <linearGradient id="dlPhone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b3f35"/><stop offset="1" stop-color="#0a1a16"/></linearGradient>
+              <linearGradient id="dlGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd875"/><stop offset="1" stop-color="#eda52f"/></linearGradient>
+            </defs>
+            <rect width="400" height="250" fill="url(#dlBg)"/>
+            <circle cx="316" cy="56" r="70" fill="#2a6c58" opacity=".22"/>
+            <circle cx="88" cy="206" r="64" fill="#6a4a17" opacity=".22"/>
+            <g transform="translate(150 26)">
+              <rect width="104" height="200" rx="16" fill="#05070c" stroke="#3a3f52"/>
+              <rect x="6" y="6" width="92" height="188" rx="12" fill="url(#dlPhone)"/>
+              <ellipse cx="52" cy="86" rx="24" ry="30" fill="#e8d3a1" opacity=".92"/>
+              <path d="M54 58v20l-8 8 8 10-6 12" stroke="#0e2a22" stroke-width="2" fill="none"/>
+              <rect x="16" y="132" width="72" height="8" rx="4" fill="#2f6b5c"/>
+              <rect x="16" y="148" width="52" height="8" rx="4" fill="#274f45"/>
+              <rect x="16" y="168" width="72" height="18" rx="9" fill="url(#dlGold)"/>
+            </g>
+            <g font-family="system-ui,sans-serif" font-weight="800" font-size="10.5">
+              <rect x="22" y="52" width="104" height="26" rx="13" fill="#161a26" stroke="#2b3145"/>
+              <text x="36" y="69" fill="#dfe6f5">Google Play</text>
+              <rect x="22" y="88" width="104" height="26" rx="13" fill="#161a26" stroke="#2b3145"/>
+              <text x="36" y="105" fill="#dfe6f5">원스토어</text>
+              <rect x="22" y="124" width="104" height="26" rx="13" fill="#161a26" stroke="#2b3145"/>
+              <text x="36" y="141" fill="#dfe6f5">앱인토스</text>
+              <rect x="270" y="150" width="112" height="30" rx="15" fill="url(#dlGold)"/>
+              <text x="286" y="169" fill="#1a1204" font-size="11">무료 설치</text>
+              <rect x="270" y="190" width="112" height="24" rx="12" fill="#161a26" stroke="#2b3145"/>
+              <text x="286" y="206" fill="#c9d2e6" font-size="10">com.netgamer…</text>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <h3><a class="card-link" href="https://netgamer.github.io/dragon-survivor/landing/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-item="ds-landing" data-cta="card" data-placement="grid">드래곤 서바이버 랜딩</a></h3>
+          <p>같은 게임의 설치 안내 페이지. 구글 플레이·원스토어·앱인토스 세 곳으로 나가는 길과 확정 사양을 한 화면에 정리했습니다.</p>
+          <div class="meta"><span>Play com.netgamer.dragonsurvivor</span><span>원스토어 0001014048</span></div>
+          <div class="cta-row card-actions">
+            <a class="go" href="https://netgamer.github.io/dragon-survivor/landing/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-item="ds-landing" data-cta="card" data-placement="card">랜딩 열기</a>
+            <span class="alt">GA4 계측 포함</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. 드래곤 서바이버 제작 일지 -->
+      <article class="card" data-category="content" data-item="ds-blog">
+        <div class="cover">
+          <span class="badge neutral"><i class="dot gray" aria-hidden="true"></i>연재 완료</span>
+          <span class="kind">콘텐츠</span>
+          <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="20일 제작 타임라인과 코드 괄호">
+            <defs>
+              <linearGradient id="dbBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#161420"/><stop offset="1" stop-color="#0a0910"/></linearGradient>
+              <linearGradient id="dbLine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf5c"/><stop offset="1" stop-color="#a8772a"/></linearGradient>
+            </defs>
+            <rect width="400" height="250" fill="url(#dbBg)"/>
+            <rect x="24" y="26" width="352" height="198" rx="14" fill="#0f0e17" stroke="#2a2739"/>
+            <text x="44" y="58" font-family="ui-monospace,monospace" font-size="11" fill="#6f6a86">&lt;build_log days="20" /&gt;</text>
+            <line x1="70" y1="80" x2="70" y2="200" stroke="url(#dbLine)" stroke-width="2"/>
+            <g font-family="system-ui,sans-serif" font-weight="800">
+              <circle cx="70" cy="96" r="5" fill="#ffcf5c"/><text x="86" y="100" font-size="11.5" fill="#e9e4f5">11.28 방치형 드래곤 키우기로 시작</text>
+              <circle cx="70" cy="130" r="5" fill="#c99b3d"/><text x="86" y="134" font-size="11.5" fill="#d9d2e8">12.04 3D 날개·마법진 개편</text>
+              <circle cx="70" cy="164" r="5" fill="#a8772a"/><text x="86" y="168" font-size="11.5" fill="#c4bcd6">12.12 6대 던전 · 120Hz 최적화</text>
+              <circle cx="70" cy="198" r="5" fill="#7a5a23"/><text x="86" y="202" font-size="11.5" fill="#a89fb8">12.17 웹 배너 · GA4까지</text>
+            </g>
+            <text x="286" y="112" font-family="system-ui,sans-serif" font-weight="900" font-size="46" fill="#ffcf5c" opacity=".92">20</text>
+            <text x="288" y="132" font-family="system-ui,sans-serif" font-weight="800" font-size="11" fill="#b9a674">일의 기록</text>
+            <g stroke="#2f2a42" stroke-width="1">
+              <line x1="44" y1="76" x2="356" y2="76"/>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <h3><a class="card-link" href="https://netgamer.github.io/dragon-survivor-blog/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-item="ds-blog" data-cta="card" data-placement="grid">드래곤 서바이버 제작 일지</a></h3>
+          <p>"방치형 드래곤 키우기를 만들자"에서 세 스토어 등록과 웹 배너까지 20일. 무엇이 안 됐고 무엇을 되돌렸는지 날짜별로 남겼습니다.</p>
+          <div class="meta"><span>2026.11.28 ~ 12.17</span><span>303마리 · 120Hz</span></div>
+          <div class="cta-row card-actions">
+            <a class="go" href="https://netgamer.github.io/dragon-survivor-blog/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-item="ds-blog" data-cta="read" data-placement="card">일지 읽기</a>
+            <span class="alt">AI에게 맡긴 20일</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. LiveSub -->
+      <article class="card" data-category="app" data-item="livesub-landing">
+        <div class="cover">
+          <span class="badge wait"><i class="dot amber" aria-hidden="true"></i>랜딩 공개 · 출시 준비 중</span>
+          <span class="kind">앱</span>
+          <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="영상 위에 뜬 한국어 자막">
+            <defs>
+              <linearGradient id="lsBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1424"/><stop offset="1" stop-color="#05070d"/></linearGradient>
+              <linearGradient id="lsVid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#233455"/><stop offset=".5" stop-color="#152238"/><stop offset="1" stop-color="#0d1524"/></linearGradient>
+              <radialGradient id="lsF1" cx=".3" cy=".35" r=".4"><stop offset="0" stop-color="#ffd7a8" stop-opacity=".5"/><stop offset="1" stop-color="#ffd7a8" stop-opacity="0"/></radialGradient>
+              <radialGradient id="lsF2" cx=".72" cy=".6" r=".4"><stop offset="0" stop-color="#9ec4ff" stop-opacity=".45"/><stop offset="1" stop-color="#9ec4ff" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="400" height="250" fill="url(#lsBg)"/>
+            <rect x="18" y="46" width="364" height="150" rx="12" fill="url(#lsVid)"/>
+            <rect x="18" y="46" width="364" height="150" rx="12" fill="url(#lsF1)"/>
+            <rect x="18" y="46" width="364" height="150" rx="12" fill="url(#lsF2)"/>
+            <g opacity=".55" fill="#0b1120">
+              <rect x="60" y="120" width="52" height="76" rx="8"/>
+              <rect x="130" y="108" width="44" height="88" rx="8"/>
+              <rect x="252" y="116" width="58" height="80" rx="8"/>
+            </g>
+            <rect x="60" y="152" width="288" height="34" rx="8" fill="#04060c" opacity=".72"/>
+            <text x="204" y="174" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="13" fill="#ffffff">내일 회의, 9시부터 괜찮으세요?</text>
+            <g font-family="system-ui,sans-serif" font-weight="900">
+              <rect x="30" y="56" width="96" height="22" rx="11" fill="#bff3e3"/>
+              <text x="42" y="71" font-size="10.5" fill="#082018">日本語 → 한국어</text>
+              <rect x="268" y="56" width="98" height="22" rx="11" fill="#0a0f18" stroke="#39536f"/>
+              <text x="280" y="71" font-size="10.5" fill="#cfe0f5">자동 감지</text>
+              <rect x="30" y="208" width="118" height="24" rx="12" fill="#0a0f18" stroke="#39536f"/>
+              <text x="44" y="224" font-size="10.5" fill="#cfe0f5">v1.4.0 · SRT 번역</text>
+              <rect x="158" y="208" width="128" height="24" rx="12" fill="#0a0f18" stroke="#2f6b5c"/>
+              <text x="172" y="224" font-size="10.5" fill="#bff3e3">스토어 출시 준비 중</text>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <h3><a class="card-link" href="https://netgamer.github.io/live-sub/landing/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=livesub" target="_blank" rel="noopener" data-item="livesub-landing" data-cta="card" data-placement="grid">LiveSub</a></h3>
+          <p>외국어 영상 소리를 기기 안에서 알아듣고 화면 위에 한국어 자막을 띄우는 Android 앱. v1.4.0은 .srt 파일 번역까지 합니다. Google Play·원스토어 출시를 준비 중이며, 지금은 랜딩에서 소개와 SRT 체험을 볼 수 있습니다.</p>
+          <div class="meta"><span>日本語 · English · 中文</span><span>remove_ads 4,900원</span></div>
+          <div class="cta-row card-actions">
+            <a class="go" href="https://netgamer.github.io/live-sub/landing/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=livesub" target="_blank" rel="noopener" data-item="livesub-landing" data-cta="view" data-placement="card">랜딩 열기</a>
+            <span class="alt">v1.4.0 · SRT 번역</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. egg-gacha -->
+      <article class="card" data-category="game" data-item="egg-gacha">
+        <div class="cover">
+          <span class="badge good"><i class="dot" aria-hidden="true"></i>지금 플레이</span>
+          <span class="kind">게임</span>
+          <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="다섯 개의 알과 금이 간 알 하나">
+            <defs>
+              <linearGradient id="egBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1740"/><stop offset="1" stop-color="#0c0714"/></linearGradient>
+              <linearGradient id="egA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffeec9"/><stop offset="1" stop-color="#c9a76a"/></linearGradient>
+              <linearGradient id="egB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8c6ff"/><stop offset="1" stop-color="#8b74cc"/></linearGradient>
+              <linearGradient id="egC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff0ff"/><stop offset="1" stop-color="#5a9bbb"/></linearGradient>
+              <radialGradient id="egGlow" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#ffe08a" stop-opacity=".5"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="400" height="250" fill="url(#egBg)"/>
+            <circle cx="200" cy="120" r="98" fill="url(#egGlow)"/>
+            <g>
+              <ellipse cx="92" cy="150" rx="30" ry="38" fill="url(#egA)" opacity=".82"/>
+              <ellipse cx="148" cy="168" rx="28" ry="36" fill="url(#egB)" opacity=".8"/>
+              <ellipse cx="252" cy="168" rx="28" ry="36" fill="url(#egC)" opacity=".8"/>
+              <ellipse cx="308" cy="150" rx="30" ry="38" fill="url(#egA)" opacity=".7"/>
+            </g>
+            <ellipse cx="200" cy="112" rx="44" ry="56" fill="url(#egA)"/>
+            <path d="M202 60v22l-13 10 12 13-9 15 12 13-7 18" stroke="#2a1740" stroke-width="3" fill="none" stroke-linejoin="round"/>
+            <g stroke="#ffd875" stroke-width="2" opacity=".9">
+              <path d="M200 44v-14M168 56l-9-9M232 56l9-9M244 96l14-2M156 96l-14-2"/>
+            </g>
+            <g fill="#ffe9b0">
+              <circle cx="120" cy="70" r="2.2"/><circle cx="286" cy="82" r="2.6"/><circle cx="258" cy="46" r="1.8"/><circle cx="140" cy="52" r="1.8"/><circle cx="330" cy="196" r="2"/>
+            </g>
+            <g font-family="system-ui,sans-serif" font-weight="900">
+              <rect x="24" y="196" width="86" height="26" rx="13" fill="#0d0817" stroke="#5b3f86"/>
+              <text x="38" y="213" font-size="11" fill="#dcc9ff">8종 도감</text>
+              <rect x="120" y="196" width="104" height="26" rx="13" fill="#0d0817" stroke="#6a5a20"/>
+              <text x="134" y="213" font-size="11" fill="#ffe6a3">1회 · 5연속</text>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <h3><a class="card-link" href="https://netgamer.github.io/egg-gacha/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=egg_gacha" target="_blank" rel="noopener" data-item="egg-gacha" data-cta="card" data-placement="grid">신비한 알 뽑기</a></h3>
+          <p>8종의 알에서 6파츠 드래곤이 태어나는 뽑기 도감. 드래곤 서바이버의 알·파츠·오라 에셋이 여기서 나왔습니다.</p>
+          <div class="meta"><span>HTML5</span><span>도감 저장</span><span>무료</span></div>
+          <div class="cta-row card-actions">
+            <a class="go" href="https://netgamer.github.io/egg-gacha/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=egg_gacha" target="_blank" rel="noopener" data-item="egg-gacha" data-cta="play" data-placement="card">알 깨러 가기</a>
+            <span class="alt">DRAGON HATCH</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. fish_slop -->
+      <article class="card" data-category="game" data-item="fish-slop">
+        <div class="cover">
+          <span class="badge good"><i class="dot" aria-hidden="true"></i>지금 플레이</span>
+          <span class="kind">게임</span>
+          <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="잠수정과 물고기, 수심 눈금">
+            <defs>
+              <linearGradient id="fsBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a4a55"/><stop offset=".55" stop-color="#062b38"/><stop offset="1" stop-color="#04161f"/></linearGradient>
+              <linearGradient id="fsBeam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9f7ff" stop-opacity=".38"/><stop offset="1" stop-color="#c9f7ff" stop-opacity="0"/></linearGradient>
+              <linearGradient id="fsSub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f6ff"/><stop offset="1" stop-color="#96b6c9"/></linearGradient>
+            </defs>
+            <rect width="400" height="250" fill="url(#fsBg)"/>
+            <g opacity=".28" stroke="#9fe8ff" stroke-width="1">
+              <path d="M20 60q22-14 44 0t44 0 44 0"/><path d="M180 44q22-14 44 0t44 0 44 0"/>
+              <path d="M40 214q22-14 44 0t44 0 44 0"/><path d="M208 226q22-14 44 0t44 0 44 0"/>
+            </g>
+            <g opacity=".35" fill="#0b3543">
+              <path d="M0 200h48v-58h30v58h26v-88h20v88h40v-40h22v40h60v-70h26v70h38v40H0z"/>
+            </g>
+            <g fill="#8fe4ff" opacity=".65">
+              <ellipse cx="286" cy="96" rx="9" ry="4.5"/><path d="M295 96l8-5v10z"/>
+              <ellipse cx="318" cy="126" rx="7" ry="3.5"/><path d="M325 126l7-4v8z"/>
+              <ellipse cx="112" cy="112" rx="8" ry="4"/><path d="M104 112l-7-4v8z"/>
+            </g>
+            <g>
+              <path d="M120 150l96-26-8 40z" fill="url(#fsBeam)"/>
+              <ellipse cx="152" cy="150" rx="42" ry="20" fill="url(#fsSub)"/>
+              <ellipse cx="152" cy="150" rx="42" ry="20" fill="none" stroke="#5d7f92"/>
+              <circle cx="140" cy="146" r="7" fill="#6ee7ff" stroke="#0a3540" stroke-width="2"/>
+              <rect x="196" y="140" width="10" height="20" rx="4" fill="#96b6c9"/>
+              <rect x="106" y="142" width="10" height="16" rx="5" fill="#96b6c9"/>
+              <path d="M152 130v-12" stroke="#96b6c9" stroke-width="3"/>
+            </g>
+            <g fill="#bfefff" opacity=".5">
+              <circle cx="222" cy="176" r="3"/><circle cx="232" cy="158" r="2"/><circle cx="214" cy="140" r="1.6"/><circle cx="240" cy="186" r="1.6"/>
+            </g>
+            <g font-family="ui-monospace,monospace" font-size="9.5" fill="#9fe8ff" opacity=".8">
+              <text x="26" y="96">0 m</text><text x="26" y="132">30</text><text x="26" y="166">60</text><text x="26" y="200">90</text>
+              <line x1="20" y1="92" x2="374" y2="92" stroke="#9fe8ff" stroke-opacity=".18"/>
+              <line x1="20" y1="128" x2="374" y2="128" stroke="#9fe8ff" stroke-opacity=".12"/>
+              <line x1="20" y1="162" x2="374" y2="162" stroke="#9fe8ff" stroke-opacity=".1"/>
+            </g>
+            <g font-family="system-ui,sans-serif" font-weight="900">
+              <rect x="292" y="200" width="88" height="24" rx="12" fill="#04141d" stroke="#2b6b7d"/>
+              <text x="304" y="216" font-size="10.5" fill="#bfefff">FISH SLOP</text>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <h3><a class="card-link" href="https://netgamer.github.io/fish_slop/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=fish_slop" target="_blank" rel="noopener" data-item="fish-slop" data-cta="card" data-placement="grid">Fishslop</a></h3>
+          <p>잠수정 FS-7을 몰고 암초에 먹이를 주고 동전을 쌓는 3D 수족관. W·A·S·D로 조종하고 F로 소나를 칩니다.</p>
+          <div class="meta"><span>WebGL 3D</span><span>English UI</span><span>브라우저 저장</span></div>
+          <div class="cta-row card-actions">
+            <a class="go" href="https://netgamer.github.io/fish_slop/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=fish_slop" target="_blank" rel="noopener" data-item="fish-slop" data-cta="play" data-placement="card">잠수 시작</a>
+            <span class="alt">Feed the reef</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. 크몽 -->
+      <article class="card" data-category="service" data-item="kmong-930340">
+        <div class="cover">
+          <span class="badge good"><i class="dot" aria-hidden="true"></i>판매 중 · 신규</span>
+          <span class="kind">서비스</span>
+          <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="가게 프로필 점검표와 가격표">
+            <defs>
+              <linearGradient id="kmBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b1a10"/><stop offset="1" stop-color="#120c08"/></linearGradient>
+              <linearGradient id="kmCard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8ee"/><stop offset="1" stop-color="#f0e2cf"/></linearGradient>
+              <linearGradient id="kmTag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff9d4d"/><stop offset="1" stop-color="#f2701f"/></linearGradient>
+            </defs>
+            <rect width="400" height="250" fill="url(#kmBg)"/>
+            <circle cx="70" cy="60" r="70" fill="#f2701f" opacity=".18"/>
+            <circle cx="340" cy="210" r="66" fill="#ff9d4d" opacity=".14"/>
+            <rect x="70" y="30" width="260" height="196" rx="16" fill="url(#kmCard)"/>
+            <rect x="70" y="30" width="260" height="52" rx="16" fill="#f2701f"/>
+            <rect x="70" y="66" width="260" height="16" fill="#f2701f"/>
+            <circle cx="102" cy="56" r="14" fill="#fff" opacity=".92"/>
+            <path d="M96 56a6 6 0 1 0 12 0 6 6 0 1 0-12 0" fill="#f2701f"/>
+            <text x="126" y="52" font-family="system-ui,sans-serif" font-weight="900" font-size="13" fill="#fff">당근 비즈프로필</text>
+            <text x="126" y="68" font-family="system-ui,sans-serif" font-weight="700" font-size="10.5" fill="#ffe6d0">세팅 · 소식 · 쿠폰 · 간편광고</text>
+            <g font-family="system-ui,sans-serif" font-weight="800" font-size="10.5">
+              <rect x="92" y="100" width="216" height="22" rx="6" fill="#fff" stroke="#e6d7c3"/>
+              <circle cx="104" cy="111" r="4" fill="#2fbf71"/><text x="116" y="115" fill="#4a3a2c">대표 사진 · 메뉴 · 가격</text>
+              <text x="278" y="115" fill="#2fbf71">좋음</text>
+              <rect x="92" y="128" width="216" height="22" rx="6" fill="#fff" stroke="#e6d7c3"/>
+              <circle cx="104" cy="139" r="4" fill="#f2a01f"/><text x="116" y="143" fill="#4a3a2c">소개글 · 영업시간 · 위치</text>
+              <text x="278" y="143" fill="#f2a01f">고침</text>
+              <rect x="92" y="156" width="216" height="22" rx="6" fill="#fff" stroke="#e6d7c3"/>
+              <circle cx="104" cy="167" r="4" fill="#8b8178"/><text x="116" y="171" fill="#4a3a2c">쿠폰 · 단골 혜택 · 소식</text>
+              <text x="278" y="171" fill="#8b8178">보류</text>
+            </g>
+            <g>
+              <rect x="92" y="190" width="120" height="26" rx="13" fill="url(#kmTag)"/>
+              <text x="106" y="207" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#2a1403">19,000원부터</text>
+              <text x="220" y="207" font-family="system-ui,sans-serif" font-weight="800" font-size="9.5" fill="#6b5747">2일 이내 · 10분 내 응답</text>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <h3><a class="card-link" href="https://kmong.com/gig/930340?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=daangn" target="_blank" rel="noopener" data-item="kmong-930340" data-cta="card" data-placement="grid">당근 비즈프로필 운영 대행</a></h3>
+          <p>동네 가게 프로필을 항목마다 점검해 좋음·고침·보류로 판정하고, 무엇부터 고칠지 표로 드립니다. 가짜 후기·광고비 대납은 하지 않습니다.</p>
+          <div class="meta"><span>19,000원부터</span><span>2일 이내</span><span>10분 내 응답</span></div>
+          <div class="cta-row card-actions">
+            <a class="go" href="https://kmong.com/gig/930340?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=daangn" target="_blank" rel="noopener" data-item="kmong-930340" data-cta="view" data-placement="card">크몽에서 보기</a>
+            <span class="alt">#930340</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 8. 유튜브 -->
+      <article class="card" data-category="content" data-item="youtube-wzdpick">
+        <div class="cover">
+          <span class="badge good"><i class="dot" aria-hidden="true"></i>운영 중 · 최신 12/17</span>
+          <span class="kind">콘텐츠</span>
+          <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="재생 버튼과 비교 막대 그래프">
+            <defs>
+              <linearGradient id="ytBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#241014"/><stop offset="1" stop-color="#0b0608"/></linearGradient>
+              <linearGradient id="ytBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a85"/><stop offset="1" stop-color="#a3212c"/></linearGradient>
+              <linearGradient id="ytBar2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#c26a1c"/></linearGradient>
+            </defs>
+            <rect width="400" height="250" fill="url(#ytBg)"/>
+            <circle cx="300" cy="70" r="86" fill="#ff2f3f" opacity=".14"/>
+            <rect x="26" y="40" width="348" height="170" rx="14" fill="#120a0d" stroke="#3a2027"/>
+            <g transform="translate(108 112)">
+              <circle r="30" fill="#ff2f3f" opacity=".92"/>
+              <path d="M-8 -13l22 13-22 13z" fill="#fff"/>
+            </g>
+            <g>
+              <rect x="196" y="150" width="26" height="36" rx="5" fill="url(#ytBar2)"/>
+              <rect x="232" y="120" width="26" height="66" rx="5" fill="url(#ytBar)"/>
+              <rect x="268" y="96" width="26" height="90" rx="5" fill="url(#ytBar2)"/>
+              <rect x="304" y="134" width="26" height="52" rx="5" fill="url(#ytBar)"/>
+              <text x="196" y="204" font-family="system-ui,sans-serif" font-weight="800" font-size="10" fill="#f0b6bb">55만 원 vs 4,900원</text>
+            </g>
+            <text x="46" y="76" font-family="system-ui,sans-serif" font-weight="900" font-size="15" fill="#ffe0e3">WZD Pick</text>
+            <text x="46" y="94" font-family="system-ui,sans-serif" font-weight="700" font-size="10.5" fill="#c9909a">사기 전에, 숫자로 확인합니다</text>
+            <g font-family="system-ui,sans-serif" font-weight="800" font-size="10">
+              <rect x="46" y="176" width="104" height="22" rx="11" fill="#1c0e12" stroke="#4a2830"/>
+              <text x="58" y="191" fill="#f3c5cc">보일러 · 김치냉장고</text>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <h3><a class="card-link" href="https://www.youtube.com/@wzd_pick?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzdpick" target="_blank" rel="noopener" data-item="youtube-wzdpick" data-cta="card" data-placement="grid">WZD Pick</a></h3>
+          <p>광고 문구 대신 스펙·가격·유지비를 직접 계산해 비교합니다. 계산에 쓴 근거와 가정은 매 영상 설명란에 출처와 함께 남깁니다.</p>
+          <div class="meta"><span>제품 비교</span><span>3D 그래프</span><span>최신 2026.12.17</span></div>
+          <div class="cta-row card-actions">
+            <a class="go" href="https://www.youtube.com/@wzd_pick?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzdpick" target="_blank" rel="noopener" data-item="youtube-wzdpick" data-cta="view" data-placement="card">채널 보기</a>
+            <span class="alt">@wzd_pick</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 9. 네이버 블로그 -->
+      <article class="card" data-category="content" data-item="naver-blog-wzdmaster">
+        <div class="cover">
+          <span class="badge neutral"><i class="dot gray" aria-hidden="true"></i>운영 중</span>
+          <span class="kind">콘텐츠</span>
+          <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="블로그 글 카드 세 장">
+            <defs>
+              <linearGradient id="nbBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f2018"/><stop offset="1" stop-color="#070c09"/></linearGradient>
+              <linearGradient id="nbCard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfdfb"/><stop offset="1" stop-color="#e6eee8"/></linearGradient>
+              <linearGradient id="nbThumb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d6a4a"/><stop offset="1" stop-color="#0d3a28"/></linearGradient>
+            </defs>
+            <rect width="400" height="250" fill="url(#nbBg)"/>
+            <circle cx="330" cy="46" r="70" fill="#03c75a" opacity=".16"/>
+            <g transform="rotate(-4 200 130)">
+              <rect x="84" y="46" width="236" height="168" rx="14" fill="url(#nbCard)" opacity=".35"/>
+            </g>
+            <g>
+              <rect x="66" y="40" width="268" height="176" rx="14" fill="url(#nbCard)"/>
+              <rect x="66" y="40" width="268" height="14" rx="7" fill="#03c75a"/>
+              <rect x="82" y="68" width="104" height="82" rx="8" fill="url(#nbThumb)"/>
+              <ellipse cx="134" cy="106" rx="20" ry="26" fill="#e8d3a1" opacity=".9"/>
+              <path d="M136 82v16l-7 7 7 9-5 10" stroke="#0e2a1e" stroke-width="2" fill="none"/>
+              <g font-family="system-ui,sans-serif" font-weight="800">
+                <rect x="198" y="72" width="60" height="18" rx="9" fill="#03c75a" opacity=".14"/>
+                <text x="208" y="85" font-size="9.5" fill="#0b7a3c">직접 만든 앱</text>
+                <text x="198" y="112" font-size="12" fill="#13352a">AI에게 게임 하나를</text>
+                <text x="198" y="130" font-size="12" fill="#13352a">통째로 맡겨 봤다</text>
+                <text x="198" y="150" font-size="9.5" fill="#5d7469">드래곤 서바이버 제작기</text>
+              </g>
+              <line x1="82" y1="166" x2="318" y2="166" stroke="#d5e2d9"/>
+              <g font-family="system-ui,sans-serif" font-weight="700" font-size="9.5" fill="#5d7469">
+                <text x="82" y="188">04호 · 목차 6개</text>
+                <text x="82" y="204">wzdmaster</text>
+              </g>
+              <g>
+                <rect x="232" y="178" width="86" height="22" rx="11" fill="#0f2b1e"/>
+                <text x="244" y="193" font-family="system-ui,sans-serif" font-weight="900" font-size="10" fill="#9ff0c0">blog.naver</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <h3><a class="card-link" href="https://blog.naver.com/wzdmaster?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzdpick" target="_blank" rel="noopener" data-item="naver-blog-wzdmaster" data-cta="card" data-placement="grid">WzdMaster</a></h3>
+          <p>직접 만들고 써 본 것을 남기는 블로그. 게임 제작기와 동네 가게 대행 사례를 실제 화면과 함께 올립니다.</p>
+          <div class="meta"><span>네이버 블로그</span><span>제작기 · 대행 사례</span></div>
+          <div class="cta-row card-actions">
+            <a class="go" href="https://blog.naver.com/wzdmaster?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzdpick" target="_blank" rel="noopener" data-item="naver-blog-wzdmaster" data-cta="view" data-placement="card">블로그 열기</a>
+            <span class="alt">blog.naver.com</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 10. Threads -->
+      <article class="card" data-category="content" data-item="threads-junho1">
+        <div class="cover">
+          <span class="badge neutral"><i class="dot gray" aria-hidden="true"></i>운영 중</span>
+          <span class="kind">SNS</span>
+          <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="이어진 글 세 개와 프로필">
+            <defs>
+              <linearGradient id="thBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#191b22"/><stop offset="1" stop-color="#08090c"/></linearGradient>
+              <linearGradient id="thAv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd875"/><stop offset="1" stop-color="#e08a2a"/></linearGradient>
+            </defs>
+            <rect width="400" height="250" fill="url(#thBg)"/>
+            <circle cx="330" cy="60" r="76" fill="#ffffff" opacity=".04"/>
+            <g>
+              <rect x="40" y="32" width="320" height="60" rx="12" fill="#111318" stroke="#262a34"/>
+              <circle cx="66" cy="62" r="14" fill="url(#thAv)"/>
+              <text x="66" y="67" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="12" fill="#20160a">J</text>
+              <text x="90" y="56" font-family="system-ui,sans-serif" font-weight="900" font-size="12" fill="#f0f2f7">junho1</text>
+              <text x="144" y="56" font-family="system-ui,sans-serif" font-weight="700" font-size="10.5" fill="#7f8698">12월 17일</text>
+              <text x="90" y="76" font-family="system-ui,sans-serif" font-weight="600" font-size="10.5" fill="#aeb5c6">알 깨는 재미는 결국 조합에서 나왔습니다.</text>
+            </g>
+            <line x1="66" y1="92" x2="66" y2="112" stroke="#3a3f4c" stroke-width="2"/>
+            <g>
+              <rect x="40" y="114" width="320" height="58" rx="12" fill="#111318" stroke="#262a34"/>
+              <circle cx="66" cy="143" r="14" fill="url(#thAv)"/>
+              <text x="66" y="148" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="12" fill="#20160a">J</text>
+              <text x="90" y="137" font-family="system-ui,sans-serif" font-weight="900" font-size="12" fill="#f0f2f7">junho1</text>
+              <text x="90" y="157" font-family="system-ui,sans-serif" font-weight="600" font-size="10.5" fill="#aeb5c6">6대 던전 · 보스 14종으로 갈아엎은 이유</text>
+            </g>
+            <line x1="66" y1="172" x2="66" y2="192" stroke="#3a3f4c" stroke-width="2"/>
+            <g>
+              <rect x="40" y="194" width="250" height="38" rx="12" fill="#111318" stroke="#262a34"/>
+              <circle cx="66" cy="213" r="12" fill="url(#thAv)"/>
+              <text x="88" y="217" font-family="system-ui,sans-serif" font-weight="600" font-size="10.5" fill="#aeb5c6">제작 경험담 7편 연속 타래</text>
+            </g>
+            <g font-family="system-ui,sans-serif" font-weight="900">
+              <rect x="300" y="200" width="64" height="24" rx="12" fill="#f5f6fa"/>
+              <text x="310" y="216" font-size="10" fill="#111">Threads</text>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <h3><a class="card-link" href="https://www.threads.com/@junho1?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzdpick" target="_blank" rel="noopener" data-item="threads-junho1" data-cta="card" data-placement="grid">Threads @junho1</a></h3>
+          <p>만드는 과정에서 나온 판단과 숫자를 짧게 올립니다. 드래곤 서바이버 제작 경험담은 7편 연속 타래로 정리했습니다.</p>
+          <div class="meta"><span>7연속 타래</span><span>제작 노트</span></div>
+          <div class="cta-row card-actions">
+            <a class="go" href="https://www.threads.com/@junho1?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzdpick" target="_blank" rel="noopener" data-item="threads-junho1" data-cta="view" data-placement="card">스레드 보기</a>
+            <span class="alt">@junho1</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 11. AI 유튜브 제작기 -->
+      <article class="card" data-category="content" data-item="ai-youtube-blog">
+        <div class="cover">
+          <span class="badge neutral"><i class="dot gray" aria-hidden="true"></i>공개 중</span>
+          <span class="kind">콘텐츠</span>
+          <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="자동 제작 파이프라인과 23일 기록">
+            <defs>
+              <linearGradient id="ayBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101a2c"/><stop offset="1" stop-color="#070a11"/></linearGradient>
+              <linearGradient id="ayAcc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6aa8ff"/><stop offset="1" stop-color="#a692ff"/></linearGradient>
+            </defs>
+            <rect width="400" height="250" fill="url(#ayBg)"/>
+            <circle cx="86" cy="196" r="70" fill="#6aa8ff" opacity=".12"/>
+            <g font-family="ui-monospace,monospace" font-size="10" fill="#7f93b8">
+              <text x="26" y="40">00:42 → 19:00 · daily</text>
+            </g>
+            <g>
+              <rect x="26" y="58" width="76" height="54" rx="10" fill="#141d2f" stroke="#2a3a58"/>
+              <text x="40" y="82" font-family="system-ui,sans-serif" font-weight="900" font-size="10.5" fill="#cfe0ff">주제 선정</text>
+              <text x="40" y="98" font-family="system-ui,sans-serif" font-weight="700" font-size="9.5" fill="#7f93b8">월요일 후보</text>
+              <path d="M106 85h26" stroke="url(#ayAcc)" stroke-width="2"/>
+              <path d="M128 80l6 5-6 5" fill="none" stroke="#a692ff" stroke-width="2"/>
+              <rect x="138" y="58" width="76" height="54" rx="10" fill="#141d2f" stroke="#2a3a58"/>
+              <text x="152" y="82" font-family="system-ui,sans-serif" font-weight="900" font-size="10.5" fill="#cfe0ff">3D · 썸네일</text>
+              <text x="152" y="98" font-family="system-ui,sans-serif" font-weight="700" font-size="9.5" fill="#7f93b8">Blender · AI</text>
+              <path d="M218 85h26" stroke="url(#ayAcc)" stroke-width="2"/>
+              <path d="M240 80l6 5-6 5" fill="none" stroke="#a692ff" stroke-width="2"/>
+              <rect x="250" y="58" width="76" height="54" rx="10" fill="#141d2f" stroke="#2a3a58"/>
+              <text x="264" y="82" font-family="system-ui,sans-serif" font-weight="900" font-size="10.5" fill="#cfe0ff">업로드·예약</text>
+              <text x="264" y="98" font-family="system-ui,sans-serif" font-weight="700" font-size="9.5" fill="#7f93b8">19:00 공개</text>
+            </g>
+            <g>
+              <rect x="26" y="136" width="348" height="12" rx="6" fill="#131a28"/>
+              <rect x="26" y="136" width="196" height="12" rx="6" fill="url(#ayAcc)"/>
+            </g>
+            <g font-family="system-ui,sans-serif" font-weight="900">
+              <text x="26" y="180" font-size="34" fill="#e8eeff">23</text>
+              <text x="74" y="166" font-size="11" fill="#8fa4c9">일 중 실제 작업 16일</text>
+              <text x="74" y="182" font-size="11" fill="#8fa4c9">본편 11편 (손으로 9 · 자동 2)</text>
+            </g>
+            <g font-family="system-ui,sans-serif" font-weight="900" font-size="10">
+              <rect x="26" y="198" width="118" height="24" rx="12" fill="#101a2c" stroke="#2f4a75"/>
+              <text x="40" y="214" fill="#cfe0ff">AI에게 채널 맡기기</text>
+              <rect x="156" y="198" width="94" height="24" rx="12" fill="#101a2c" stroke="#4a3a7a"/>
+              <text x="170" y="214" fill="#d8ccff">매일 자동 1편</text>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <h3><a class="card-link" href="https://netgamer.github.io/ai-youtube-blog/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzdpick" target="_blank" rel="noopener" data-item="ai-youtube-blog" data-cta="card" data-placement="grid">AI에게 유튜브 채널 맡기기</a></h3>
+          <p>기획·대본·검수는 AI가, 3D·썸네일·업로드·예약은 PC가. 23일 동안 손으로 만든 9편과 자동으로 만든 2편의 기록.</p>
+          <div class="meta"><span>2026.11.25 ~ 12.17</span><span>00:42 제작 → 19:00 공개</span></div>
+          <div class="cta-row card-actions">
+            <a class="go" href="https://netgamer.github.io/ai-youtube-blog/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzdpick" target="_blank" rel="noopener" data-item="ai-youtube-blog" data-cta="read" data-placement="card">기록 읽기</a>
+            <span class="alt">WZD Pick 제작기</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="wrap info" aria-label="허브 안내">
+    <div class="panel" id="checkedNote">
+      <h2>확인한 방식</h2>
+      <p>이 허브의 <b>11개 카드는 모두 실제로 열립니다.</b> 2026-12-18 12시에 주소마다 HTTP 응답과 페이지 제목을 직접 확인했고, 그날 12:46 KST에 <b>LiveSub 랜딩</b>이 GitHub Pages에 올라와 200으로 바뀐 것도 확인해 바로 링크했습니다.</p>
+      <p>숫자(보스 14종·v1.4.0·19,000원·2일 이내)는 각 페이지에 적힌 값 그대로입니다. 카드의 상태 배지도 같은 시점의 실제 응답입니다. <b>LiveSub 앱은 아직 Google Play·원스토어에 공개되지 않아(출시 준비 중)</b> 스토어 대신 랜딩으로 연결합니다.</p>
+    </div>
+    <div class="panel">
+      <h2>링크 표기 규칙</h2>
+      <ul>
+        <li><i class="dot" aria-hidden="true" style="margin-top:7px"></i><span>모든 외부 링크에 <code>utm_source=wzd_hub</code> · <code>utm_medium=referral</code> · 항목별 <code>utm_campaign</code>을 붙였습니다. GA4에서 허브 유입만 따로 보입니다.</span></li>
+        <li><i class="dot" aria-hidden="true" style="margin-top:7px"></i><span>계측 이벤트: <code>hub_view</code> · <code>category_filter</code> · <code>card_click</code> · <code>outbound_click</code> · <code>scroll_depth</code>(25/50/75/100).</span></li>
+        <li><i class="dot" aria-hidden="true" style="margin-top:7px"></i><span>GA4 속성 <code>G-D2D4ZETDX8</code> — 게임 웹·랜딩·제작 일지와 같은 태그입니다.</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span><b>WZD</b> — 만든 것들의 입구 · 링크 확인 2026-12-18 KST</span>
+    <span class="foot-links">
+      <a href="https://www.youtube.com/@wzd_pick?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzdpick" target="_blank" rel="noopener" data-item="youtube-wzdpick" data-cta="footer" data-placement="footer">WZD Pick</a>
+      <a href="https://blog.naver.com/wzdmaster?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzdpick" target="_blank" rel="noopener" data-item="naver-blog-wzdmaster" data-cta="footer" data-placement="footer">블로그</a>
+      <a href="https://www.threads.com/@junho1?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzdpick" target="_blank" rel="noopener" data-item="threads-junho1" data-cta="footer" data-placement="footer">Threads</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  // GA4 속성 G-D2D4ZETDX8 — 허브 페이지 전용(앱·미니앱 번들에는 넣지 않는다)
+  var UTM = { source: "wzd_hub", medium: "referral" };
+  var HUB_VERSION = "v1-2026-12-18";
+  var ITEM_TOTAL = 11;
+
+  function deviceType() {
+    var w = window.innerWidth || 0;
+    if (w <= 767) return "mobile";
+    if (w <= 1024) return "tablet";
+    return "desktop";
+  }
+
+  function track(name, params) {
+    var payload = {
+      page_location: location.href,
+      page_title: document.title,
+      page_referrer: document.referrer || "",
+      hub_version: HUB_VERSION,
+      device_type: deviceType(),
+      viewport: window.innerWidth + "x" + window.innerHeight,
+      utm_source: UTM.source,
+      utm_medium: UTM.medium
+    };
+    if (params) for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) payload[k] = params[k];
+    try { if (typeof window.gtag === "function") window.gtag("event", name, payload); } catch (e) {}
+  }
+
+  track("hub_view", { placement: "hub", item_count: ITEM_TOTAL, categories: "game,app,service,content" });
+
+  /* ── 카테고리 필터 ── */
+  var cards = [].slice.call(document.querySelectorAll(".card[data-category]"));
+  var chipBtns = [].slice.call(document.querySelectorAll(".chipbtn[data-filter]"));
+  var resultCount = document.getElementById("resultCount");
+
+  function visibleCount() {
+    return cards.filter(function (c) { return !c.classList.contains("is-hidden"); }).length;
+  }
+
+  function applyFilter(cat, opts) {
+    var shown = 0;
+    cards.forEach(function (c) {
+      var match = cat === "all" || c.getAttribute("data-category") === cat;
+      c.classList.toggle("is-hidden", !match);
+      if (match) shown++;
+    });
+    chipBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-filter") === cat));
+    });
+    if (resultCount) resultCount.textContent = shown + "곳 표시 중";
+    if (!opts || opts.track !== false) {
+      track("category_filter", { category: cat, visible_count: shown, total_count: ITEM_TOTAL, placement: "filter" });
+    }
+  }
+
+  chipBtns.forEach(function (b) {
+    b.addEventListener("click", function () { applyFilter(b.getAttribute("data-filter")); });
+  });
+
+  [].slice.call(document.querySelectorAll("[data-jump]")).forEach(function (a) {
+    a.addEventListener("click", function () { applyFilter(a.getAttribute("data-jump")); });
+  });
+
+  /* ── 클릭 계측 ── */
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var href = a.href || "";
+    if (!/^https?:/i.test(href)) return;
+    var isOutbound = a.hostname !== location.hostname;
+    var card = a.closest(".card");
+    var itemId = a.getAttribute("data-item") || (card ? card.getAttribute("data-item") : "") || "";
+    var title = card ? ((card.querySelector("h3") || {}).textContent || "").trim() : (a.textContent || "").trim();
+    var category = card ? card.getAttribute("data-category") : "";
+    var placement = a.getAttribute("data-placement") || "footer";
+    var text = (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
+
+    if (card) {
+      track("card_click", {
+        item_id: itemId, item_title: title, item_category: category,
+        placement: placement, destination_url: href
+      });
+    }
+    if (isOutbound) {
+      track("outbound_click", {
+        link_url: href, link_domain: a.hostname, link_text: text,
+        item_id: itemId, item_category: category, placement: placement, outbound: true
+      });
+    }
+  }, false);
+
+  /* ── 스크롤 깊이 25/50/75/100% ── */
+  var marks = [25, 50, 75, 100], sent = {};
+  function onScroll() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    if (max <= 0) return;
+    var pct = Math.min(100, Math.round((window.scrollY / max) * 100));
+    for (var i = 0; i < marks.length; i++) {
+      var m = marks[i];
+      if (pct >= m && !sent[m]) { sent[m] = 1; track("scroll_depth", { percent_scrolled: m }); }
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  if (document.readyState === "complete") onScroll(); else window.addEventListener("load", onScroll, { once: true });
+})();
+</script>
+</body>
+</html>
