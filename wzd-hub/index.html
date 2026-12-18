@@ -18,11 +18,11 @@
 <link rel="canonical" href="https://netgamer.github.io/wzd-hub/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111111'/%3E%3Cpath d='M13 21h7l4 14 5-14h6l5 14 4-14h7l-7 24h-7l-5-13-5 13h-7z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
 
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" />
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/pretendard-subset.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/notoserif-subset.woff2" crossorigin />
+<link rel="preload" as="image" href="assets/hero-dragon.webp" media="(min-width: 769px)" fetchpriority="high" />
+<link rel="preload" as="image" href="assets/hero-dragon-mobile.webp" media="(max-width: 768px)" fetchpriority="high" />
+<link rel="stylesheet" href="assets/fonts/fonts.css" />
 
 <!-- Google Analytics 4 — 허브 페이지 전용 태그(앱·미니앱 번들에는 넣지 않는다) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2D4ZETDX8"></script>
@@ -321,7 +321,7 @@
     </div>
 
     <div class="slide" role="group" aria-roledescription="slide" aria-label="2 / 3 — LiveSub" data-slide="livesub" data-item="livesub-landing" data-category="app" data-title="LiveSub">
-      <img class="slide-img" src="assets/hero-livesub.webp" width="1344" height="756" alt="어두운 유리 패널 사이로 청록빛 파형이 흐르는 미니멀 스튜디오" loading="eager" decoding="async" />
+      <img class="slide-img" src="assets/hero-livesub.webp" width="1344" height="756" alt="어두운 유리 패널 사이로 청록빛 파형이 흐르는 미니멀 스튜디오" loading="eager" fetchpriority="low" decoding="async" />
       <div class="slide-shade" aria-hidden="true"></div>
       <div class="slide-inner">
         <h2 class="slide-title">LiveSub</h2>
@@ -333,7 +333,7 @@
     </div>
 
     <div class="slide slide--wide" role="group" aria-roledescription="slide" aria-label="3 / 3 — WZD Pick · 내 마음 같지 않네요" data-slide="wzd-studio" data-item="wzd-music" data-category="content" data-title="WZD Pick · 내 마음 같지 않네요">
-      <img class="slide-img" src="assets/hero-studio.webp" width="1344" height="756" alt="황혼의 어두운 스튜디오, 따뜻한 스탠드 조명 아래 턴테이블과 스피커" loading="eager" decoding="async" />
+      <img class="slide-img" src="assets/hero-studio.webp" width="1344" height="756" alt="황혼의 어두운 스튜디오, 따뜻한 스탠드 조명 아래 턴테이블과 스피커" loading="eager" fetchpriority="low" decoding="async" />
       <div class="slide-shade" aria-hidden="true"></div>
       <div class="slide-inner">
         <h2 class="slide-title">WZD Pick · 내 마음 같지 않네요</h2>
