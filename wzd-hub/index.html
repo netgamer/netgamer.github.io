@@ -159,6 +159,13 @@
   .news-item h3{font-size:clamp(15px, 1.25vw, 17.5px); font-weight:700; line-height:1.5; letter-spacing:-.018em; color:var(--ink); transition:opacity .2s}
   .news-item time{display:block; margin-top:14px; font-size:13px; font-weight:500; letter-spacing:.01em; color:var(--faint)}
   .news-item:hover h3,.news-item:focus-visible h3{text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px}
+  .news-meta{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 16px; margin-top:14px}
+  .news-item .news-meta time{margin-top:0}
+  .news-dday{display:inline-flex; align-items:baseline; gap:6px; font-size:13px; font-weight:600; letter-spacing:.01em; color:var(--ink)}
+  .news-dday b{font-weight:800; letter-spacing:.02em}
+  .news-more{margin-top:clamp(26px, 2.6vw, 40px); padding-top:20px; border-top:1px solid var(--hair); font-size:14px; line-height:1.75; color:var(--muted)}
+  .news-more a{color:var(--ink); font-weight:700; border-bottom:1px solid var(--ink); transition:opacity .2s}
+  .news-more a:hover,.news-more a:focus-visible{opacity:.7}
 
   /* ── Section 3 : 5열 세로 풀블리드 이미지 쇼케이스 ────────────── */
   .showcase{background:#fff; padding:0 0 clamp(64px, 7.4vw, 112px)}
@@ -365,9 +372,15 @@
         </a>
         <a class="news-item" href="https://netgamer.github.io/wzd-music/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" data-item="wzd-music" data-category="content" data-title="자작곡 「내 마음 같지 않네요」 12월 29일 RouteNote 발매 예정">
           <h3>자작곡 「내 마음 같지 않네요」 12월 29일 RouteNote 발매 예정</h3>
-          <time datetime="2026-12-15">2026.12.15</time>
+          <span class="news-meta">
+            <time datetime="2026-12-15">2026.12.15</time>
+            <span class="news-dday">발매까지 <b data-dday data-release="2026-12-29">D-10</b></span>
+          </span>
         </a>
       </div>
+      <p class="news-more" data-item="daangn-check" data-category="service" data-title="당근 비즈프로필 무료 자가진단 5항목">
+        당근 비즈프로필을 운영 중이라면, 8항목 중 5항목을 <a href="https://netgamer.github.io/daangn-agency/check/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=daangn&amp;utm_content=hub_news" target="_blank" rel="noopener" data-placement="news">무료 자가진단</a>으로 먼저 확인해 보세요.
+      </p>
     </div>
   </section>
 
@@ -489,6 +502,7 @@
       <h3 id="f-service">서비스</h3>
       <ul>
         <li><a href="https://netgamer.github.io/daangn-agency/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=daangn&amp;utm_content=landing" target="_blank" rel="noopener" data-item="daangn-agency" data-category="service" data-title="당근 비즈프로필 운영 대행">당근 비즈프로필 운영 대행</a></li>
+        <li><a href="https://netgamer.github.io/daangn-agency/check/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=daangn&amp;utm_content=hub_footer" target="_blank" rel="noopener" data-item="daangn-check" data-category="service" data-title="당근 비즈프로필 무료 자가진단 5항목">당근 비즈프로필 무료 자가진단</a></li>
         <li><a href="https://kmong.com/gig/930340?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=daangn" target="_blank" rel="noopener" data-item="kmong-930340" data-category="service" data-title="크몽 #930340">크몽 #930340</a></li>
       </ul>
     </nav>
@@ -515,7 +529,7 @@
   <div class="footer-bottom-wrap">
     <div class="footer-bottom">
       <p>© 2026 WZD</p>
-      <p>외부 링크에는 utm_source=wzd_hub가 붙습니다. 링크 확인 2026년 12월 18일.</p>
+      <p>외부 링크에는 utm_source=wzd_hub가 붙습니다. 링크 확인 2026년 12월 19일.</p>
     </div>
   </div>
 </footer>
@@ -525,8 +539,8 @@
   "use strict";
   // GA4 속성 G-D2D4ZETDX8 — 허브 페이지 전용(앱·미니앱 번들에는 넣지 않는다)
   var UTM = { source: "wzd_hub", medium: "referral" };
-  var HUB_VERSION = "v3-2026-12-18";
-  var ITEM_TOTAL = 12;
+  var HUB_VERSION = "v3.1-2026-12-19";
+  var ITEM_TOTAL = 13;
 
   function deviceType() {
     var w = window.innerWidth || 0;
@@ -550,7 +564,22 @@
     try { if (typeof window.gtag === "function") window.gtag("event", name, payload); } catch (e) {}
   }
 
-  track("hub_view", { placement: "hub", item_count: ITEM_TOTAL, categories: "game,app,service,content" });
+  /* ── 발매 D-day (KST 기준) — 「내 마음 같지 않네요」 2026-12-29 ── */
+  var releaseDday = null;
+  var ddayEls = [].slice.call(document.querySelectorAll("[data-dday][data-release]"));
+  if (ddayEls.length) {
+    var nowD = new Date();
+    var kstD = new Date(nowD.getTime() + (9 * 3600000));
+    var todayNum = Math.floor(Date.UTC(kstD.getUTCFullYear(), kstD.getUTCMonth(), kstD.getUTCDate()) / 86400000);
+    var parts = (ddayEls[0].getAttribute("data-release") || "").split("-");
+    if (parts.length === 3) {
+      releaseDday = Math.floor(Date.UTC(+parts[0], +parts[1] - 1, +parts[2]) / 86400000) - todayNum;
+      var ddayText = releaseDday > 0 ? ("D-" + releaseDday) : (releaseDday === 0 ? "D-DAY" : "발매 후");
+      ddayEls.forEach(function (el) { el.textContent = ddayText; });
+    }
+  }
+
+  track("hub_view", { placement: "hub", item_count: ITEM_TOTAL, categories: "game,app,service,content", release_d_day: releaseDday !== null && releaseDday > 0 ? releaseDday : 0 });
 
   /* ── 헤더 : 최상단 투명 → 스크롤 시 화이트 ── */
   var header = document.getElementById("siteHeader");

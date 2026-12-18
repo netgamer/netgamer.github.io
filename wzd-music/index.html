@@ -392,7 +392,7 @@
     <div class="hero-inner">
       <h1 class="hero-title">내 마음 같지 않네요</h1>
       <p class="hero-sub">2026.12.29 RELEASE · WZDMASTER</p>
-      <p class="hero-dday">발매까지 <span class="dday" data-dday>D-11</span></p>
+      <p class="hero-dday">발매까지 <span class="dday" data-dday>D-10</span></p>
       <div class="hero-actions">
         <a class="hero-btn is-primary" href="https://www.youtube.com/@wzd_pick?sub_confirmation=1&amp;utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=hero_subscribe" target="_blank" rel="noopener"
            data-outbound data-base="https://www.youtube.com/@wzd_pick?sub_confirmation=1" data-campaign="wzdpick" data-content="hero_subscribe"
@@ -428,7 +428,7 @@
           <div class="fact-row" role="row">
             <div class="fact-k" role="rowheader">발매 예정일</div>
             <div class="fact-v" role="cell">2026년 12월 29일 (화)</div>
-            <div class="fact-n" role="cell">2026-12-18 기준 <span class="dday" data-dday>D-11</span></div>
+            <div class="fact-n" role="cell">2026-12-19 기준 <span class="dday" data-dday>D-10</span></div>
           </div>
           <div class="fact-row" role="row">
             <div class="fact-k" role="rowheader">아티스트</div>
@@ -797,7 +797,7 @@
 (function () {
   "use strict";
 
-  var LANDING_VERSION = "v2-2026-12-18";
+  var LANDING_VERSION = "v2.1-2026-12-19";
   var RELEASE_DATE = "2026-12-29";
   var TRACK_TITLE = "내 마음 같지 않네요";
   var DEFAULT_UTM = { source: "wzd_music", medium: "referral", campaign: "wzd_music" };
@@ -881,7 +881,7 @@
   var ddayEls = [].slice.call(document.querySelectorAll("[data-dday]"));
   function kstDayNumber(y, m, d) { return Math.floor(Date.UTC(y, m - 1, d) / 86400000); }
   var now = new Date();
-  var kst = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (9 * 3600000));
+  var kst = new Date(now.getTime() + (9 * 3600000));
   var todayNum = kstDayNumber(kst.getUTCFullYear(), kst.getUTCMonth() + 1, kst.getUTCDate());
   var targetNum = kstDayNumber(2026, 12, 29);
   var dday = targetNum - todayNum;

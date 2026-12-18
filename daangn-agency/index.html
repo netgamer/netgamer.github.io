@@ -216,6 +216,12 @@
   .mark.good{background:var(--ink)}
   .mark.fix{background:#fff; border:1px solid var(--ink)}
   .mark.hold{background:repeating-linear-gradient(45deg, var(--ink) 0 1px, transparent 1px 3px); border:1px solid var(--hair-2)}
+  .diag-check{display:flex; flex-wrap:wrap; align-items:center; gap:14px 24px; margin-top:clamp(22px, 2.4vw, 34px); padding:22px clamp(18px, 2vw, 28px); background:#fff; border:1px solid var(--hair)}
+  .diag-check p{flex:1 1 340px; font-size:14px; line-height:1.7; color:var(--muted)}
+  .diag-check p b{color:var(--ink); font-weight:700}
+  .diag-check a{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:0 22px; background:var(--ink); color:#fff; border:1px solid var(--ink); font-size:13.5px; font-weight:700; white-space:nowrap; transition:opacity .2s}
+  .diag-check a::after{content:"→"; font-size:12px}
+  .diag-check a:hover,.diag-check a:focus-visible{opacity:.86}
 
   /* ── Section : 패키지 3종 ─────────────────────────────────────── */
   .packages{padding:clamp(72px, 8vw, 120px) 0; background:#fff}
@@ -421,6 +427,8 @@
     .sec-title{font-size:26px}
     .sec-title-en{font-size:19px}
     .diag-item{padding:20px 16px 22px; min-height:150px}
+    .diag-check{padding:18px 16px}
+    .diag-check a{width:100%}
     .diag-legend > div{flex-wrap:wrap; gap:4px 10px}
     .pkg{padding:26px 20px 22px}
     .pkg-summary{flex-direction:column; align-items:stretch; padding:16px}
@@ -455,6 +463,7 @@
       <a href="#diagnosis">8항목 진단</a>
       <a href="#packages">패키지</a>
       <a href="#faq">FAQ</a>
+      <a href="./check/?utm_source=daangn_landing&amp;utm_medium=referral&amp;utm_campaign=daangn&amp;utm_content=nav_check" data-check-link data-content="nav_check" data-cta-id="nav_check" data-placement="nav">무료 자가진단</a>
     </nav>
     <a class="header-cta" href="https://kmong.com/gig/930340?utm_source=daangn_landing&amp;utm_medium=banner&amp;utm_campaign=daangn" target="_blank" rel="noopener" data-kmong data-cta-id="nav_cta" data-placement="nav">크몽에서 보기</a>
   </div>
@@ -475,6 +484,7 @@
       <p class="hero-sub">프로필·쿠폰·소식·간편광고를 한 달 단위로 정리합니다</p>
       <div class="hero-actions">
         <a class="hero-btn is-primary" href="https://kmong.com/gig/930340?utm_source=daangn_landing&amp;utm_medium=banner&amp;utm_campaign=daangn" target="_blank" rel="noopener" data-kmong data-cta-id="hero_primary" data-placement="hero">크몽에서 서비스 보기</a>
+        <a class="hero-btn" href="./check/?utm_source=daangn_landing&amp;utm_medium=referral&amp;utm_campaign=daangn&amp;utm_content=hero_check" data-check-link data-content="hero_check" data-cta-id="hero_check" data-placement="hero">무료 자가진단</a>
         <a class="hero-btn" href="#packages">패키지 3종 비교</a>
       </div>
     </div>
@@ -645,6 +655,10 @@
         <div><dt><span class="mark fix" aria-hidden="true"></span>고침</dt><dd>바로 고치면 효과가 큰 항목</dd></div>
         <div><dt><span class="mark hold" aria-hidden="true"></span>보류</dt><dd>자료가 더 필요하거나 나중에 손볼 항목</dd></div>
       </dl>
+      <div class="diag-check">
+        <p>8항목 중 <b>5항목</b>은 무료 자가진단으로 먼저 확인하실 수 있습니다. 사진, 소개글, 메뉴와 가격, 소식, 쿠폰을 3분 안에 점검하고 고칠 항목을 짚어 드립니다.</p>
+        <a href="./check/?utm_source=daangn_landing&amp;utm_medium=referral&amp;utm_campaign=daangn&amp;utm_content=diagnosis_check" data-check-link data-content="diagnosis_check" data-cta-id="diagnosis_check" data-placement="diagnosis">무료 자가진단 시작하기</a>
+      </div>
     </div>
   </section>
 
@@ -910,6 +924,7 @@
       <p class="final-desc">크몽 #930340에서 패키지와 실제 가격을 확인하고, 궁금한 점은 크몽 메시지로 남겨 주세요. 모든 상담과 주문은 크몽 메시지로 진행합니다.</p>
       <div class="final-actions">
         <a class="final-btn" href="https://kmong.com/gig/930340?utm_source=daangn_landing&amp;utm_medium=banner&amp;utm_campaign=daangn" target="_blank" rel="noopener" data-kmong data-cta-id="final_cta" data-placement="final">크몽에서 서비스 보기</a>
+        <a class="final-link" href="./check/?utm_source=daangn_landing&amp;utm_medium=referral&amp;utm_campaign=daangn&amp;utm_content=final_check" data-check-link data-content="final_check" data-cta-id="final_check" data-placement="final">무료 자가진단 5항목</a>
         <a class="final-link" href="#packages">패키지 3종 비교</a>
       </div>
       <p class="final-note">19,000원부터 · 광고비 별도 · 크몽 결제 시 수수료 4.5%(VAT 포함) 추가</p>
@@ -967,6 +982,7 @@
       <h3 id="f-service">서비스</h3>
       <ul>
         <li><a href="https://kmong.com/gig/930340?utm_source=daangn_landing&amp;utm_medium=banner&amp;utm_campaign=daangn" target="_blank" rel="noopener" data-kmong data-cta-id="footer_cta" data-placement="footer">크몽 #930340</a></li>
+        <li><a href="./check/?utm_source=daangn_landing&amp;utm_medium=referral&amp;utm_campaign=daangn&amp;utm_content=footer_check" data-check-link data-content="footer_check" data-cta-id="footer_check" data-placement="footer">무료 자가진단 5항목</a></li>
         <li><a href="#packages">패키지 3종</a></li>
         <li><a href="#faq">자주 묻는 질문</a></li>
       </ul>
@@ -985,7 +1001,7 @@
 (function () {
   "use strict";
   // GA4 속성 G-D2D4ZETDX8 — 이 랜딩 페이지 전용 (다른 페이지·앱 번들에는 넣지 않는다)
-  var LANDING_VERSION = "v2-2026-12-18";
+  var LANDING_VERSION = "v2.1-2026-12-19";
   var KMONG_BASE = "https://kmong.com/gig/930340";
   var DEFAULT_UTM = { source: "daangn_landing", medium: "banner", campaign: "daangn" };
 
@@ -1020,6 +1036,17 @@
   var kmongLinks = [].slice.call(document.querySelectorAll("a[data-kmong]"));
   var kmongUrl = buildKmongUrl();
   kmongLinks.forEach(function (a) { a.setAttribute("href", kmongUrl); });
+
+  // 무료 자가진단(check/) CTA: utm_source·utm_campaign은 유입값 우선, utm_medium=referral 고정, utm_content는 자리별 값
+  var checkLinks = [].slice.call(document.querySelectorAll("a[data-check-link]"));
+  checkLinks.forEach(function (a) {
+    var content = a.getAttribute("data-content") || "";
+    var url = "./check/?utm_source=" + encodeURIComponent(UTM.source)
+      + "&utm_medium=referral"
+      + "&utm_campaign=" + encodeURIComponent(UTM.campaign)
+      + (content ? "&utm_content=" + encodeURIComponent(content) : "");
+    a.setAttribute("href", url);
+  });
 
   function deviceType() {
     var w = window.innerWidth || 0;
@@ -1128,6 +1155,15 @@
           destination_url: href,
           package_selected: selectedPackage,
           package_selected_price: PKG[selectedPackage].price
+        });
+      }
+      if (a.hasAttribute("data-check-link")) {
+        track("cta_click", {
+          cta_id: ctaId,
+          placement: placement,
+          cta_text: cleanText(a),
+          destination_url: a.href,
+          package_selected: selectedPackage
         });
       }
       if (isOutbound) {
