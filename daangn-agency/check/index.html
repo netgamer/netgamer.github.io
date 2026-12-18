@@ -285,6 +285,31 @@
   .res-btn.ghost:hover{border-color:var(--ink); opacity:1}
   .res-note{margin-top:16px; font-size:12.5px; letter-spacing:.01em; color:var(--faint)}
 
+
+  /* ── 결과 저장 도구 : 결과 텍스트 복사 · 결과 카드 PNG ───── */
+  .res-tools{margin-top:22px; padding-top:20px; border-top:1px solid var(--hair)}
+  .res-tools-head h4{font-family:var(--serif); font-size:clamp(17px, 1.3vw, 19px); font-weight:700; letter-spacing:-.03em}
+  .res-tools-head p{margin-top:6px; color:var(--muted); font-size:13px; line-height:1.65}
+  .res-tools-actions{margin-top:14px; display:flex; flex-wrap:wrap; gap:8px}
+  .res-tool-btn{
+    appearance:none; display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:0 20px;
+    border:1px solid var(--ink); background:#fff; color:var(--ink); font-size:13.5px; font-weight:700; cursor:pointer;
+    transition:background-color .2s, color .2s, opacity .2s;
+  }
+  .res-tool-btn:hover,.res-tool-btn:focus-visible{background:var(--ink); color:#fff}
+  .res-tool-btn.is-primary{background:var(--ink); color:#fff}
+  .res-tool-btn.is-primary:hover,.res-tool-btn.is-primary:focus-visible{opacity:.86; background:var(--ink); color:#fff}
+  .res-tool-btn[disabled]{opacity:.38; cursor:not-allowed}
+  .res-tool-btn[disabled]:hover{background:#fff; color:var(--ink)}
+  .res-tool-btn.is-primary[disabled]:hover{background:var(--ink); color:#fff; opacity:.38}
+  .res-tools-status{margin-top:10px; min-height:1.6em; font-size:12.5px; line-height:1.6; color:var(--muted)}
+  .res-copy-fallback{margin-top:10px}
+  .res-copy-fallback label{display:block; margin-bottom:6px; font-size:12px; font-weight:700; color:var(--muted)}
+  .res-copy-fallback textarea{
+    width:100%; min-height:190px; padding:12px 14px; border:1px solid var(--hair-2); background:#fff;
+    font-family:var(--sans); font-size:12.5px; line-height:1.65; color:var(--ink-2); resize:vertical;
+  }
+
   /* ── Section : 나머지 3항목 ─────────────────────────────── */
   .rest{padding:clamp(64px, 7vw, 104px) 0; background:var(--paper); border-top:1px solid var(--hair)}
   .rest-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--hair-2); border:1px solid var(--hair-2)}
@@ -373,6 +398,7 @@
     .res-count{padding:16px 12px}
     .res-count b{font-size:30px}
     .res-btn{width:100%}
+    .res-tool-btn{width:100%}
     .rest-item{padding:20px 16px 24px; min-height:0}
     .footer-top{grid-template-columns:repeat(2, 1fr)}
     .footer-bottom p:last-child{text-align:left}
@@ -622,6 +648,21 @@
           <a class="res-btn" href="https://kmong.com/gig/930340?utm_source=daangn_landing&amp;utm_medium=banner&amp;utm_campaign=daangn&amp;utm_content=leadmagnet_5check" target="_blank" rel="noopener" data-kmong data-cta-id="result_kmong" data-placement="result">크몽 #930340에서 문의하기</a>
           <a class="res-btn ghost" href="https://netgamer.github.io/daangn-agency/?utm_source=daangn_landing&amp;utm_medium=referral&amp;utm_campaign=daangn&amp;utm_content=check_to_landing" target="_blank" rel="noopener" data-outbound data-base="https://netgamer.github.io/daangn-agency/" data-campaign="daangn" data-content="check_to_landing" data-cta-id="result_landing" data-placement="result">당근 대행 랜딩 보기</a>
           <a class="res-btn ghost" href="https://netgamer.github.io/wzd-hub/?utm_source=daangn_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_hub&amp;utm_content=check_result" target="_blank" rel="noopener" data-outbound data-base="https://netgamer.github.io/wzd-hub/" data-campaign="wzd_hub" data-content="check_result" data-cta-id="result_hub" data-placement="result">WZD 통합 허브</a>
+        </div>
+        <div class="res-tools" aria-labelledby="resToolsTitle">
+          <div class="res-tools-head">
+            <h4 id="resToolsTitle">진단 결과 저장</h4>
+            <p>크몽 #930340 문의 메시지에 그대로 붙여넣을 결과 텍스트를 복사하거나, 1:1 문의에 바로 첨부할 결과 카드(PNG 1080×1080)를 저장합니다.</p>
+          </div>
+          <div class="res-tools-actions">
+            <button type="button" class="res-tool-btn is-primary" id="copyResultBtn" data-copy-result disabled>결과 텍스트 복사</button>
+            <button type="button" class="res-tool-btn" id="saveCardBtn" data-save-card disabled>결과 카드 PNG 저장</button>
+          </div>
+          <p class="res-tools-status" id="resToolsStatus" role="status" aria-live="polite"></p>
+          <div class="res-copy-fallback" id="copyFallback" hidden>
+            <label for="copyFallbackText">클립보드에 바로 복사되지 않아 결과 텍스트를 펼쳤습니다. 전체를 선택해 직접 복사해 주세요.</label>
+            <textarea id="copyFallbackText" readonly rows="10" spellcheck="false"></textarea>
+          </div>
         </div>
         <p class="res-note">문의와 주문은 크몽 메시지로 진행합니다 · 문의 수나 매출은 약속하지 않습니다</p>
       </div>
@@ -1044,6 +1085,8 @@
       });
     }
     if (snap.resolved < 5) completeFired = false;
+
+    refreshConversionTools(snap);
   }
 
   function cleanText(node) {
@@ -1192,6 +1235,467 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   if (document.readyState === "complete") onScroll();
   else window.addEventListener("load", onScroll, { once: true });
+
+  /* ── 전환 도구 : 결과 텍스트 복사 · 결과 카드 PNG 저장 ── */
+  var CONVERSION_VERSION = "v1.0.0-2026-12-19";
+  var CARD_W = 1080, CARD_H = 1080;
+  var PACKAGES = {
+    standard: { key: "standard", name: "STANDARD", price: 19000, priceText: "19,000원", desc: "8항목 진단 + 정리 가이드 (문서 납품)" },
+    deluxe: { key: "deluxe", name: "DELUXE", price: 149000, priceText: "149,000원", desc: "세팅 + 1달 소식·쿠폰·간편광고 (주력)" },
+    premium: { key: "premium", name: "PREMIUM", price: 249000, priceText: "249,000원", desc: "DELUXE + 2주 단위 조정 2회 + 월말 성과 보고" }
+  };
+  var CARD_HINTS = {
+    photo: "첫 화면에 가게를 알아볼 수 있는 가로 사진을 맨 앞에",
+    intro: "첫 문장을 ‘무엇을 하는 집 + 동네’ 순서로 다시 쓰기",
+    menu: "대표 메뉴 3~5개와 가격만 남기고 안 파는 메뉴는 정리",
+    news: "이번 주 새 메뉴·영업 안내 한 편부터 올리기",
+    coupon: "첫 방문용·재방문용 2개, 조건은 한 줄로 읽히게"
+  };
+
+  var copyResultBtn = document.getElementById("copyResultBtn");
+  var saveCardBtn = document.getElementById("saveCardBtn");
+  var resToolsStatus = document.getElementById("resToolsStatus");
+  var copyFallback = document.getElementById("copyFallback");
+  var copyFallbackText = document.getElementById("copyFallbackText");
+  var copyFeedbackTimer = null;
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function kstParts() {
+    var k = new Date(Date.now() + 9 * 3600000);
+    var y = k.getUTCFullYear(), m = pad2(k.getUTCMonth() + 1), d = pad2(k.getUTCDate());
+    return { iso: y + "-" + m + "-" + d, dot: y + "." + m + "." + d, compact: "" + y + m + d };
+  }
+  function recommendPackage(snap) {
+    if (snap.resolved < 5) {
+      return { pkg: PACKAGES.standard, reason: "확인 전인 항목이 " + snap.none + "개 있습니다. 5항목을 모두 확인하면 추천이 더 정확해집니다 — 지금은 STANDARD부터." };
+    }
+    if (snap.fix >= 3) {
+      return { pkg: PACKAGES.deluxe, reason: "고침 항목이 " + snap.fix + "개라 프로필 세팅부터 한 달 소식·쿠폰·간편광고 운영까지 묶는 DELUXE를 추천합니다." };
+    }
+    if (snap.fix >= 1) {
+      return { pkg: PACKAGES.standard, reason: "고침 항목 " + snap.fix + "개를 8항목 진단표와 수정 문구 문서로 먼저 정리하는 STANDARD를 추천합니다." };
+    }
+    if (snap.good === 5) {
+      return { pkg: PACKAGES.deluxe, reason: "5항목 모두 좋음입니다. 이제는 한 달 소식·쿠폰·간편광고 운영을 맡기는 DELUXE를 추천합니다." };
+    }
+    return { pkg: PACKAGES.standard, reason: "보류 항목은 8항목 진단표에서 자료와 함께 정리합니다. STANDARD부터 권합니다." };
+  }
+  function scoreParams(snap, rec) {
+    return {
+      resolved_count: snap.resolved,
+      good_count: snap.good,
+      fix_count: snap.fix,
+      hold_count: snap.hold,
+      none_count: snap.none,
+      good_rate: Math.round((snap.good / 5) * 100),
+      profile: snap.profile,
+      priority_top3: snap.top3.join(" · "),
+      recommended_package: rec.pkg.name,
+      recommended_price: rec.pkg.price,
+      conversion_version: CONVERSION_VERSION
+    };
+  }
+  function buildResultText(snap, rec) {
+    var kst = kstParts();
+    var L = [];
+    L.push("[당근 비즈프로필 무료 자가진단 5항목 결과]");
+    L.push("확인일: " + kst.iso + " (KST)");
+    L.push("");
+    L.push("■ 점수");
+    L.push("좋음 " + snap.good + "/5 · 고침 " + snap.fix + " · 보류 " + snap.hold + " · 미확인 " + snap.none);
+    L.push("");
+    L.push("■ 이번 주 먼저 고칠 항목");
+    if (snap.fixSorted.length > 0) {
+      snap.fixSorted.forEach(function (it, idx) {
+        L.push((idx + 1) + ". " + it.name + " — " + it.hint);
+      });
+      if (snap.fixSorted.length > 3) L.push("외 " + (snap.fixSorted.length - 3) + "개 — 유료 8항목 진단표에서 함께 정리");
+    } else if (snap.resolved > 0) {
+      L.push("없음 — 확인한 항목은 지금 상태 그대로 두면 됩니다.");
+    } else {
+      L.push("아직 확인한 항목이 없습니다.");
+    }
+    if (snap.goodNames.length > 0) {
+      L.push("");
+      L.push("■ 좋음으로 남은 항목");
+      L.push(snap.goodNames.join(" · "));
+    }
+    if (snap.holdNames.length > 0) {
+      L.push("");
+      L.push("■ 보류로 남긴 항목");
+      L.push(snap.holdNames.join(" · "));
+    }
+    if (snap.noneNames.length > 0) {
+      L.push("");
+      L.push("■ 아직 확인 전인 항목");
+      L.push(snap.noneNames.join(" · "));
+    }
+    L.push("");
+    L.push("■ 추천 패키지");
+    L.push(rec.pkg.name + " · " + rec.pkg.priceText + " — " + rec.pkg.desc);
+    L.push(rec.reason);
+    L.push("다른 패키지: STANDARD 19,000원 · DELUXE 149,000원 · PREMIUM 249,000원");
+    L.push("");
+    L.push("■ 크몽 #930340 문의");
+    L.push("당근 비즈프로필 세팅+소식+쿠폰+간편광고 운영 대행");
+    L.push(kmongUrl);
+    L.push("※ 광고비는 패키지에 포함되지 않으며, 문의 수나 매출은 약속하지 않습니다.");
+    L.push("");
+    L.push("WZD 무료 자가진단 5항목");
+    L.push("https://netgamer.github.io/daangn-agency/check/");
+    return L.join("\n");
+  }
+  function setToolsStatus(msg) { if (resToolsStatus) resToolsStatus.textContent = msg || ""; }
+  function refreshConversionTools(snap) {
+    var ready = !!(snap && snap.resolved > 0);
+    if (copyResultBtn) copyResultBtn.disabled = !ready;
+    if (saveCardBtn) saveCardBtn.disabled = !ready;
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.left = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+    } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function writeClipboard(text) {
+    return new Promise(function (resolve) {
+      function fallback() { resolve({ ok: legacyCopy(text), method: "textarea_fallback" }); }
+      if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext !== false) {
+        navigator.clipboard.writeText(text).then(function () { resolve({ ok: true, method: "clipboard_api" }); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+  if (copyResultBtn) {
+    copyResultBtn.addEventListener("click", function () {
+      var snap = snapshot();
+      if (snap.resolved === 0) return;
+      var rec = recommendPackage(snap);
+      var text = buildResultText(snap, rec);
+      if (copyFeedbackTimer) { clearTimeout(copyFeedbackTimer); copyFeedbackTimer = null; }
+      writeClipboard(text).then(function (res) {
+        var params = scoreParams(snap, rec);
+        params.copy_format = "plain_text";
+        params.copy_length = text.length;
+        params.copy_method = res.method;
+        params.copy_success = res.ok;
+        track("check_copy_result", params);
+        if (res.ok) {
+          copyResultBtn.textContent = "복사됨 ✓";
+          setToolsStatus("결과 텍스트를 클립보드에 복사했습니다. 크몽 #930340 문의 메시지에 붙여넣어 보세요.");
+          if (copyFallback) copyFallback.hidden = true;
+        } else {
+          copyResultBtn.textContent = "결과 텍스트 복사";
+          setToolsStatus("클립보드에 바로 복사되지 않았습니다. 아래 텍스트를 펼쳤으니 전체를 선택해 직접 복사해 주세요.");
+          if (copyFallbackText) copyFallbackText.value = text;
+          if (copyFallback) copyFallback.hidden = false;
+        }
+        copyFeedbackTimer = setTimeout(function () {
+          copyResultBtn.textContent = "결과 텍스트 복사";
+          copyFeedbackTimer = null;
+        }, 2600);
+      });
+    });
+  }
+
+  /* ── 결과 카드 PNG (1080×1080 · 스튜디오 톤 · 둥근 모서리/그라데이션 없음) ── */
+  var FONT_SANS = '"Pretendard Variable", Pretendard, "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", system-ui, sans-serif';
+  var FONT_SERIF = '"Noto Serif KR", "Noto Serif CJK KR", "Nanum Myeongjo", Batang, serif';
+  var INK = "#111111", INK2 = "#2B2B2B", MUTED = "#6E6E6E", FAINT = "#9A9A9A", HAIR = "#E5E5E5", HAIR2 = "#CFCFCF", PAPER = "#F6F5F2", BLACK = "#0C0C0C";
+
+  function ensureCardFonts() {
+    var sample = "당근 비즈프로필 무료 자가진단 결과 좋음 고침 보류 크몽";
+    var jobs = [];
+    if (document.fonts && document.fonts.load) {
+      jobs.push(document.fonts.load('700 40px "Noto Serif KR"', sample).catch(function () {}));
+      jobs.push(document.fonts.load('700 28px "Pretendard Variable"', sample).catch(function () {}));
+      jobs.push(document.fonts.load('400 22px "Pretendard Variable"', sample).catch(function () {}));
+    }
+    var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready.catch(function () {}) : Promise.resolve();
+    var timeout = new Promise(function (resolve) { setTimeout(resolve, 2500); });
+    return Promise.race([Promise.all(jobs.concat([ready])), timeout]).catch(function () {});
+  }
+  function canvasFont(weight, size, serif) {
+    return weight + " " + size + "px " + (serif ? FONT_SERIF : FONT_SANS);
+  }
+  function wrapCanvasText(ctx, text, maxWidth) {
+    var lines = [];
+    var paras = String(text).split("\n");
+    paras.forEach(function (para) {
+      var words = para.split(" ");
+      var line = "";
+      for (var i = 0; i < words.length; i++) {
+        var w = words[i];
+        var cand = line ? line + " " + w : w;
+        if (ctx.measureText(cand).width <= maxWidth) { line = cand; continue; }
+        if (line) { lines.push(line); line = ""; }
+        if (ctx.measureText(w).width <= maxWidth) { line = w; continue; }
+        var piece = "";
+        for (var c = 0; c < w.length; c++) {
+          var ch = w.charAt(c);
+          if (piece && ctx.measureText(piece + ch).width > maxWidth) { lines.push(piece); piece = ch; }
+          else piece += ch;
+        }
+        line = piece;
+      }
+      if (line) lines.push(line);
+      else if (!para) lines.push("");
+    });
+    return lines;
+  }
+  function drawMark(ctx, x, y, kind) {
+    if (kind === "good") {
+      ctx.fillStyle = INK;
+      ctx.fillRect(x, y, 12, 12);
+    } else if (kind === "fix") {
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(x, y, 12, 12);
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(x + 0.75, y + 0.75, 10.5, 10.5);
+    } else if (kind === "hold") {
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(x, y, 12, 12);
+      ctx.strokeStyle = HAIR2;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(x + 0.75, y + 0.75, 10.5, 10.5);
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(x + 2, y + 10);
+      ctx.lineTo(x + 10, y + 2);
+      ctx.moveTo(x + 5, y + 11);
+      ctx.lineTo(x + 11, y + 5);
+      ctx.stroke();
+    }
+  }
+  function renderResultCard(snap, rec) {
+    var canvas = document.createElement("canvas");
+    canvas.width = CARD_W;
+    canvas.height = CARD_H;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    var W = CARD_W, H = CARD_H, PAD = 64, CW = W - PAD * 2;
+    ctx.textBaseline = "alphabetic";
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, W, H);
+    // 상단 블랙 밴드
+    ctx.fillStyle = BLACK;
+    ctx.fillRect(0, 0, W, 88);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = canvasFont(800, 26, false);
+    ctx.fillText("WZD", PAD, 56);
+    ctx.fillStyle = "rgba(255,255,255,.76)";
+    ctx.font = canvasFont(500, 20, false);
+    ctx.textAlign = "right";
+    ctx.fillText("당근 비즈프로필 무료 자가진단 5항목", W - PAD, 55);
+    ctx.textAlign = "left";
+    var kst = kstParts();
+    // 제목 · 확인일
+    ctx.fillStyle = INK;
+    ctx.font = canvasFont(700, 58, true);
+    ctx.fillText("자가진단 결과", PAD, 174);
+    ctx.fillStyle = MUTED;
+    ctx.font = canvasFont(500, 22, false);
+    ctx.fillText("확인일 " + kst.dot + " (KST) · 5항목 중 " + snap.resolved + "항목 확인", PAD, 214);
+    ctx.fillStyle = INK;
+    ctx.fillRect(PAD, 238, CW, 1);
+    // 판정 카운트 박스
+    var boxY = 258, boxH = 150;
+    ctx.strokeStyle = HAIR;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(PAD + 0.5, boxY + 0.5, CW - 1, boxH - 1);
+    var cellW = CW / 3;
+    var cells = [
+      { kind: "good", label: "좋음", num: snap.good, note: "그대로 둬도 됨" },
+      { kind: "fix", label: "고침", num: snap.fix, note: "이번 주 먼저" },
+      { kind: "hold", label: "보류", num: snap.hold, note: "자료·나중에" }
+    ];
+    for (var i = 0; i < 3; i++) {
+      var cx = PAD + cellW * i;
+      if (i > 0) { ctx.fillStyle = HAIR; ctx.fillRect(cx, boxY, 1, boxH); }
+      drawMark(ctx, cx + 24, boxY + 30, cells[i].kind);
+      ctx.fillStyle = MUTED;
+      ctx.font = canvasFont(700, 20, false);
+      ctx.fillText(cells[i].label, cx + 46, boxY + 42);
+      ctx.fillStyle = INK;
+      ctx.font = canvasFont(700, 68, true);
+      ctx.fillText(String(cells[i].num), cx + 24, boxY + 122);
+      var numW = ctx.measureText(String(cells[i].num)).width;
+      ctx.fillStyle = FAINT;
+      ctx.font = canvasFont(500, 18, false);
+      ctx.fillText(cells[i].note, cx + 24 + Math.max(numW, 44) + 10, boxY + 120);
+    }
+    // 이번 주 먼저 고칠 항목
+    ctx.fillStyle = INK;
+    ctx.font = canvasFont(700, 32, true);
+    ctx.fillText("이번 주 먼저 고칠 항목", PAD, 462);
+    var rowTop = 482;
+    var rows = snap.fixSorted.slice(0, snap.none > 0 ? 2 : 3);
+    if (rows.length === 0) {
+      ctx.fillStyle = MUTED;
+      ctx.font = canvasFont(500, 24, false);
+      var emptyMsg = snap.resolved > 0 ? "고침 항목이 없습니다. 확인한 항목은 지금 상태 그대로 두면 됩니다." : "아직 확인한 항목이 없습니다.";
+      ctx.fillText(emptyMsg, PAD, rowTop + 32);
+    } else {
+      rows.forEach(function (it, idx) {
+        var y = rowTop + idx * 82;
+        ctx.fillStyle = FAINT;
+        ctx.font = canvasFont(700, 20, false);
+        ctx.fillText("0" + (idx + 1), PAD, y + 28);
+        ctx.fillStyle = INK;
+        ctx.font = canvasFont(700, 28, false);
+        ctx.fillText(it.name, PAD + 48, y + 28);
+        ctx.fillStyle = MUTED;
+        ctx.font = canvasFont(400, 21, false);
+        var hint = CARD_HINTS[it.id] || it.hint;
+        var lines = wrapCanvasText(ctx, hint, CW - 48);
+        ctx.fillText(lines[0] || "", PAD + 48, y + 56);
+        if (idx < rows.length - 1) { ctx.fillStyle = HAIR; ctx.fillRect(PAD, y + 70, CW, 1); }
+      });
+    }
+    if (snap.none > 0) {
+      var ny = rowTop + rows.length * 82;
+      ctx.fillStyle = FAINT;
+      ctx.font = canvasFont(500, 20, false);
+      var plines = wrapCanvasText(ctx, "확인 전: " + snap.noneNames.join(" · "), CW);
+      ctx.fillText(plines[0] || "", PAD, ny + 30);
+    }
+    if (snap.none === 0 && rows.length < 3) {
+      var extraY = rowTop + Math.max(rows.length, 1) * 82 + 30;
+      var extraBlocks = [];
+      if (snap.goodNames.length > 0) extraBlocks.push("좋음으로 남은 항목: " + snap.goodNames.join(" · "));
+      if (snap.holdNames.length > 0) extraBlocks.push("보류로 남긴 항목: " + snap.holdNames.join(" · "));
+      ctx.fillStyle = MUTED;
+      ctx.font = canvasFont(500, 20, false);
+      for (var bi = 0; bi < extraBlocks.length; bi++) {
+        var blines = wrapCanvasText(ctx, extraBlocks[bi], CW).slice(0, 2);
+        for (var li = 0; li < blines.length; li++) {
+          if (extraY > 716) break;
+          ctx.fillText(blines[li], PAD, extraY);
+          extraY += 27;
+        }
+      }
+    }
+    // 추천 패키지 박스
+    var recY = 736, recH = 208;
+    ctx.fillStyle = PAPER;
+    ctx.fillRect(PAD, recY, CW, recH);
+    ctx.strokeStyle = HAIR;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(PAD + 0.5, recY + 0.5, CW - 1, recH - 1);
+    ctx.fillStyle = MUTED;
+    ctx.font = canvasFont(700, 20, false);
+    ctx.fillText("추천 패키지", PAD + 24, recY + 40);
+    ctx.fillStyle = INK;
+    ctx.font = canvasFont(700, 38, true);
+    ctx.fillText(rec.pkg.name + " · " + rec.pkg.priceText, PAD + 24, recY + 88);
+    ctx.fillStyle = INK2;
+    ctx.font = canvasFont(600, 22, false);
+    ctx.fillText(rec.pkg.desc, PAD + 24, recY + 122);
+    ctx.fillStyle = MUTED;
+    ctx.font = canvasFont(400, 20, false);
+    var rlines = wrapCanvasText(ctx, rec.reason, CW - 48).slice(0, 2);
+    rlines.forEach(function (ln, idx) { ctx.fillText(ln, PAD + 24, recY + 156 + idx * 27); });
+    // 푸터
+    ctx.fillStyle = INK;
+    ctx.fillRect(PAD, 978, CW, 1);
+    ctx.fillStyle = FAINT;
+    ctx.font = canvasFont(500, 19, false);
+    ctx.fillText("무료 자가진단 5항목 · netgamer.github.io/daangn-agency/check/", PAD, 1012);
+    ctx.fillStyle = INK;
+    ctx.font = canvasFont(700, 19, false);
+    ctx.textAlign = "right";
+    ctx.fillText("크몽 #930340 문의", W - PAD, 1012);
+    ctx.textAlign = "left";
+    ctx.fillStyle = FAINT;
+    ctx.font = canvasFont(400, 17, false);
+    ctx.fillText("당근 비즈프로필 세팅+소식+쿠폰+간편광고 운영 대행 · 광고비 별도 · 문의 수·매출 약속 없음", PAD, 1044);
+    return canvas;
+  }
+  function canvasToBlob(canvas, cb) {
+    if (canvas.toBlob) {
+      canvas.toBlob(function (b) { cb(b); }, "image/png");
+      return;
+    }
+    try {
+      var data = canvas.toDataURL("image/png");
+      var bin = atob(data.split(",")[1]);
+      var arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      cb(new Blob([arr], { type: "image/png" }));
+    } catch (e) { cb(null); }
+  }
+  if (saveCardBtn) {
+    saveCardBtn.addEventListener("click", function () {
+      var snap = snapshot();
+      if (snap.resolved === 0) return;
+      var rec = recommendPackage(snap);
+      var startedAt = (window.performance && performance.now) ? performance.now() : Date.now();
+      var origLabel = "결과 카드 PNG 저장";
+      saveCardBtn.disabled = true;
+      saveCardBtn.textContent = "카드 만드는 중…";
+      ensureCardFonts().then(function () {
+        var canvas = null;
+        try { canvas = renderResultCard(snap, rec); } catch (e) { canvas = null; }
+        if (!canvas) {
+          finishSave(null);
+          return;
+        }
+        canvasToBlob(canvas, function (blob) { finishSave(blob); });
+
+        function finishSave(blob) {
+          var params = scoreParams(snap, rec);
+          var kst = kstParts();
+          var fname = "wzd-daangn-check-result-" + kst.compact + "-" + snap.profile + ".png";
+          params.card_format = "png";
+          params.card_width = CARD_W;
+          params.card_height = CARD_H;
+          params.card_filename = fname;
+          params.card_bytes = blob ? blob.size : 0;
+          params.card_render_ms = Math.round(((window.performance && performance.now) ? performance.now() : Date.now()) - startedAt);
+          var ok = !!blob;
+          if (ok) {
+            try {
+              var url = URL.createObjectURL(blob);
+              var a = document.createElement("a");
+              a.href = url;
+              a.download = fname;
+              a.style.display = "none";
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+            } catch (e) { ok = false; }
+          }
+          params.save_success = ok;
+          track("check_save_card", params);
+          saveCardBtn.textContent = origLabel;
+          refreshConversionTools(snapshot());
+          if (ok) {
+            setToolsStatus("결과 카드 " + fname + " (" + CARD_W + "×" + CARD_H + " PNG, " + Math.max(1, Math.round(blob.size / 1024)) + "KB)를 저장했습니다. 크몽 #930340 1:1 문의에 첨부해 보세요.");
+          } else {
+            setToolsStatus("카드 이미지를 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+          }
+        }
+      });
+    });
+  }
 
   updateUI();
 })();
