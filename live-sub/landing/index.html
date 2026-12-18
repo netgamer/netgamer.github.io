@@ -1053,7 +1053,7 @@ My grandmother taught me, &lt;i&gt;every Sunday&lt;/i&gt;.</pre>
   var LANDING_VERSION = "v1-2026-12-18";
   // Google Play 공개(404 → 200)가 확인되면 "live"로 바꿉니다. 그전까지 스토어 CTA는 안내 창을 띄웁니다.
   var STORE_STATE = "prelaunch";
-  // 원스토어 상품 0001014904 — 상품 페이지가 정상 공개(키 200·상품 정보 표시)되면 "live"로 바꿉니다.
+  // 원스토어 상품 0001014904 — 상품 페이지가 정상 공개(HTTP 200·상품 정보 표시)되면 "live"로 바꿉니다.
   var ONESTORE_STATE = "prelaunch";
   function storeStateOf(store) {
     if (store === "onestore") return ONESTORE_STATE;
