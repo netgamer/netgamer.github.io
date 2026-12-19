@@ -73,7 +73,7 @@
   :focus-visible{outline:2px solid var(--ink); outline-offset:3px}
   .site-header:not(.scrolled) :focus-visible, .hero :focus-visible{outline-color:#fff}
   .wrap{width:min(100% - 2 * var(--gutter), var(--maxw)); margin:0 auto}
-  .skip{position:absolute; left:12px; top:-64px; z-index:300; background:var(--ink); color:#fff; padding:10px 16px; font-weight:700; font-size:14px; transition:top .15s}
+  .skip{position:absolute; left:12px; top:-64px; z-index:300; display:inline-flex; align-items:center; min-height:44px; background:var(--ink); color:#fff; padding:10px 16px; font-weight:700; font-size:14px; transition:top .15s}
   .skip:focus{top:10px}
 
   /* ── 고정 헤더 : 히어로 위 투명 → 스크롤 시 순백 ─────────────── */
@@ -141,8 +141,8 @@
   @keyframes riseIn{to{opacity:1; transform:none}}
   .hero-btn{
     display:inline-flex; align-items:center; justify-content:center; min-width:clamp(150px, 15vw, 216px); height:clamp(50px, 4.4vw, 60px);
-    padding:0 28px; font-size:clamp(14px, 1.15vw, 16px); font-weight:600; letter-spacing:.02em; color:#fff; white-space:nowrap;
-    background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.52);
+    padding:0 28px; font-family:inherit; font-size:clamp(14px, 1.15vw, 16px); font-weight:600; letter-spacing:.02em; color:#fff; white-space:nowrap; cursor:pointer;
+    appearance:none; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.52);
     -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
     transition:background .25s ease, color .25s ease, border-color .25s ease;
   }
@@ -200,6 +200,23 @@
   }
   .toast.is-on{opacity:1; transform:translate(-50%, 0)}
   .toast b{font-weight:700; margin-right:4px}
+
+  /* ── 공유 CTA (링크 복사·네이티브 공유, 유입 UTM 유지) ───────── */
+  .share-bar{
+    padding:18px 0; border-bottom:1px solid var(--hair);
+    display:flex; align-items:center; justify-content:space-between; gap:14px 24px; flex-wrap:wrap;
+  }
+  .share-copy{max-width:680px; font-size:14px; line-height:1.65; color:var(--muted)}
+  .share-copy b{color:var(--ink); font-weight:700; letter-spacing:.04em; margin-right:10px}
+  .share-actions{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .share-btn{
+    appearance:none; display:inline-flex; align-items:center; justify-content:center;
+    height:46px; min-width:44px; padding:0 20px; font-family:inherit; font-size:13.5px; font-weight:600; letter-spacing:.01em; cursor:pointer; white-space:nowrap;
+    background:transparent; color:var(--ink); border:1px solid var(--ink); transition:background .2s ease, color .2s ease, opacity .2s ease;
+  }
+  .share-btn:hover,.share-btn:focus-visible{background:var(--ink); color:#fff}
+  .share-btn.is-solid{background:var(--ink); color:#fff}
+  .share-btn.is-solid:hover,.share-btn.is-solid:focus-visible{opacity:.82}
 
   /* ── Section 3 : WZD Pick 유튜브 피드 ────────────────────────── */
   .video-feed{display:grid; grid-template-columns:repeat(4, 1fr); gap:clamp(14px, 1.9vw, 28px)}
@@ -330,13 +347,21 @@
   }
   @media (max-width:560px){
     .header-in{column-gap:6px}
-    .brand{font-size:14px; letter-spacing:.1em}
-    .site-nav{gap:8px}
-    .site-nav a{font-size:12px; letter-spacing:-.02em}
-    .header-cta{font-size:11px; padding:0 7px; height:30px; letter-spacing:-.01em}
+    .brand{font-size:12px; letter-spacing:.01em}
+    .site-nav{gap:2px}
+    .site-nav a{font-size:12px; letter-spacing:-.02em; min-width:44px; padding:0 2px; justify-content:center}
+    .header-cta{font-size:12px; padding:0 6px; height:44px; letter-spacing:-.01em}
     .sec-lead{font-size:13.5px}
     .feed-title{font-size:14px}
     .short-title{font-size:13px}
+    .short-title a{display:inline-block; padding:6px 0}
+    .line-link{min-height:44px; padding:10px 0}
+    .feed-cat,.hub-k{font-size:12px}
+    .rec-k,.more-k{font-size:12px}
+    .share-btn{flex:1 1 140px; height:48px}
+    .share-actions{width:100%}
+    .footer-logo{min-height:44px; display:inline-flex; align-items:center}
+    .footer-col li a{min-height:44px; display:inline-flex; align-items:center; padding:0}
     .more-grid{grid-template-columns:1fr}
     .more-item:nth-child(3n+1),.more-item:nth-child(2n+1){border-left:0; padding-left:0}
     .more-item{border-left:0; padding-left:0; padding-right:0}
@@ -347,10 +372,10 @@
     .footer-logo{font-size:20px}
   }
   @media (max-width:370px){
-    .brand{font-size:13px; letter-spacing:.04em}
-    .site-nav{gap:6px}
-    .site-nav a{font-size:11px}
-    .header-cta{font-size:10.5px; padding:0 5px}
+    .brand{font-size:12px; letter-spacing:.01em}
+    .site-nav{gap:2px}
+    .site-nav a{font-size:11px; min-width:40px; padding:0 2px}
+    .header-cta{font-size:11px; padding:0 6px}
   }
   @media (max-width:768px){
     .hero-img{transform:scale(1.03); animation-name:heroZoomMobile}
@@ -420,22 +445,22 @@
 </script>
 </head>
 <body>
-<a class="skip" href="#release">본문으로 건너뛰기</a>
+<a class="skip" href="#release" data-cta-id="skip_to_content" data-placement="skip" data-cta-type="anchor">본문으로 건너뛰기</a>
 
 <header class="site-header" id="siteHeader">
   <div class="header-in">
-    <a class="brand" href="#top" aria-label="WZD MUSIC 맨 위로">WZD MUSIC</a>
+    <a class="brand" href="#top" aria-label="WZD MUSIC 맨 위로" data-cta-id="brand_top" data-placement="header" data-cta-type="anchor">WZD MUSIC</a>
     <nav class="site-nav" aria-label="주요 메뉴">
-      <a href="#release">발매 정보</a>
-      <a href="#wzdpick">WZD Pick</a>
-      <a href="#record">기록</a>
+      <a href="#release" data-cta-id="nav_release" data-placement="nav" data-cta-type="anchor">발매 정보</a>
+      <a href="#wzdpick" data-cta-id="nav_wzdpick" data-placement="nav" data-cta-type="anchor">WZD Pick</a>
+      <a href="#record" data-cta-id="nav_record" data-placement="nav" data-cta-type="anchor">기록</a>
       <a href="https://netgamer.github.io/wzd-hub/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_hub&amp;utm_content=nav_hub" target="_blank" rel="noopener"
          data-outbound data-base="https://netgamer.github.io/wzd-hub/" data-campaign="wzd_hub" data-content="nav_hub"
          data-cta-id="nav_hub" data-placement="nav" data-cta-type="wzd_hub">허브</a>
     </nav>
-    <a class="header-cta" href="https://www.youtube.com/@wzd_pick?sub_confirmation=1&amp;utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=nav_subscribe" target="_blank" rel="noopener"
+    <a class="header-cta" href="https://www.youtube.com/@wzd_pick?sub_confirmation=1&amp;utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=nav_subscribe" target="_blank" rel="noopener" aria-label="WZD Pick 구독"
        data-outbound data-base="https://www.youtube.com/@wzd_pick?sub_confirmation=1" data-campaign="wzd_music" data-content="nav_subscribe"
-       data-cta-id="nav_subscribe" data-placement="nav" data-cta-type="youtube_subscribe">WZD Pick 구독</a>
+       data-cta-id="nav_subscribe" data-placement="nav" data-cta-type="youtube_subscribe">Pick 구독</a>
   </div>
 </header>
 
@@ -451,12 +476,13 @@
     <div class="hero-inner">
       <h1 class="hero-title">내 마음 같지 않네요</h1>
       <p class="hero-sub">2026.12.29 RELEASE · WZDMASTER</p>
-      <p class="hero-dday">발매까지 <span class="dday" data-dday>D-10</span></p>
+      <p class="hero-dday">발매까지 <span class="dday" data-dday>D-9</span></p>
       <div class="hero-actions">
         <a class="hero-btn is-primary" href="https://www.youtube.com/@wzd_pick?sub_confirmation=1&amp;utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=hero_subscribe" target="_blank" rel="noopener"
            data-outbound data-base="https://www.youtube.com/@wzd_pick?sub_confirmation=1" data-campaign="wzd_music" data-content="hero_subscribe"
            data-cta-id="hero_subscribe" data-placement="hero" data-cta-type="youtube_subscribe">WZD Pick 구독</a>
-        <a class="hero-btn" href="#release">발매 정보 보기</a>
+        <a class="hero-btn" href="#release" data-cta-id="hero_release_info" data-placement="hero" data-cta-type="anchor">발매 정보 보기</a>
+        <button type="button" class="hero-btn" id="heroShare" data-share="native" data-cta-id="hero_share" data-placement="hero" data-cta-type="share">공유하기</button>
       </div>
     </div>
     <div class="hero-scroll" aria-hidden="true">SCROLL</div>
@@ -487,7 +513,7 @@
           <div class="fact-row" role="row">
             <div class="fact-k" role="rowheader">발매 예정일</div>
             <div class="fact-v" role="cell">2026년 12월 29일 (화)</div>
-            <div class="fact-n" role="cell">2026-12-19 기준 <span class="dday" data-dday>D-10</span></div>
+            <div class="fact-n" role="cell"><span data-dday-date>2026-12-20</span> 기준 <span class="dday" data-dday>D-9</span></div>
           </div>
           <div class="fact-row" role="row">
             <div class="fact-k" role="rowheader">아티스트</div>
@@ -527,7 +553,15 @@
           <b>발매 전</b>
           <span>음원은 아직 공개되지 않았습니다. 미리듣기와 공식 스트리밍 링크는 발매가 확인되는 대로 이 페이지에 연결합니다.</span>
         </div>
-        <button type="button" class="pre-btn" id="playerPlay" data-prerelease="player" aria-describedby="playerNotice">미리듣기 준비 중 — 발매 전</button>
+        <button type="button" class="pre-btn" id="playerPlay" data-prerelease="player" data-cta-id="prerelease_player" data-placement="release" data-cta-type="prerelease" aria-describedby="playerNotice">미리듣기 준비 중 — 발매 전</button>
+      </div>
+
+      <div class="share-bar" id="share">
+        <p class="share-copy"><b>공유</b>「내 마음 같지 않네요」 소식을 링크로 보내보세요. 복사·공유되는 주소에는 지금 유입 경로의 UTM이 그대로 붙습니다.</p>
+        <div class="share-actions">
+          <button type="button" class="share-btn is-solid" id="shareCopy" data-share="copy" data-cta-id="share_copy" data-placement="release" data-cta-type="share">링크 복사</button>
+          <button type="button" class="share-btn" id="shareNative" data-share="native" data-cta-id="share_native" data-placement="release" data-cta-type="share">공유하기</button>
+        </div>
       </div>
     </div>
   </section>
@@ -793,17 +827,17 @@
 <footer class="footer">
   <div class="footer-top">
     <div class="footer-brand">
-      <a class="footer-logo" href="#top" aria-label="WZD MUSIC 맨 위로">WZD MUSIC</a>
+      <a class="footer-logo" href="#top" aria-label="WZD MUSIC 맨 위로" data-cta-id="footer_logo_top" data-placement="footer" data-cta-type="anchor">WZD MUSIC</a>
       <p class="footer-lead">자작곡 「내 마음 같지 않네요」와, 숫자로 확인하는 유튜브 WZD Pick.</p>
     </div>
 
     <nav class="footer-col" aria-labelledby="f-this">
       <h3 id="f-this">이 페이지</h3>
       <ul>
-        <li><a href="#release">발매 정보</a></li>
-        <li><a href="#wzdpick">WZD Pick</a></li>
-        <li><a href="#record">기록</a></li>
-        <li><a href="#more">함께 보기</a></li>
+        <li><a href="#release" data-cta-id="footer_this_release" data-placement="footer" data-cta-type="anchor">발매 정보</a></li>
+        <li><a href="#wzdpick" data-cta-id="footer_this_wzdpick" data-placement="footer" data-cta-type="anchor">WZD Pick</a></li>
+        <li><a href="#record" data-cta-id="footer_this_record" data-placement="footer" data-cta-type="anchor">기록</a></li>
+        <li><a href="#more" data-cta-id="footer_this_more" data-placement="footer" data-cta-type="anchor">함께 보기</a></li>
       </ul>
     </nav>
 
@@ -859,7 +893,7 @@
 (function () {
   "use strict";
 
-  var LANDING_VERSION = "v2.2-2026-12-19";
+  var LANDING_VERSION = "v2.3-2026-12-20";
   var RELEASE_DATE = "2026-12-29";
   var TRACK_TITLE = "내 마음 같지 않네요";
   var DEFAULT_UTM = { source: "web_landing", medium: "referral", campaign: "wzd_music" };
@@ -884,11 +918,12 @@
   };
 
   // 외부 링크 UTM: utm_source/medium은 유입 UTM(없으면 web_landing/referral),
-  // utm_campaign/utm_content는 URL 값이 있으면 우선하고 없으면 링크별 목적지 캠페인·자리를 쓴다.
+  // utm_campaign/utm_content는 링크별 목적지 캠페인·자리를 우선한다.
+  // (유입 URL의 utm_campaign=wzd_music이 허브·크몽 등 다른 목적지 캠페인을 덮어쓰지 않도록 2026-12-20 수정)
   function buildOutboundUrl(a) {
     var base = a.getAttribute("data-base") || "";
-    var campaign = rawParam("utm_campaign") || a.getAttribute("data-campaign") || UTM.campaign;
-    var content = rawParam("utm_content") || a.getAttribute("data-content") || "";
+    var campaign = a.getAttribute("data-campaign") || rawParam("utm_campaign") || UTM.campaign;
+    var content = a.getAttribute("data-content") || rawParam("utm_content") || "";
     var sep = base.indexOf("?") >= 0 ? "&" : "?";
     var url = base + sep
       + "utm_source=" + encodeURIComponent(UTM.source)
@@ -949,6 +984,9 @@
   var dday = targetNum - todayNum;
   var ddayText = dday > 0 ? ("D-" + dday) : (dday === 0 ? "D-DAY" : "발매 후");
   ddayEls.forEach(function (el) { el.textContent = ddayText; });
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  var kstDateText = kst.getUTCFullYear() + "-" + pad2(kst.getUTCMonth() + 1) + "-" + pad2(kst.getUTCDate());
+  [].slice.call(document.querySelectorAll("[data-dday-date]")).forEach(function (el) { el.textContent = kstDateText; });
 
   /* ── 페이지 진입 계측(각 1회) ── */
   track("landing_view", {
@@ -979,18 +1017,97 @@
     toastTimer = setTimeout(function () { el.classList.remove("is-on"); }, 3600);
   }
 
+  /* ── 공유 CTA (링크 복사·네이티브 공유, 유입 UTM 유지) ── */
+  function shareUrl() {
+    var base = location.origin + location.pathname;
+    var content = rawParam("utm_content") || "share";
+    return base
+      + "?utm_source=" + encodeURIComponent(UTM.source)
+      + "&utm_medium=" + encodeURIComponent(UTM.medium)
+      + "&utm_campaign=" + encodeURIComponent("wzd_music")
+      + "&utm_content=" + encodeURIComponent(content);
+  }
+  var SHARE_TEXT = "「내 마음 같지 않네요」 2026.12.29 발매 예정 — WZD Master";
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-9999px"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) { return false; }
+  }
+  function doCopy(ctaEl, method) {
+    var url = shareUrl();
+    var ctaId = ctaEl.getAttribute("data-cta-id") || "";
+    var placement = ctaEl.getAttribute("data-placement") || "";
+    var done = function (ok) {
+      var box = document.getElementById("playerNotice");
+      showToast(box, ok ? "<b>복사 완료</b>공유 링크를 복사했어요. 유입 UTM이 함께 유지됩니다." : "<b>복사 실패</b>주소창의 링크를 복사해 주세요.");
+      track("share_click", {
+        cta_id: ctaId,
+        placement: placement,
+        method: method,
+        share_url: url,
+        share_result: ok ? "copied" : "failed"
+      });
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(fallbackCopy(url)); });
+    } else {
+      done(fallbackCopy(url));
+    }
+  }
+  function doNative(ctaEl) {
+    var url = shareUrl();
+    var ctaId = ctaEl.getAttribute("data-cta-id") || "";
+    var placement = ctaEl.getAttribute("data-placement") || "";
+    if (navigator.share) {
+      navigator.share({ title: document.title, text: SHARE_TEXT, url: url }).then(function () {
+        track("share_click", { cta_id: ctaId, placement: placement, method: "native", share_url: url, share_result: "shared" });
+      }, function (err) {
+        if (err && err.name === "AbortError") {
+          track("share_click", { cta_id: ctaId, placement: placement, method: "native", share_url: url, share_result: "cancelled" });
+        } else {
+          doCopy(ctaEl, "copy_fallback");
+        }
+      });
+    } else {
+      doCopy(ctaEl, "copy_fallback");
+    }
+  }
+  function handleShare(el) {
+    var ctaId = el.getAttribute("data-cta-id") || "share";
+    track("cta_click", {
+      cta_id: ctaId,
+      cta_type: el.getAttribute("data-cta-type") || "share",
+      placement: el.getAttribute("data-placement") || "",
+      cta_text: cleanText(el),
+      outbound: false
+    });
+    if (el.getAttribute("data-share") === "copy") doCopy(el, "copy");
+    else doNative(el);
+  }
+
   document.addEventListener("click", function (e) {
     var target = e.target;
     if (!target || !target.closest) return;
+    var shareEl = target.closest("[data-share]");
+    if (shareEl) {
+      handleShare(shareEl);
+      return;
+    }
     var a = target.closest("a[href]");
     if (a) {
       var href = a.getAttribute("href") || "";
       var isHttp = /^https?:/i.test(href);
       var isOutbound = isHttp && a.hostname && a.hostname !== location.hostname;
+      var ctaId = a.getAttribute("data-cta-id") || "";
+      var ctaType = a.getAttribute("data-cta-type") || "";
+      var placement = a.getAttribute("data-placement") || "";
       if (a.hasAttribute("data-outbound") || isOutbound) {
-        var ctaId = a.getAttribute("data-cta-id") || "";
-        var ctaType = a.getAttribute("data-cta-type") || "";
-        var placement = a.getAttribute("data-placement") || "";
         track("cta_click", {
           cta_id: ctaId,
           cta_type: ctaType,
@@ -1019,12 +1136,30 @@
             outbound: true
           });
         }
+      } else {
+        // 페이지 내부 이동(앵커)도 cta_click으로 1회 발화
+        var anchorId = ctaId || ("anchor_" + href.replace(/^#/, "").replace(/[^a-z0-9]+/gi, "_").replace(/^_+|_+$/g, ""));
+        track("cta_click", {
+          cta_id: anchorId,
+          cta_type: ctaType || "anchor",
+          placement: placement,
+          cta_text: cleanText(a),
+          destination_url: href,
+          outbound: false
+        });
       }
       return;
     }
     var pre = target.closest("[data-prerelease]");
     if (pre) {
       var feature = pre.getAttribute("data-prerelease") || "player";
+      track("cta_click", {
+        cta_id: pre.getAttribute("data-cta-id") || ("prerelease_" + feature),
+        cta_type: pre.getAttribute("data-cta-type") || "prerelease",
+        placement: pre.getAttribute("data-placement") || "",
+        cta_text: cleanText(pre),
+        outbound: false
+      });
       var box = document.getElementById("playerNotice");
       showToast(box, "<b>발매 전</b>이라 아직 재생할 수 없어요. 2026년 12월 29일 공개 예정입니다.");
       track("prerelease_notice", {

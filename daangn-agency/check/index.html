@@ -443,6 +443,21 @@
     .hero-eyebrow,.hero-title,.hero-sub,.hero-badges,.hero-actions{animation:none; opacity:1; transform:none}
     .chk-verdict,.chk-bar i,.chk-reset{transition:none !important}
   }
+
+  /* ── 7일차 1부 보완: 결과 상단 1탭 CTA · 공유 · 모바일 가독성/터치 ── */
+  .res-quick{display:flex; align-items:center; gap:14px 18px; flex-wrap:wrap; margin:0 0 18px; padding:16px 18px; border:1px solid var(--ink); background:var(--paper)}
+  .res-quick[hidden]{display:none}
+  .res-quick-copy{flex:1 1 320px; font-size:13.5px; line-height:1.7; color:var(--ink-2)}
+  .res-quick-copy b{color:var(--ink)}
+  .res-quick .res-btn{flex:0 0 auto; white-space:nowrap}
+  @media (max-width:760px){
+    .header-cta{height:44px}
+    .chk-reset,.chk-hold{height:auto; min-height:44px}
+    .hero-eyebrow,.hero-meta{font-size:12px}
+    .footer-col li a,.footer-col li .f-private{display:flex; align-items:center; min-height:44px; padding:10px 0}
+    .res-quick{padding:14px}
+    .res-quick .res-btn{width:100%}
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -682,6 +697,11 @@
         <p class="sec-desc" id="resultLead" aria-live="polite">아직 확인한 항목이 없습니다. 위 5항목을 체크하면 판정과 맞춤 요약이 여기에 정리됩니다.</p>
       </div>
 
+      <div class="res-quick" id="resQuick" hidden>
+        <p class="res-quick-copy"><b>5항목 결과가 정리됐습니다.</b> 고칠 항목을 8항목 진단표와 운영 세팅으로 이어가려면 크몽 #930340에서 문의하세요. 결과 텍스트 복사·카드 저장은 아래 <b>진단 결과 저장</b>에서 합니다.</p>
+        <a class="res-btn" href="https://kmong.com/gig/930340?utm_source=web_landing&amp;utm_medium=banner&amp;utm_campaign=kmong_930340&amp;utm_content=check_result_top" target="_blank" rel="noopener" data-kmong data-content="check_result_top" data-cta-id="result_top_kmong" data-placement="result_top" data-cta-label="결과 상단 · 크몽 #930340">크몽 #930340에서 문의하기</a>
+      </div>
+
       <div class="result-grid">
         <div class="res-counts" aria-label="판정 개수">
           <div class="res-count"><span class="res-count-top"><span class="mark good" aria-hidden="true"></span>좋음</span><b id="cntGood">0</b><span class="res-count-note">그대로 둬도 됨</span></div>
@@ -715,6 +735,7 @@
           <div class="res-tools-actions">
             <button type="button" class="res-tool-btn is-primary" id="copyResultBtn" data-copy-result disabled>결과 텍스트 복사</button>
             <button type="button" class="res-tool-btn" id="saveCardBtn" data-save-card disabled>결과 카드 PNG 저장</button>
+            <button type="button" class="res-tool-btn" id="shareResultBtn" data-share-result disabled>결과 공유하기</button>
           </div>
           <p class="res-tools-status" id="resToolsStatus" role="status" aria-live="polite"></p>
           <a class="res-tool-btn is-primary res-next" id="resKmongNext" hidden
@@ -858,7 +879,7 @@
 (function () {
   "use strict";
   // GA4 속성 G-D2D4ZETDX8 — 이 무료 자가진단 페이지 전용 (다른 페이지·앱 번들에는 넣지 않는다)
-  var CHECK_VERSION = "v1.1-2026-12-19";
+  var CHECK_VERSION = "v1.2-2026-12-20";
   var KMONG_BASE = "https://kmong.com/gig/930340";
   var DEFAULT_UTM = { source: "web_landing", medium: "banner", campaign: "kmong_930340", content: "leadmagnet_5check" };
 
@@ -1264,7 +1285,7 @@
     try { absolute = new URL(href, location.href).href; } catch (err) { absolute = href; }
     var host = "";
     try { host = new URL(absolute).hostname; } catch (err) { host = ""; }
-    var isOutbound = isHttp && host && host !== location.hostname;
+    var isOutbound = (isHttp && host && host !== location.hostname) || a.hasAttribute("data-outbound");
     var ctaId = a.getAttribute("data-cta-id") || "";
     var placement = a.getAttribute("data-placement") || "";
     var ctaLabel = a.getAttribute("data-cta-label") || placement;
@@ -1325,7 +1346,8 @@
   else window.addEventListener("load", onScroll, { once: true });
 
   /* ── 전환 도구 : 결과 텍스트 복사 · 결과 카드 PNG 저장 ── */
-  var CONVERSION_VERSION = "v1.0.0-2026-12-19";
+  var CONVERSION_VERSION = "v1.1.0-2026-12-20";
+  var SHARE_URL = "https://netgamer.github.io/daangn-agency/check/?utm_source=web_landing&utm_medium=referral&utm_campaign=daangn_agency&utm_content=shared_result";
   var CARD_W = 1080, CARD_H = 1080;
   var PACKAGES = {
     standard: { key: "standard", name: "STANDARD", price: 19000, priceText: "19,000원", desc: "8항목 진단 + 정리 가이드 (문서 납품)" },
@@ -1342,6 +1364,9 @@
 
   var copyResultBtn = document.getElementById("copyResultBtn");
   var saveCardBtn = document.getElementById("saveCardBtn");
+  var shareResultBtn = document.getElementById("shareResultBtn");
+  var resQuick = document.getElementById("resQuick");
+  var shareFeedbackTimer = null;
   var resToolsStatus = document.getElementById("resToolsStatus");
   var copyFallback = document.getElementById("copyFallback");
   var copyFallbackText = document.getElementById("copyFallbackText");
@@ -1454,14 +1479,25 @@
     L.push("※ 광고비는 패키지에 포함되지 않으며, 문의 수나 매출은 약속하지 않습니다.");
     L.push("");
     L.push("WZD 무료 자가진단 5항목");
-    L.push("https://netgamer.github.io/daangn-agency/check/");
+    L.push(SHARE_URL);
     return L.join("\n");
   }
   function setToolsStatus(msg) { if (resToolsStatus) resToolsStatus.textContent = msg || ""; }
+  function buildShareText(snap, rec) {
+    var L = [];
+    L.push("[당근 비즈프로필 무료 자가진단 5항목 결과]");
+    L.push("좋음 " + snap.good + "/5 · 고침 " + snap.fix + " · 보류 " + snap.hold);
+    if (snap.fixSorted.length > 0) L.push("이번 주 먼저 고칠 항목: " + snap.fixSorted.map(function (i) { return i.name; }).join(" · "));
+    L.push("추천 패키지: " + rec.pkg.name + " · " + rec.pkg.priceText);
+    L.push("3분이면 끝나는 무료 자가진단 5항목 → " + SHARE_URL);
+    return L.join("\n");
+  }
   function refreshConversionTools(snap) {
     var ready = !!(snap && snap.resolved > 0);
     if (copyResultBtn) copyResultBtn.disabled = !ready;
     if (saveCardBtn) saveCardBtn.disabled = !ready;
+    if (shareResultBtn) shareResultBtn.disabled = !ready;
+    if (resQuick) resQuick.hidden = !(snap && snap.resolved === 5);
   }
   function legacyCopy(text) {
     var ta = document.createElement("textarea");
@@ -1523,6 +1559,69 @@
           copyFeedbackTimer = null;
         }, 2600);
       });
+    });
+  }
+
+  if (shareResultBtn) {
+    shareResultBtn.addEventListener("click", function () {
+      var snap = snapshot();
+      if (snap.resolved === 0) return;
+      var rec = recommendPackage(snap);
+      var text = buildShareText(snap, rec);
+      var baseParams = scoreParams(snap, rec);
+      baseParams.share_format = "plain_text";
+      baseParams.share_length = text.length;
+      baseParams.share_url = SHARE_URL;
+      function done(method, okFlag, result) {
+        var p = {};
+        for (var k in baseParams) if (Object.prototype.hasOwnProperty.call(baseParams, k)) p[k] = baseParams[k];
+        p.share_method = method;
+        p.share_success = !!okFlag;
+        p.share_result = result;
+        track("check_share", p);
+      }
+      function resetShareLabel() {
+        shareResultBtn.textContent = "결과 공유하기";
+        shareFeedbackTimer = null;
+      }
+      function copyShare() {
+        writeClipboard(text).then(function (res) {
+          if (shareFeedbackTimer) { clearTimeout(shareFeedbackTimer); shareFeedbackTimer = null; }
+          if (res.ok) {
+            done("clipboard", true, "copied");
+            shareResultBtn.textContent = "공유 문구 복사됨 ✓";
+            setToolsStatus("공유 문구를 복사했습니다. 친구·손님에게 붙여넣어 보내세요.");
+            if (copyFallback) copyFallback.hidden = true;
+          } else {
+            done("clipboard_fallback", false, "manual");
+            shareResultBtn.textContent = "결과 공유하기";
+            setToolsStatus("공유 문구를 바로 복사하지 못했습니다. 아래 텍스트를 펼쳤으니 전체를 선택해 복사해 주세요.");
+            if (copyFallbackText) copyFallbackText.value = text;
+            if (copyFallback) copyFallback.hidden = false;
+          }
+          shareFeedbackTimer = setTimeout(resetShareLabel, 2600);
+        });
+      }
+      if (typeof navigator.share === "function") {
+        var navShare;
+        try { navShare = navigator.share({ title: "당근 비즈프로필 무료 자가진단 결과", text: text }); } catch (e) { navShare = null; }
+        if (navShare && typeof navShare.then === "function") {
+          navShare.then(function () {
+            done("web_share", true, "shared");
+            setToolsStatus("공유 창으로 결과를 보냈습니다.");
+          }, function (err) {
+            if (err && err.name === "AbortError") {
+              done("web_share", false, "cancelled");
+              return;
+            }
+            copyShare();
+          });
+        } else {
+          copyShare();
+        }
+      } else {
+        copyShare();
+      }
     });
   }
 
