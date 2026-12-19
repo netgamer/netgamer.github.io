@@ -447,6 +447,32 @@
     .diag-grid{grid-template-columns:1fr}
     .brand{font-size:14px; letter-spacing:.04em}
   }
+  /* ── 모바일 고정 CTA 바 (760px 이하 전용) · 히어로 주 버튼 대비 강화 ── */
+  .m-cta{display:none}
+  @media (max-width:760px){
+    body{padding-bottom:calc(68px + env(safe-area-inset-bottom, 0px))}
+    .m-cta{
+      position:fixed; left:0; right:0; bottom:0; z-index:120; display:flex; align-items:stretch; gap:8px;
+      padding:8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+      background:rgba(12,12,12,.95); border-top:1px solid rgba(255,255,255,.16);
+      -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    }
+    .m-cta-sub{
+      flex:0 0 34%; display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:0 8px;
+      border:1px solid rgba(255,255,255,.46); color:#fff; font-size:13px; font-weight:700; letter-spacing:-.01em; white-space:nowrap;
+    }
+    .m-cta-main{
+      flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:0 10px;
+      background:#fff; color:#111; font-size:14px; font-weight:800; letter-spacing:-.02em; white-space:nowrap;
+    }
+    .m-cta-sub:active,.m-cta-main:active{opacity:.84}
+    .hero .hero-btn.is-primary{background:#fff; color:#111; border-color:#fff}
+    .hero .hero-btn.is-primary:hover,.hero .hero-btn.is-primary:focus-visible{opacity:.86}
+    .hero-eyebrow{font-size:12px; letter-spacing:.24em; text-indent:.24em}
+    .hero-sub{font-size:14px; letter-spacing:.06em; text-indent:.06em}
+    .hero{height:calc(100vh - 68px); height:calc(100svh - 68px); min-height:600px}
+    .hero-meta{bottom:20px}
+  }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .hero-img{animation:none; transform:none}
@@ -523,9 +549,9 @@
       <a href="#diagnosis">8항목 진단</a>
       <a href="#packages">패키지</a>
       <a href="#faq">FAQ</a>
-      <a href="./check/?utm_source=daangn_landing&amp;utm_medium=referral&amp;utm_campaign=daangn&amp;utm_content=nav_check" data-check-link data-content="nav_check" data-cta-id="nav_check" data-placement="nav">무료 자가진단</a>
+      <a href="./check/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=daangn_agency&amp;utm_content=nav_check" data-check-link data-content="nav_check" data-cta-id="nav_check" data-placement="nav" data-cta-label="상단 헤더 · 무료 자가진단">무료 자가진단</a>
     </nav>
-    <a class="header-cta" href="https://kmong.com/gig/930340?utm_source=daangn_landing&amp;utm_medium=banner&amp;utm_campaign=daangn" target="_blank" rel="noopener" data-kmong data-cta-id="nav_cta" data-placement="nav">크몽에서 보기</a>
+    <a class="header-cta" href="https://kmong.com/gig/930340?utm_source=web_landing&amp;utm_medium=banner&amp;utm_campaign=kmong_930340" target="_blank" rel="noopener" data-kmong data-cta-id="nav_cta" data-placement="nav" data-content="landing_nav" data-cta-label="상단 헤더 · 크몽 #930340">크몽에서 보기</a>
   </div>
 </header>
 
@@ -543,8 +569,8 @@
       <h1 class="hero-title" id="heroTitle">당근 비즈프로필<br class="only-m" /> 운영 대행</h1>
       <p class="hero-sub">프로필·쿠폰·소식·간편광고를 한 달 단위로 정리합니다</p>
       <div class="hero-actions">
-        <a class="hero-btn is-primary" href="https://kmong.com/gig/930340?utm_source=daangn_landing&amp;utm_medium=banner&amp;utm_campaign=daangn" target="_blank" rel="noopener" data-kmong data-cta-id="hero_primary" data-placement="hero">크몽에서 서비스 보기</a>
-        <a class="hero-btn" href="./check/?utm_source=daangn_landing&amp;utm_medium=referral&amp;utm_campaign=daangn&amp;utm_content=hero_check" data-check-link data-content="hero_check" data-cta-id="hero_check" data-placement="hero">무료 자가진단</a>
+        <a class="hero-btn is-primary" href="https://kmong.com/gig/930340?utm_source=web_landing&amp;utm_medium=banner&amp;utm_campaign=kmong_930340" target="_blank" rel="noopener" data-kmong data-cta-id="hero_primary" data-placement="hero" data-content="landing_hero" data-cta-label="히어로 · 크몽 #930340">크몽에서 서비스 보기</a>
+        <a class="hero-btn" href="./check/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=daangn_agency&amp;utm_content=hero_check" data-check-link data-content="hero_check" data-cta-id="hero_check" data-placement="hero" data-cta-label="히어로 · 무료 자가진단">무료 자가진단</a>
         <a class="hero-btn" href="#packages">패키지 3종 비교</a>
       </div>
     </div>
@@ -717,7 +743,7 @@
       </dl>
       <div class="diag-check">
         <p>8항목 중 <b>5항목</b>은 무료 자가진단으로 먼저 확인하실 수 있습니다. 사진, 소개글, 메뉴와 가격, 소식, 쿠폰을 3분 안에 점검하고 고칠 항목을 짚어 드립니다.</p>
-        <a href="./check/?utm_source=daangn_landing&amp;utm_medium=referral&amp;utm_campaign=daangn&amp;utm_content=diagnosis_check" data-check-link data-content="diagnosis_check" data-cta-id="diagnosis_check" data-placement="diagnosis">무료 자가진단 시작하기</a>
+        <a href="./check/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=daangn_agency&amp;utm_content=diagnosis_check" data-check-link data-content="diagnosis_check" data-cta-id="diagnosis_check" data-placement="diagnosis" data-cta-label="8항목 진단 안내 · 무료 자가진단">무료 자가진단 시작하기</a>
       </div>
     </div>
   </section>
@@ -746,7 +772,7 @@
           </ul>
           <div class="pkg-actions">
             <button class="pkg-select" type="button" data-package="standard" aria-pressed="false">STANDARD 선택</button>
-            <a class="pkg-cta" href="https://kmong.com/gig/930340?utm_source=daangn_landing&amp;utm_medium=banner&amp;utm_campaign=daangn" target="_blank" rel="noopener" data-kmong data-package-link="standard" data-cta-id="pkg_cta_standard" data-placement="package_standard">크몽에서 STANDARD 보기</a>
+            <a class="pkg-cta" href="https://kmong.com/gig/930340?utm_source=web_landing&amp;utm_medium=banner&amp;utm_campaign=kmong_930340" target="_blank" rel="noopener" data-kmong data-package-link="standard" data-cta-id="pkg_cta_standard" data-placement="package_standard" data-content="landing_pkg_standard" data-cta-label="패키지 STANDARD · 크몽 #930340">크몽에서 STANDARD 보기</a>
           </div>
         </article>
 
@@ -765,7 +791,7 @@
           </ul>
           <div class="pkg-actions">
             <button class="pkg-select" type="button" data-package="deluxe" aria-pressed="true">DELUXE 선택</button>
-            <a class="pkg-cta" href="https://kmong.com/gig/930340?utm_source=daangn_landing&amp;utm_medium=banner&amp;utm_campaign=daangn" target="_blank" rel="noopener" data-kmong data-package-link="deluxe" data-cta-id="pkg_cta_deluxe" data-placement="package_deluxe">크몽에서 DELUXE 보기</a>
+            <a class="pkg-cta" href="https://kmong.com/gig/930340?utm_source=web_landing&amp;utm_medium=banner&amp;utm_campaign=kmong_930340" target="_blank" rel="noopener" data-kmong data-package-link="deluxe" data-cta-id="pkg_cta_deluxe" data-placement="package_deluxe" data-content="landing_pkg_deluxe" data-cta-label="패키지 DELUXE · 크몽 #930340">크몽에서 DELUXE 보기</a>
           </div>
         </article>
 
@@ -783,14 +809,14 @@
           </ul>
           <div class="pkg-actions">
             <button class="pkg-select" type="button" data-package="premium" aria-pressed="false">PREMIUM 선택</button>
-            <a class="pkg-cta" href="https://kmong.com/gig/930340?utm_source=daangn_landing&amp;utm_medium=banner&amp;utm_campaign=daangn" target="_blank" rel="noopener" data-kmong data-package-link="premium" data-cta-id="pkg_cta_premium" data-placement="package_premium">크몽에서 PREMIUM 보기</a>
+            <a class="pkg-cta" href="https://kmong.com/gig/930340?utm_source=web_landing&amp;utm_medium=banner&amp;utm_campaign=kmong_930340" target="_blank" rel="noopener" data-kmong data-package-link="premium" data-cta-id="pkg_cta_premium" data-placement="package_premium" data-content="landing_pkg_premium" data-cta-label="패키지 PREMIUM · 크몽 #930340">크몽에서 PREMIUM 보기</a>
           </div>
         </article>
       </div>
 
       <div class="pkg-summary" id="pkgSummary">
         <span class="txt" aria-live="polite">지금 선택한 패키지: <b id="pkgSummaryName">DELUXE</b> · <b id="pkgSummaryPrice">149,000원</b></span>
-        <a class="btn" id="pkgSummaryCta" href="https://kmong.com/gig/930340?utm_source=daangn_landing&amp;utm_medium=banner&amp;utm_campaign=daangn" target="_blank" rel="noopener" data-kmong data-cta-id="summary_cta" data-placement="package_summary">선택한 패키지로 크몽에서 보기</a>
+        <a class="btn" id="pkgSummaryCta" href="https://kmong.com/gig/930340?utm_source=web_landing&amp;utm_medium=banner&amp;utm_campaign=kmong_930340" target="_blank" rel="noopener" data-kmong data-cta-id="summary_cta" data-placement="package_summary" data-content="landing_summary" data-cta-label="패키지 요약 · 크몽 #930340">선택한 패키지로 크몽에서 보기</a>
       </div>
 
       <ul class="notes">
@@ -983,8 +1009,8 @@
       <h2 class="final-title" id="finalTitle">동네 사람이 “가 볼까?” 하고<br />멈추는 프로필, 오늘 시작해 보세요</h2>
       <p class="final-desc">크몽 #930340에서 패키지와 실제 가격을 확인하고, 궁금한 점은 크몽 메시지로 남겨 주세요. 모든 상담과 주문은 크몽 메시지로 진행합니다.</p>
       <div class="final-actions">
-        <a class="final-btn" href="https://kmong.com/gig/930340?utm_source=daangn_landing&amp;utm_medium=banner&amp;utm_campaign=daangn" target="_blank" rel="noopener" data-kmong data-cta-id="final_cta" data-placement="final">크몽에서 서비스 보기</a>
-        <a class="final-link" href="./check/?utm_source=daangn_landing&amp;utm_medium=referral&amp;utm_campaign=daangn&amp;utm_content=final_check" data-check-link data-content="final_check" data-cta-id="final_check" data-placement="final">무료 자가진단 5항목</a>
+        <a class="final-btn" href="https://kmong.com/gig/930340?utm_source=web_landing&amp;utm_medium=banner&amp;utm_campaign=kmong_930340" target="_blank" rel="noopener" data-kmong data-cta-id="final_cta" data-placement="final" data-content="landing_final" data-cta-label="최종 CTA · 크몽 #930340">크몽에서 서비스 보기</a>
+        <a class="final-link" href="./check/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=daangn_agency&amp;utm_content=final_check" data-check-link data-content="final_check" data-cta-id="final_check" data-placement="final" data-cta-label="최종 CTA · 무료 자가진단">무료 자가진단 5항목</a>
         <a class="final-link" href="#packages">패키지 3종 비교</a>
       </div>
       <p class="final-note">19,000원부터 · 광고비 별도 · 크몽 결제 시 수수료 4.5%(VAT 포함) 추가</p>
@@ -1005,16 +1031,16 @@
     <nav class="footer-col" aria-labelledby="f-games">
       <h3 id="f-games">게임</h3>
       <ul>
-        <li><a href="https://netgamer.github.io/dragon-survivor/?utm_source=daangn_landing&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor&amp;utm_content=footer" target="_blank" rel="noopener" data-cta-id="footer_wzd_dragon" data-placement="footer">드래곤 서바이버</a></li>
-        <li><a href="https://netgamer.github.io/dragon-survivor/landing/?utm_source=daangn_landing&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor&amp;utm_content=footer" target="_blank" rel="noopener" data-cta-id="footer_wzd_dragon_landing" data-placement="footer">드래곤 서바이버 설치 안내</a></li>
-        <li><a href="https://netgamer.github.io/egg-gacha/?utm_source=daangn_landing&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor&amp;utm_content=footer" target="_blank" rel="noopener" data-cta-id="footer_wzd_egg" data-placement="footer">신비한 알 뽑기</a></li>
+        <li><a href="https://netgamer.github.io/dragon-survivor/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor&amp;utm_content=footer" target="_blank" rel="noopener" data-cta-id="footer_wzd_dragon" data-placement="footer">드래곤 서바이버</a></li>
+        <li><a href="https://netgamer.github.io/dragon-survivor/landing/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor&amp;utm_content=footer" target="_blank" rel="noopener" data-cta-id="footer_wzd_dragon_landing" data-placement="footer">드래곤 서바이버 설치 안내</a></li>
+        <li><a href="https://netgamer.github.io/egg-gacha/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor&amp;utm_content=footer" target="_blank" rel="noopener" data-cta-id="footer_wzd_egg" data-placement="footer">신비한 알 뽑기</a></li>
       </ul>
     </nav>
 
     <nav class="footer-col" aria-labelledby="f-apps">
       <h3 id="f-apps">앱</h3>
       <ul>
-        <li><a href="https://netgamer.github.io/live-sub/landing/?utm_source=daangn_landing&amp;utm_medium=referral&amp;utm_campaign=livesub&amp;utm_content=footer" target="_blank" rel="noopener" data-cta-id="footer_wzd_livesub" data-placement="footer">LiveSub</a></li>
+        <li><a href="https://netgamer.github.io/live-sub/landing/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=livesub&amp;utm_content=footer" target="_blank" rel="noopener" data-cta-id="footer_wzd_livesub" data-placement="footer">LiveSub</a></li>
         <li><span class="f-private">자산싱크<em>비공개</em></span></li>
       </ul>
     </nav>
@@ -1022,27 +1048,27 @@
     <nav class="footer-col" aria-labelledby="f-hub">
       <h3 id="f-hub">WZD</h3>
       <ul>
-        <li><a class="f-hub" href="https://netgamer.github.io/wzd-hub/?utm_source=daangn_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_hub" target="_blank" rel="noopener" data-cta-id="hub_link" data-placement="footer">WZD 통합 허브</a></li>
-        <li><a href="https://netgamer.github.io/wzd-music/?utm_source=daangn_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=footer" target="_blank" rel="noopener" data-cta-id="footer_wzd_music" data-placement="footer">WZD 음원 · Pick</a></li>
-        <li><a href="https://netgamer.github.io/ai-youtube-blog/?utm_source=daangn_landing&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=footer" target="_blank" rel="noopener" data-cta-id="footer_wzd_blog" data-placement="footer">AI 유튜브 제작기</a></li>
-        <li><a href="https://netgamer.github.io/dragon-survivor-blog/?utm_source=daangn_landing&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor&amp;utm_content=footer" target="_blank" rel="noopener" data-cta-id="footer_wzd_journal" data-placement="footer">드래곤 서바이버 제작 일지</a></li>
+        <li><a class="f-hub" href="https://netgamer.github.io/wzd-hub/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_hub" target="_blank" rel="noopener" data-cta-id="hub_link" data-placement="footer">WZD 통합 허브</a></li>
+        <li><a href="https://netgamer.github.io/wzd-music/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=footer" target="_blank" rel="noopener" data-cta-id="footer_wzd_music" data-placement="footer">WZD 음원 · Pick</a></li>
+        <li><a href="https://netgamer.github.io/ai-youtube-blog/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=footer" target="_blank" rel="noopener" data-cta-id="footer_wzd_blog" data-placement="footer">AI 유튜브 제작기</a></li>
+        <li><a href="https://netgamer.github.io/dragon-survivor-blog/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor&amp;utm_content=footer" target="_blank" rel="noopener" data-cta-id="footer_wzd_journal" data-placement="footer">드래곤 서바이버 제작 일지</a></li>
       </ul>
     </nav>
 
     <nav class="footer-col" aria-labelledby="f-channels">
       <h3 id="f-channels">채널</h3>
       <ul>
-        <li><a href="https://www.youtube.com/@wzd_pick?utm_source=daangn_landing&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=footer" target="_blank" rel="noopener" data-cta-id="footer_wzd_youtube" data-placement="footer">WZD Pick 유튜브</a></li>
-        <li><a href="https://blog.naver.com/wzdmaster?utm_source=daangn_landing&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=footer" target="_blank" rel="noopener" data-cta-id="footer_wzd_naverblog" data-placement="footer">네이버 블로그</a></li>
-        <li><a href="https://www.threads.com/@junho1?utm_source=daangn_landing&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=footer" target="_blank" rel="noopener" data-cta-id="footer_wzd_threads" data-placement="footer">Threads</a></li>
+        <li><a href="https://www.youtube.com/@wzd_pick?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=footer" target="_blank" rel="noopener" data-cta-id="footer_wzd_youtube" data-placement="footer">WZD Pick 유튜브</a></li>
+        <li><a href="https://blog.naver.com/wzdmaster?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=footer" target="_blank" rel="noopener" data-cta-id="footer_wzd_naverblog" data-placement="footer">네이버 블로그</a></li>
+        <li><a href="https://www.threads.com/@junho1?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=footer" target="_blank" rel="noopener" data-cta-id="footer_wzd_threads" data-placement="footer">Threads</a></li>
       </ul>
     </nav>
 
     <nav class="footer-col" aria-labelledby="f-service">
       <h3 id="f-service">서비스</h3>
       <ul>
-        <li><a href="https://kmong.com/gig/930340?utm_source=daangn_landing&amp;utm_medium=banner&amp;utm_campaign=daangn" target="_blank" rel="noopener" data-kmong data-cta-id="footer_cta" data-placement="footer">크몽 #930340</a></li>
-        <li><a href="./check/?utm_source=daangn_landing&amp;utm_medium=referral&amp;utm_campaign=daangn&amp;utm_content=footer_check" data-check-link data-content="footer_check" data-cta-id="footer_check" data-placement="footer">무료 자가진단 5항목</a></li>
+        <li><a href="https://kmong.com/gig/930340?utm_source=web_landing&amp;utm_medium=banner&amp;utm_campaign=kmong_930340" target="_blank" rel="noopener" data-kmong data-cta-id="footer_cta" data-placement="footer" data-content="landing_footer" data-cta-label="푸터 · 크몽 #930340">크몽 #930340</a></li>
+        <li><a href="./check/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=daangn_agency&amp;utm_content=footer_check" data-check-link data-content="footer_check" data-cta-id="footer_check" data-placement="footer" data-cta-label="푸터 · 무료 자가진단">무료 자가진단 5항목</a></li>
         <li><a href="#packages">패키지 3종</a></li>
         <li><a href="#faq">자주 묻는 질문</a></li>
       </ul>
@@ -1057,23 +1083,31 @@
   </div>
 </footer>
 
+<!-- ── 모바일 고정 CTA (760px 이하 전용) ─────────────────── -->
+<nav class="m-cta" id="mobileCta" aria-label="크몽 #930340 문의 바로가기">
+  <a class="m-cta-sub" id="mCtaSub" href="./check/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=daangn_agency&amp;utm_content=mobile_bar" data-check-link data-content="mobile_bar" data-cta-id="m_cta_check" data-placement="mobile_bar" data-cta-label="모바일 고정 바 · 무료 자가진단">무료 자가진단</a>
+  <a class="m-cta-main" id="mCtaMain" href="https://kmong.com/gig/930340?utm_source=web_landing&amp;utm_medium=banner&amp;utm_campaign=kmong_930340&amp;utm_content=landing_mobile_bar" target="_blank" rel="noopener" data-kmong data-content="landing_mobile_bar" data-cta-id="m_cta_kmong" data-placement="mobile_bar" data-cta-label="모바일 고정 바 · 크몽 문의">크몽 #930340 문의하기</a>
+</nav>
+
 <script>
 (function () {
   "use strict";
   // GA4 속성 G-D2D4ZETDX8 — 이 랜딩 페이지 전용 (다른 페이지·앱 번들에는 넣지 않는다)
-  var LANDING_VERSION = "v2.1-2026-12-19";
+  var LANDING_VERSION = "v2.2-2026-12-19";
   var KMONG_BASE = "https://kmong.com/gig/930340";
-  var DEFAULT_UTM = { source: "daangn_landing", medium: "banner", campaign: "daangn" };
+  var DEFAULT_UTM = { source: "web_landing", medium: "banner", campaign: "kmong_930340" };
 
   // 유입 UTM: URL의 utm_* 를 우선 반영하고, 없으면 이 랜딩의 기본값(daangn_landing/banner/daangn)을 쓴다.
   // (고정 하드코딩 금지 — 허브·블로그 등 다른 채널의 UTM을 덮어쓰지 않는다)
   var q = null;
   try { q = new URLSearchParams(location.search); } catch (e) { q = null; }
-  function pick(name, fallback) {
-    if (!q) return fallback;
+  function rawParam(name) {
+    if (!q) return "";
     var v = q.get(name);
-    if (v === null) return fallback;
-    v = String(v).trim();
+    return v === null ? "" : String(v).trim();
+  }
+  function pick(name, fallback) {
+    var v = rawParam(name);
     return v ? v : fallback;
   }
   var UTM = {
@@ -1083,27 +1117,32 @@
     content: pick("utm_content", "")
   };
 
-  function buildKmongUrl() {
+  function buildKmongUrl(a) {
+    var source = rawParam("utm_source") || DEFAULT_UTM.source;
+    var medium = rawParam("utm_medium") || DEFAULT_UTM.medium;
+    var campaign = rawParam("utm_campaign") || DEFAULT_UTM.campaign;
+    var content = rawParam("utm_content") || (a ? a.getAttribute("data-content") : "") || UTM.content;
     var url = KMONG_BASE
-      + "?utm_source=" + encodeURIComponent(UTM.source)
-      + "&utm_medium=" + encodeURIComponent(UTM.medium)
-      + "&utm_campaign=" + encodeURIComponent(UTM.campaign);
-    if (UTM.content) url += "&utm_content=" + encodeURIComponent(UTM.content);
+      + "?utm_source=" + encodeURIComponent(source)
+      + "&utm_medium=" + encodeURIComponent(medium)
+      + "&utm_campaign=" + encodeURIComponent(campaign);
+    if (content) url += "&utm_content=" + encodeURIComponent(content);
     return url;
   }
 
-  // 모든 크몽 CTA 링크에 동적으로 UTM을 반영한다(정적 HTML에도 기본 UTM이 들어가 있음).
+  // 모든 크몽 CTA 링크에 동적으로 UTM을 반영한다(자리별 utm_content = data-content).
   var kmongLinks = [].slice.call(document.querySelectorAll("a[data-kmong]"));
-  var kmongUrl = buildKmongUrl();
-  kmongLinks.forEach(function (a) { a.setAttribute("href", kmongUrl); });
+  var kmongUrl = buildKmongUrl(null);
+  kmongLinks.forEach(function (a) { a.setAttribute("href", buildKmongUrl(a)); });
 
-  // 무료 자가진단(check/) CTA: utm_source·utm_campaign은 유입값 우선, utm_medium=referral 고정, utm_content는 자리별 값
+  // 무료 자가진단(check/) CTA: utm_source는 유입값 우선, utm_medium=referral 고정, utm_campaign은 유입값 우선 후 daangn_agency, utm_content는 자리별 값
   var checkLinks = [].slice.call(document.querySelectorAll("a[data-check-link]"));
   checkLinks.forEach(function (a) {
     var content = a.getAttribute("data-content") || "";
+    var checkCampaign = rawParam("utm_campaign") || "daangn_agency";
     var url = "./check/?utm_source=" + encodeURIComponent(UTM.source)
       + "&utm_medium=referral"
-      + "&utm_campaign=" + encodeURIComponent(UTM.campaign)
+      + "&utm_campaign=" + encodeURIComponent(checkCampaign)
       + (content ? "&utm_content=" + encodeURIComponent(content) : "");
     a.setAttribute("href", url);
   });
@@ -1205,37 +1244,33 @@
       var isHttp = /^https?:/i.test(href);
       var isOutbound = isHttp && a.hostname && a.hostname !== location.hostname;
       var isKmong = a.hasAttribute("data-kmong");
+      var isCheckLink = a.hasAttribute("data-check-link");
       var ctaId = a.getAttribute("data-cta-id") || "";
       var placement = a.getAttribute("data-placement") || "";
-      if (isKmong) {
-        track("cta_click", {
-          cta_id: ctaId,
-          placement: placement,
-          cta_text: cleanText(a),
-          destination_url: href,
-          package_selected: selectedPackage,
-          package_selected_price: PKG[selectedPackage].price
-        });
+      var ctaLabel = a.getAttribute("data-cta-label") || placement;
+      var ctaType = isKmong ? "kmong" : (isCheckLink ? "check" : (isOutbound ? "outbound" : "anchor"));
+      var absolute = href;
+      try { absolute = new URL(href, location.href).href; } catch (err) { absolute = href; }
+      var shared = {
+        cta_id: ctaId,
+        placement: placement,
+        cta_label: ctaLabel,
+        cta_type: ctaType,
+        link_url: absolute,
+        link_domain: a.hostname || location.hostname,
+        destination_url: absolute,
+        package_selected: selectedPackage,
+        package_selected_name: PKG[selectedPackage].name,
+        package_selected_price: PKG[selectedPackage].price
+      };
+      if (ctaId) {
+        track("cta_click", Object.assign({ cta_text: cleanText(a) }, shared));
       }
-      if (a.hasAttribute("data-check-link")) {
-        track("cta_click", {
-          cta_id: ctaId,
-          placement: placement,
-          cta_text: cleanText(a),
-          destination_url: a.href,
-          package_selected: selectedPackage
-        });
+      if (isKmong) {
+        track("kmong_click", Object.assign({ cta_text: cleanText(a) }, shared));
       }
       if (isOutbound) {
-        track("outbound_click", {
-          link_url: href,
-          link_domain: a.hostname,
-          link_text: cleanText(a),
-          outbound: true,
-          cta_id: ctaId,
-          placement: placement,
-          package_selected: selectedPackage
-        });
+        track("outbound_click", Object.assign({ link_text: cleanText(a), outbound: true }, shared));
       }
       return;
     }

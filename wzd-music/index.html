@@ -314,9 +314,13 @@
     .site-nav a{font-size:12.5px}
     .site-nav a::after{bottom:14px}
     .header-cta{height:32px; padding:0 10px; font-size:11.5px}
-    .hero-inner{justify-content:flex-start; padding-top:clamp(112px, 21vh, 190px); padding-bottom:84px}
+    .hero-inner{justify-content:flex-start; padding-top:clamp(92px, 15vh, 132px); padding-bottom:84px}
     .hero-scroll{display:none}
-    .hero-sub{letter-spacing:.3em; text-indent:.3em}
+    .hero-sub{font-size:12.5px; letter-spacing:.22em; text-indent:.22em}
+    .hero-dday{font-size:13px}
+    .hero-actions{margin-top:24px}
+    .hero-btn{min-width:150px; height:52px; font-size:14.5px}
+    .hero-btn.is-primary{background:#fff; color:#111; border-color:#fff}
     .fact-row{grid-template-columns:minmax(78px, .5fr) minmax(0, 1fr); gap:4px 16px}
     .fact-n{grid-column:2}
     .log li{grid-template-columns:1fr; gap:4px}
@@ -326,10 +330,10 @@
   }
   @media (max-width:560px){
     .header-in{column-gap:6px}
-    .brand{font-size:12px; letter-spacing:.06em}
-    .site-nav{gap:7px}
-    .site-nav a{font-size:11px; letter-spacing:-.02em}
-    .header-cta{font-size:10.5px; padding:0 7px; height:28px; letter-spacing:-.01em}
+    .brand{font-size:14px; letter-spacing:.1em}
+    .site-nav{gap:8px}
+    .site-nav a{font-size:12px; letter-spacing:-.02em}
+    .header-cta{font-size:11px; padding:0 7px; height:30px; letter-spacing:-.01em}
     .sec-lead{font-size:13.5px}
     .feed-title{font-size:14px}
     .short-title{font-size:13px}
@@ -343,10 +347,10 @@
     .footer-logo{font-size:20px}
   }
   @media (max-width:370px){
-    .brand{font-size:11px; letter-spacing:.03em}
-    .site-nav{gap:5px}
-    .site-nav a{font-size:10px}
-    .header-cta{font-size:10px; padding:0 5px}
+    .brand{font-size:13px; letter-spacing:.04em}
+    .site-nav{gap:6px}
+    .site-nav a{font-size:11px}
+    .header-cta{font-size:10.5px; padding:0 5px}
   }
   @media (max-width:768px){
     .hero-img{transform:scale(1.03); animation-name:heroZoomMobile}
@@ -425,12 +429,12 @@
       <a href="#release">발매 정보</a>
       <a href="#wzdpick">WZD Pick</a>
       <a href="#record">기록</a>
-      <a href="https://netgamer.github.io/wzd-hub/?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzd_hub&amp;utm_content=nav_hub" target="_blank" rel="noopener"
+      <a href="https://netgamer.github.io/wzd-hub/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_hub&amp;utm_content=nav_hub" target="_blank" rel="noopener"
          data-outbound data-base="https://netgamer.github.io/wzd-hub/" data-campaign="wzd_hub" data-content="nav_hub"
          data-cta-id="nav_hub" data-placement="nav" data-cta-type="wzd_hub">허브</a>
     </nav>
-    <a class="header-cta" href="https://www.youtube.com/@wzd_pick?sub_confirmation=1&amp;utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=nav_subscribe" target="_blank" rel="noopener"
-       data-outbound data-base="https://www.youtube.com/@wzd_pick?sub_confirmation=1" data-campaign="wzdpick" data-content="nav_subscribe"
+    <a class="header-cta" href="https://www.youtube.com/@wzd_pick?sub_confirmation=1&amp;utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=nav_subscribe" target="_blank" rel="noopener"
+       data-outbound data-base="https://www.youtube.com/@wzd_pick?sub_confirmation=1" data-campaign="wzd_music" data-content="nav_subscribe"
        data-cta-id="nav_subscribe" data-placement="nav" data-cta-type="youtube_subscribe">WZD Pick 구독</a>
   </div>
 </header>
@@ -449,8 +453,8 @@
       <p class="hero-sub">2026.12.29 RELEASE · WZDMASTER</p>
       <p class="hero-dday">발매까지 <span class="dday" data-dday>D-10</span></p>
       <div class="hero-actions">
-        <a class="hero-btn is-primary" href="https://www.youtube.com/@wzd_pick?sub_confirmation=1&amp;utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=hero_subscribe" target="_blank" rel="noopener"
-           data-outbound data-base="https://www.youtube.com/@wzd_pick?sub_confirmation=1" data-campaign="wzdpick" data-content="hero_subscribe"
+        <a class="hero-btn is-primary" href="https://www.youtube.com/@wzd_pick?sub_confirmation=1&amp;utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=hero_subscribe" target="_blank" rel="noopener"
+           data-outbound data-base="https://www.youtube.com/@wzd_pick?sub_confirmation=1" data-campaign="wzd_music" data-content="hero_subscribe"
            data-cta-id="hero_subscribe" data-placement="hero" data-cta-type="youtube_subscribe">WZD Pick 구독</a>
         <a class="hero-btn" href="#release">발매 정보 보기</a>
       </div>
@@ -537,57 +541,57 @@
           <h2 class="sec-title" id="pick-title">WZD PICK</h2>
           <p class="sec-lead">사기 전에, 숫자로 확인합니다. 보조배터리·충전기·생활가전·전자기기의 스펙과 유지비를 직접 계산해 비교하고, 계산에 쓴 근거와 가정은 설명란에 남깁니다.</p>
         </div>
-        <a class="line-link" href="https://www.youtube.com/@wzd_pick/videos?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=channel_videos" target="_blank" rel="noopener"
-           data-outbound data-base="https://www.youtube.com/@wzd_pick/videos" data-campaign="wzdpick" data-content="channel_videos"
+        <a class="line-link" href="https://www.youtube.com/@wzd_pick/videos?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=channel_videos" target="_blank" rel="noopener"
+           data-outbound data-base="https://www.youtube.com/@wzd_pick/videos" data-campaign="wzd_music" data-content="channel_videos"
            data-cta-id="channel_videos" data-placement="wzdpick_videos" data-cta-type="youtube_channel">영상 전체 보기 <span aria-hidden="true">↗</span></a>
       </div>
 
       <div class="video-feed">
         <article class="video-card">
-          <a class="video-thumb" href="https://www.youtube.com/watch?v=vrMt4XSgSI0&amp;utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=video_kimchi_fridge" target="_blank" rel="noopener"
-             data-outbound data-base="https://www.youtube.com/watch?v=vrMt4XSgSI0" data-campaign="wzdpick" data-content="video_kimchi_fridge"
+          <a class="video-thumb" href="https://www.youtube.com/watch?v=vrMt4XSgSI0&amp;utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=video_kimchi_fridge" target="_blank" rel="noopener"
+             data-outbound data-base="https://www.youtube.com/watch?v=vrMt4XSgSI0" data-campaign="wzd_music" data-content="video_kimchi_fridge"
              data-cta-id="video_kimchi_fridge" data-placement="videos" data-cta-type="youtube_video" aria-label="리콜 6년째인데 또 불났다… 부모님 댁 김치냉장고, 지금 확인하세요 — YouTube에서 보기">
             <img src="assets/yt-kimchi-fridge.webp" width="800" height="450" alt="WZD Pick 썸네일 — 이 모양이면 지금 확인!" loading="lazy" decoding="async" />
           </a>
           <p class="feed-cat">YOUTUBE · 2026.12.10</p>
-          <h3 class="feed-title"><a href="https://www.youtube.com/watch?v=vrMt4XSgSI0&amp;utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=video_kimchi_fridge" target="_blank" rel="noopener"
-             data-outbound data-base="https://www.youtube.com/watch?v=vrMt4XSgSI0" data-campaign="wzdpick" data-content="video_kimchi_fridge"
+          <h3 class="feed-title"><a href="https://www.youtube.com/watch?v=vrMt4XSgSI0&amp;utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=video_kimchi_fridge" target="_blank" rel="noopener"
+             data-outbound data-base="https://www.youtube.com/watch?v=vrMt4XSgSI0" data-campaign="wzd_music" data-content="video_kimchi_fridge"
              data-cta-id="video_kimchi_fridge" data-placement="videos" data-cta-type="youtube_video">리콜 6년째인데 또 불났다… 부모님 댁 김치냉장고, 지금 확인하세요</a></h3>
         </article>
 
         <article class="video-card">
-          <a class="video-thumb" href="https://www.youtube.com/watch?v=h337RfVDyrA&amp;utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=video_boiler_gas" target="_blank" rel="noopener"
-             data-outbound data-base="https://www.youtube.com/watch?v=h337RfVDyrA" data-campaign="wzdpick" data-content="video_boiler_gas"
+          <a class="video-thumb" href="https://www.youtube.com/watch?v=h337RfVDyrA&amp;utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=video_boiler_gas" target="_blank" rel="noopener"
+             data-outbound data-base="https://www.youtube.com/watch?v=h337RfVDyrA" data-campaign="wzd_music" data-content="video_boiler_gas"
              data-cta-id="video_boiler_gas" data-placement="videos" data-cta-type="youtube_video" aria-label="보일러 불, 가스가 아니었다… 790건 중 가스는 단 14건 — YouTube에서 보기">
             <img src="assets/yt-boiler.webp" width="800" height="450" alt="WZD Pick 썸네일 — 보일러 불, 가스 아님!" loading="lazy" decoding="async" />
           </a>
           <p class="feed-cat">YOUTUBE · 2026.12.17</p>
-          <h3 class="feed-title"><a href="https://www.youtube.com/watch?v=h337RfVDyrA&amp;utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=video_boiler_gas" target="_blank" rel="noopener"
-             data-outbound data-base="https://www.youtube.com/watch?v=h337RfVDyrA" data-campaign="wzdpick" data-content="video_boiler_gas"
+          <h3 class="feed-title"><a href="https://www.youtube.com/watch?v=h337RfVDyrA&amp;utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=video_boiler_gas" target="_blank" rel="noopener"
+             data-outbound data-base="https://www.youtube.com/watch?v=h337RfVDyrA" data-campaign="wzd_music" data-content="video_boiler_gas"
              data-cta-id="video_boiler_gas" data-placement="videos" data-cta-type="youtube_video">보일러 불, 가스가 아니었다… 790건 중 가스는 단 14건</a></h3>
         </article>
 
         <article class="video-card">
-          <a class="video-thumb" href="https://www.youtube.com/watch?v=uaGBNoioLEw&amp;utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=video_heater_cost" target="_blank" rel="noopener"
-             data-outbound data-base="https://www.youtube.com/watch?v=uaGBNoioLEw" data-campaign="wzdpick" data-content="video_heater_cost"
+          <a class="video-thumb" href="https://www.youtube.com/watch?v=uaGBNoioLEw&amp;utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=video_heater_cost" target="_blank" rel="noopener"
+             data-outbound data-base="https://www.youtube.com/watch?v=uaGBNoioLEw" data-campaign="wzd_music" data-content="video_heater_cost"
              data-cta-id="video_heater_cost" data-placement="videos" data-cta-type="youtube_video" aria-label="같은 히터인데 전기요금 2.4배? 전기히터 1시간 진짜 요금 — YouTube에서 보기">
             <img src="assets/yt-heater.webp" width="800" height="450" alt="WZD Pick 썸네일 — 같은 히터인데 전기요금 2.4배?!" loading="lazy" decoding="async" />
           </a>
           <p class="feed-cat">YOUTUBE · 조회 329회 · 12-18 확인</p>
-          <h3 class="feed-title"><a href="https://www.youtube.com/watch?v=uaGBNoioLEw&amp;utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=video_heater_cost" target="_blank" rel="noopener"
-             data-outbound data-base="https://www.youtube.com/watch?v=uaGBNoioLEw" data-campaign="wzdpick" data-content="video_heater_cost"
+          <h3 class="feed-title"><a href="https://www.youtube.com/watch?v=uaGBNoioLEw&amp;utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=video_heater_cost" target="_blank" rel="noopener"
+             data-outbound data-base="https://www.youtube.com/watch?v=uaGBNoioLEw" data-campaign="wzd_music" data-content="video_heater_cost"
              data-cta-id="video_heater_cost" data-placement="videos" data-cta-type="youtube_video">같은 히터인데 전기요금 2.4배? 전기히터 1시간 진짜 요금 (누진제·히트펌프·전기요 비교)</a></h3>
         </article>
 
         <article class="video-card">
-          <a class="video-thumb" href="https://www.youtube.com/watch?v=cMEHkrUnRVY&amp;utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=video_plane_powerbank" target="_blank" rel="noopener"
-             data-outbound data-base="https://www.youtube.com/watch?v=cMEHkrUnRVY" data-campaign="wzdpick" data-content="video_plane_powerbank"
+          <a class="video-thumb" href="https://www.youtube.com/watch?v=cMEHkrUnRVY&amp;utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=video_plane_powerbank" target="_blank" rel="noopener"
+             data-outbound data-base="https://www.youtube.com/watch?v=cMEHkrUnRVY" data-campaign="wzd_music" data-content="video_plane_powerbank"
              data-cta-id="video_plane_powerbank" data-placement="videos" data-cta-type="youtube_video" aria-label="176명이 비행기에서 탈출했다… 불은 '이것'에서 시작됐다 — YouTube에서 보기">
             <img src="assets/yt-plane-powerbank.webp" width="800" height="450" alt="WZD Pick 썸네일 — 176명이 탈출했다, 불은 선반 위에" loading="lazy" decoding="async" />
           </a>
           <p class="feed-cat">YOUTUBE · 2026.12.04</p>
-          <h3 class="feed-title"><a href="https://www.youtube.com/watch?v=cMEHkrUnRVY&amp;utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=video_plane_powerbank" target="_blank" rel="noopener"
-             data-outbound data-base="https://www.youtube.com/watch?v=cMEHkrUnRVY" data-campaign="wzdpick" data-content="video_plane_powerbank"
+          <h3 class="feed-title"><a href="https://www.youtube.com/watch?v=cMEHkrUnRVY&amp;utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=video_plane_powerbank" target="_blank" rel="noopener"
+             data-outbound data-base="https://www.youtube.com/watch?v=cMEHkrUnRVY" data-campaign="wzd_music" data-content="video_plane_powerbank"
              data-cta-id="video_plane_powerbank" data-placement="videos" data-cta-type="youtube_video">176명이 비행기에서 탈출했다… 불은 '이것'에서 시작됐다</a></h3>
         </article>
       </div>
@@ -595,49 +599,49 @@
       <h3 class="sub-label">SHORTS</h3>
       <div class="short-feed">
         <article class="short-card">
-          <a class="short-thumb" href="https://www.youtube.com/shorts/PZIn1vgg0sQ?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=short_battery_shelf" target="_blank" rel="noopener"
-             data-outbound data-base="https://www.youtube.com/shorts/PZIn1vgg0sQ" data-campaign="wzdpick" data-content="short_battery_shelf"
+          <a class="short-thumb" href="https://www.youtube.com/shorts/PZIn1vgg0sQ?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=short_battery_shelf" target="_blank" rel="noopener"
+             data-outbound data-base="https://www.youtube.com/shorts/PZIn1vgg0sQ" data-campaign="wzd_music" data-content="short_battery_shelf"
              data-cta-id="short_battery_shelf" data-placement="shorts" data-cta-type="youtube_short" aria-label="머리 위 선반에서 타닥타닥… 176명이 탈출한 그날 밤 — Shorts 보기">
             <img src="assets/yt-short-shelf.webp" width="405" height="720" alt="WZD Pick Shorts 썸네일 — 머리 위 선반에서 타닥타닥 소리가 났다" loading="lazy" decoding="async" />
           </a>
-          <h4 class="short-title"><a href="https://www.youtube.com/shorts/PZIn1vgg0sQ?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=short_battery_shelf" target="_blank" rel="noopener"
-             data-outbound data-base="https://www.youtube.com/shorts/PZIn1vgg0sQ" data-campaign="wzdpick" data-content="short_battery_shelf"
+          <h4 class="short-title"><a href="https://www.youtube.com/shorts/PZIn1vgg0sQ?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=short_battery_shelf" target="_blank" rel="noopener"
+             data-outbound data-base="https://www.youtube.com/shorts/PZIn1vgg0sQ" data-campaign="wzd_music" data-content="short_battery_shelf"
              data-cta-id="short_battery_shelf" data-placement="shorts" data-cta-type="youtube_short">머리 위 선반에서 '타닥타닥'… 176명이 탈출한 그날 밤</a></h4>
           <p class="feed-cat">SHORTS · 2026.12.05</p>
         </article>
 
         <article class="short-card">
-          <a class="short-thumb" href="https://www.youtube.com/shorts/NK7xFLuMhrQ?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=short_battery_bed" target="_blank" rel="noopener"
-             data-outbound data-base="https://www.youtube.com/shorts/NK7xFLuMhrQ" data-campaign="wzdpick" data-content="short_battery_bed"
+          <a class="short-thumb" href="https://www.youtube.com/shorts/NK7xFLuMhrQ?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=short_battery_bed" target="_blank" rel="noopener"
+             data-outbound data-base="https://www.youtube.com/shorts/NK7xFLuMhrQ" data-campaign="wzd_music" data-content="short_battery_bed"
              data-cta-id="short_battery_bed" data-placement="shorts" data-cta-type="youtube_short" aria-label="비행기를 통째로 태운 범인, 지금 당신 침대 위에 있다 — Shorts 보기">
             <img src="assets/yt-short-bed.webp" width="405" height="720" alt="WZD Pick Shorts 썸네일 — 비행기를 태운 범인, 지금 침대 위에?" loading="lazy" decoding="async" />
           </a>
-          <h4 class="short-title"><a href="https://www.youtube.com/shorts/NK7xFLuMhrQ?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=short_battery_bed" target="_blank" rel="noopener"
-             data-outbound data-base="https://www.youtube.com/shorts/NK7xFLuMhrQ" data-campaign="wzdpick" data-content="short_battery_bed"
+          <h4 class="short-title"><a href="https://www.youtube.com/shorts/NK7xFLuMhrQ?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=short_battery_bed" target="_blank" rel="noopener"
+             data-outbound data-base="https://www.youtube.com/shorts/NK7xFLuMhrQ" data-campaign="wzd_music" data-content="short_battery_bed"
              data-cta-id="short_battery_bed" data-placement="shorts" data-cta-type="youtube_short">비행기를 통째로 태운 범인, 지금 당신 침대 위에 있다</a></h4>
           <p class="feed-cat">SHORTS · 2026.12.04</p>
         </article>
 
         <article class="short-card">
-          <a class="short-thumb" href="https://www.youtube.com/shorts/yLcejdCL0vg?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=short_cake_price" target="_blank" rel="noopener"
-             data-outbound data-base="https://www.youtube.com/shorts/yLcejdCL0vg" data-campaign="wzdpick" data-content="short_cake_price"
+          <a class="short-thumb" href="https://www.youtube.com/shorts/yLcejdCL0vg?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=short_cake_price" target="_blank" rel="noopener"
+             data-outbound data-base="https://www.youtube.com/shorts/yLcejdCL0vg" data-campaign="wzd_music" data-content="short_cake_price"
              data-cta-id="short_cake_price" data-placement="shorts" data-cta-type="youtube_short" aria-label="55만 원 케이크, 금값 빼면 얼마? — Shorts 보기">
             <img src="assets/yt-short-cake.webp" width="405" height="720" alt="WZD Pick Shorts 썸네일 — 55만 원 케이크, 금값 빼면 얼마?" loading="lazy" decoding="async" />
           </a>
-          <h4 class="short-title"><a href="https://www.youtube.com/shorts/yLcejdCL0vg?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=short_cake_price" target="_blank" rel="noopener"
-             data-outbound data-base="https://www.youtube.com/shorts/yLcejdCL0vg" data-campaign="wzdpick" data-content="short_cake_price"
+          <h4 class="short-title"><a href="https://www.youtube.com/shorts/yLcejdCL0vg?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=short_cake_price" target="_blank" rel="noopener"
+             data-outbound data-base="https://www.youtube.com/shorts/yLcejdCL0vg" data-campaign="wzd_music" data-content="short_cake_price"
              data-cta-id="short_cake_price" data-placement="shorts" data-cta-type="youtube_short">55만 원 케이크, 금값 빼면 얼마?</a></h4>
           <p class="feed-cat">SHORTS · 2026.12.03</p>
         </article>
 
         <article class="short-card">
-          <a class="short-thumb" href="https://www.youtube.com/shorts/VH6Coa2dtVg?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=short_tent_co" target="_blank" rel="noopener"
-             data-outbound data-base="https://www.youtube.com/shorts/VH6Coa2dtVg" data-campaign="wzdpick" data-content="short_tent_co"
+          <a class="short-thumb" href="https://www.youtube.com/shorts/VH6Coa2dtVg?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=short_tent_co" target="_blank" rel="noopener"
+             data-outbound data-base="https://www.youtube.com/shorts/VH6Coa2dtVg" data-campaign="wzd_music" data-content="short_tent_co"
              data-cta-id="short_tent_co" data-placement="shorts" data-cta-type="youtube_short" aria-label="텐트 안 가스난방기, 15분 만에 1,600ppm… — Shorts 보기">
             <img src="assets/yt-short-tent.webp" width="405" height="720" alt="WZD Pick Shorts 썸네일 — 텐트 안 가스난방기, 15분 만에 1,600ppm" loading="lazy" decoding="async" />
           </a>
-          <h4 class="short-title"><a href="https://www.youtube.com/shorts/VH6Coa2dtVg?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=short_tent_co" target="_blank" rel="noopener"
-             data-outbound data-base="https://www.youtube.com/shorts/VH6Coa2dtVg" data-campaign="wzdpick" data-content="short_tent_co"
+          <h4 class="short-title"><a href="https://www.youtube.com/shorts/VH6Coa2dtVg?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=short_tent_co" target="_blank" rel="noopener"
+             data-outbound data-base="https://www.youtube.com/shorts/VH6Coa2dtVg" data-campaign="wzd_music" data-content="short_tent_co"
              data-cta-id="short_tent_co" data-placement="shorts" data-cta-type="youtube_short">텐트 안 가스난방기, 15분 만에 1,600ppm… 그런데 1위는 집이었다</a></h4>
           <p class="feed-cat">SHORTS · 2026.12.03</p>
         </article>
@@ -645,8 +649,8 @@
 
       <div class="sub-bar">
         <p><b>WZD Pick 구독</b>새 영상이 올라오면 한 편씩 바로 받아 봅니다. @wzd_pick</p>
-        <a class="solid-btn" href="https://www.youtube.com/@wzd_pick?sub_confirmation=1&amp;utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=wide_subscribe" target="_blank" rel="noopener"
-           data-outbound data-base="https://www.youtube.com/@wzd_pick?sub_confirmation=1" data-campaign="wzdpick" data-content="wide_subscribe"
+        <a class="solid-btn" href="https://www.youtube.com/@wzd_pick?sub_confirmation=1&amp;utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=wide_subscribe" target="_blank" rel="noopener"
+           data-outbound data-base="https://www.youtube.com/@wzd_pick?sub_confirmation=1" data-campaign="wzd_music" data-content="wide_subscribe"
            data-cta-id="wide_subscribe" data-placement="wzdpick_banner" data-cta-type="youtube_subscribe">구독하고 새 영상 받기</a>
       </div>
 
@@ -703,23 +707,23 @@
       </ol>
 
       <div class="rec-links">
-        <a class="rec-link" href="https://netgamer.github.io/dragon-survivor-blog/?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor&amp;utm_content=record_dragon_blog" target="_blank" rel="noopener"
+        <a class="rec-link" href="https://netgamer.github.io/dragon-survivor-blog/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor&amp;utm_content=record_dragon_blog" target="_blank" rel="noopener"
            data-outbound data-base="https://netgamer.github.io/dragon-survivor-blog/" data-campaign="dragon_survivor" data-content="record_dragon_blog"
            data-cta-id="record_dragon_blog" data-placement="record" data-cta-type="wzd_asset">
           <span class="rec-k">LOG</span><b>드래곤 서바이버 제작 일지</b><span>20일간의 개발 기록</span>
         </a>
-        <a class="rec-link" href="https://netgamer.github.io/ai-youtube-blog/?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=record_ai_youtube" target="_blank" rel="noopener"
-           data-outbound data-base="https://netgamer.github.io/ai-youtube-blog/" data-campaign="wzdpick" data-content="record_ai_youtube"
+        <a class="rec-link" href="https://netgamer.github.io/ai-youtube-blog/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=record_ai_youtube" target="_blank" rel="noopener"
+           data-outbound data-base="https://netgamer.github.io/ai-youtube-blog/" data-campaign="wzd_music" data-content="record_ai_youtube"
            data-cta-id="record_ai_youtube" data-placement="record" data-cta-type="wzd_asset">
           <span class="rec-k">LOG</span><b>AI에게 유튜브 채널 맡기기</b><span>WZD Pick 제작 기록</span>
         </a>
-        <a class="rec-link" href="https://blog.naver.com/wzdmaster?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=record_naver_blog" target="_blank" rel="noopener"
-           data-outbound data-base="https://blog.naver.com/wzdmaster" data-campaign="wzdpick" data-content="record_naver_blog"
+        <a class="rec-link" href="https://blog.naver.com/wzdmaster?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=record_naver_blog" target="_blank" rel="noopener"
+           data-outbound data-base="https://blog.naver.com/wzdmaster" data-campaign="wzd_music" data-content="record_naver_blog"
            data-cta-id="record_naver_blog" data-placement="record" data-cta-type="wzd_asset">
           <span class="rec-k">BLOG</span><b>WzdMaster 블로그</b><span>직접 만들고 써 본 기록</span>
         </a>
-        <a class="rec-link" href="https://www.threads.com/@junho1?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=record_threads" target="_blank" rel="noopener"
-           data-outbound data-base="https://www.threads.com/@junho1" data-campaign="wzdpick" data-content="record_threads"
+        <a class="rec-link" href="https://www.threads.com/@junho1?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=record_threads" target="_blank" rel="noopener"
+           data-outbound data-base="https://www.threads.com/@junho1" data-campaign="wzd_music" data-content="record_threads"
            data-cta-id="record_threads" data-placement="record" data-cta-type="wzd_asset">
           <span class="rec-k">SNS</span><b>Threads @junho1</b><span>제작 경험담</span>
         </a>
@@ -733,11 +737,11 @@
       <div class="sec-head">
         <div>
           <h2 class="sec-title" id="more-title">MORE FROM WZD</h2>
-          <p class="sec-lead">WZD가 만들고 운영하는 다른 것들입니다. 모든 링크에 <code>utm_source=wzd_music</code> · <code>utm_medium=referral</code>이 붙습니다.</p>
+          <p class="sec-lead">WZD가 만들고 운영하는 다른 것들입니다. 모든 링크에 <code>utm_source=web_landing</code> · <code>utm_medium=referral</code>이 붙습니다.</p>
         </div>
       </div>
 
-      <a class="hub-card" href="https://netgamer.github.io/wzd-hub/?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzd_hub&amp;utm_content=more_hub" target="_blank" rel="noopener"
+      <a class="hub-card" href="https://netgamer.github.io/wzd-hub/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_hub&amp;utm_content=more_hub" target="_blank" rel="noopener"
          data-outbound data-base="https://netgamer.github.io/wzd-hub/" data-campaign="wzd_hub" data-content="more_hub"
          data-cta-id="more_hub" data-placement="more" data-cta-type="wzd_hub">
         <div>
@@ -749,33 +753,33 @@
       </a>
 
       <div class="more-grid">
-        <a class="more-item" href="https://netgamer.github.io/dragon-survivor/?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor&amp;utm_content=more_dragon_web" target="_blank" rel="noopener"
+        <a class="more-item" href="https://netgamer.github.io/dragon-survivor/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor&amp;utm_content=more_dragon_web" target="_blank" rel="noopener"
            data-outbound data-base="https://netgamer.github.io/dragon-survivor/" data-campaign="dragon_survivor" data-content="more_dragon_web"
            data-cta-id="more_dragon_web" data-placement="more" data-cta-type="wzd_asset">
           <span class="more-k">GAME</span><b class="more-t">드래곤 서바이버</b><span class="more-d">웹에서 바로 플레이</span>
         </a>
-        <a class="more-item" href="https://netgamer.github.io/dragon-survivor/landing/?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor&amp;utm_content=more_dragon_landing" target="_blank" rel="noopener"
+        <a class="more-item" href="https://netgamer.github.io/dragon-survivor/landing/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor&amp;utm_content=more_dragon_landing" target="_blank" rel="noopener"
            data-outbound data-base="https://netgamer.github.io/dragon-survivor/landing/" data-campaign="dragon_survivor" data-content="more_dragon_landing"
            data-cta-id="more_dragon_landing" data-placement="more" data-cta-type="wzd_asset">
           <span class="more-k">GAME</span><b class="more-t">드래곤 서바이버 설치 안내</b><span class="more-d">스토어 · 게임 소개</span>
         </a>
-        <a class="more-item" href="https://netgamer.github.io/live-sub/landing/?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=livesub&amp;utm_content=more_livesub" target="_blank" rel="noopener"
+        <a class="more-item" href="https://netgamer.github.io/live-sub/landing/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=livesub&amp;utm_content=more_livesub" target="_blank" rel="noopener"
            data-outbound data-base="https://netgamer.github.io/live-sub/landing/" data-campaign="livesub" data-content="more_livesub"
            data-cta-id="more_livesub" data-placement="more" data-cta-type="wzd_asset">
           <span class="more-k">APP</span><b class="more-t">LiveSub</b><span class="more-d">실시간 번역 자막 앱</span>
         </a>
-        <a class="more-item" href="https://netgamer.github.io/egg-gacha/?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor&amp;utm_content=more_egg_gacha" target="_blank" rel="noopener"
+        <a class="more-item" href="https://netgamer.github.io/egg-gacha/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor&amp;utm_content=more_egg_gacha" target="_blank" rel="noopener"
            data-outbound data-base="https://netgamer.github.io/egg-gacha/" data-campaign="dragon_survivor" data-content="more_egg_gacha"
            data-cta-id="more_egg_gacha" data-placement="more" data-cta-type="wzd_asset">
           <span class="more-k">GAME</span><b class="more-t">신비한 알 뽑기</b><span class="more-d">알 뽑기 · 6파츠 드래곤 부화</span>
         </a>
-        <a class="more-item" href="https://netgamer.github.io/daangn-agency/?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=daangn&amp;utm_content=more_daangn" target="_blank" rel="noopener"
-           data-outbound data-base="https://netgamer.github.io/daangn-agency/" data-campaign="daangn" data-content="more_daangn"
+        <a class="more-item" href="https://netgamer.github.io/daangn-agency/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=daangn_agency&amp;utm_content=more_daangn" target="_blank" rel="noopener"
+           data-outbound data-base="https://netgamer.github.io/daangn-agency/" data-campaign="daangn_agency" data-content="more_daangn"
            data-cta-id="more_daangn" data-placement="more" data-cta-type="wzd_asset">
           <span class="more-k">SERVICE</span><b class="more-t">당근 비즈프로필 운영 대행</b><span class="more-d">크몽 #930340</span>
         </a>
-        <a class="more-item" href="https://www.youtube.com/@wzd_pick?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=more_wzdpick_channel" target="_blank" rel="noopener"
-           data-outbound data-base="https://www.youtube.com/@wzd_pick" data-campaign="wzdpick" data-content="more_wzdpick_channel"
+        <a class="more-item" href="https://www.youtube.com/@wzd_pick?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=more_wzdpick_channel" target="_blank" rel="noopener"
+           data-outbound data-base="https://www.youtube.com/@wzd_pick" data-campaign="wzd_music" data-content="more_wzdpick_channel"
            data-cta-id="more_wzdpick_channel" data-placement="more" data-cta-type="youtube_channel">
           <span class="more-k">YOUTUBE</span><b class="more-t">WZD Pick 채널</b><span class="more-d">@wzd_pick</span>
         </a>
@@ -806,23 +810,23 @@
     <nav class="footer-col" aria-labelledby="f-wzd">
       <h3 id="f-wzd">WZD</h3>
       <ul>
-        <li><a href="https://netgamer.github.io/wzd-hub/?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzd_hub&amp;utm_content=footer_hub" target="_blank" rel="noopener"
+        <li><a href="https://netgamer.github.io/wzd-hub/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_hub&amp;utm_content=footer_hub" target="_blank" rel="noopener"
                data-outbound data-base="https://netgamer.github.io/wzd-hub/" data-campaign="wzd_hub" data-content="footer_hub"
                data-cta-id="footer_hub" data-placement="footer" data-cta-type="wzd_hub">WZD 통합 허브</a></li>
-        <li><a href="https://netgamer.github.io/dragon-survivor/?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor&amp;utm_content=footer_dragon" target="_blank" rel="noopener"
+        <li><a href="https://netgamer.github.io/dragon-survivor/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor&amp;utm_content=footer_dragon" target="_blank" rel="noopener"
                data-outbound data-base="https://netgamer.github.io/dragon-survivor/" data-campaign="dragon_survivor" data-content="footer_dragon"
                data-cta-id="footer_dragon" data-placement="footer" data-cta-type="wzd_asset">드래곤 서바이버</a></li>
-        <li><a href="https://netgamer.github.io/live-sub/landing/?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=livesub&amp;utm_content=footer_livesub" target="_blank" rel="noopener"
+        <li><a href="https://netgamer.github.io/live-sub/landing/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=livesub&amp;utm_content=footer_livesub" target="_blank" rel="noopener"
                data-outbound data-base="https://netgamer.github.io/live-sub/landing/" data-campaign="livesub" data-content="footer_livesub"
                data-cta-id="footer_livesub" data-placement="footer" data-cta-type="wzd_asset">LiveSub</a></li>
-        <li><a href="https://netgamer.github.io/egg-gacha/?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor&amp;utm_content=footer_egg_gacha" target="_blank" rel="noopener"
+        <li><a href="https://netgamer.github.io/egg-gacha/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor&amp;utm_content=footer_egg_gacha" target="_blank" rel="noopener"
                data-outbound data-base="https://netgamer.github.io/egg-gacha/" data-campaign="dragon_survivor" data-content="footer_egg_gacha"
                data-cta-id="footer_egg_gacha" data-placement="footer" data-cta-type="wzd_asset">신비한 알 뽑기</a></li>
-        <li><a href="https://kmong.com/gig/930340?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=daangn&amp;utm_content=footer_daangn" target="_blank" rel="noopener"
-               data-outbound data-base="https://kmong.com/gig/930340" data-campaign="daangn" data-content="footer_daangn"
+        <li><a href="https://kmong.com/gig/930340?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=kmong_930340&amp;utm_content=footer_daangn" target="_blank" rel="noopener"
+               data-outbound data-base="https://kmong.com/gig/930340" data-campaign="daangn_agency" data-content="footer_daangn"
                data-cta-id="footer_daangn" data-placement="footer" data-cta-type="wzd_asset">당근 비즈프로필 운영 대행</a></li>
-        <li><a href="https://netgamer.github.io/daangn-agency/check/?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=daangn&amp;utm_content=footer_check" target="_blank" rel="noopener"
-               data-outbound data-base="https://netgamer.github.io/daangn-agency/check/" data-campaign="daangn" data-content="footer_check"
+        <li><a href="https://netgamer.github.io/daangn-agency/check/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=daangn_agency&amp;utm_content=footer_check" target="_blank" rel="noopener"
+               data-outbound data-base="https://netgamer.github.io/daangn-agency/check/" data-campaign="daangn_agency" data-content="footer_check"
                data-cta-id="footer_check" data-placement="footer" data-cta-type="wzd_asset">당근 비즈프로필 무료 자가진단</a></li>
       </ul>
     </nav>
@@ -830,14 +834,14 @@
     <nav class="footer-col" aria-labelledby="f-channels">
       <h3 id="f-channels">채널</h3>
       <ul>
-        <li><a href="https://www.youtube.com/@wzd_pick?sub_confirmation=1&amp;utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=footer_subscribe" target="_blank" rel="noopener"
-               data-outbound data-base="https://www.youtube.com/@wzd_pick?sub_confirmation=1" data-campaign="wzdpick" data-content="footer_subscribe"
+        <li><a href="https://www.youtube.com/@wzd_pick?sub_confirmation=1&amp;utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=footer_subscribe" target="_blank" rel="noopener"
+               data-outbound data-base="https://www.youtube.com/@wzd_pick?sub_confirmation=1" data-campaign="wzd_music" data-content="footer_subscribe"
                data-cta-id="footer_subscribe" data-placement="footer" data-cta-type="youtube_subscribe">WZD Pick 구독</a></li>
-        <li><a href="https://blog.naver.com/wzdmaster?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=footer_naver_blog" target="_blank" rel="noopener"
-               data-outbound data-base="https://blog.naver.com/wzdmaster" data-campaign="wzdpick" data-content="footer_naver_blog"
+        <li><a href="https://blog.naver.com/wzdmaster?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=footer_naver_blog" target="_blank" rel="noopener"
+               data-outbound data-base="https://blog.naver.com/wzdmaster" data-campaign="wzd_music" data-content="footer_naver_blog"
                data-cta-id="footer_naver_blog" data-placement="footer" data-cta-type="wzd_asset">네이버 블로그 WzdMaster</a></li>
-        <li><a href="https://www.threads.com/@junho1?utm_source=wzd_music&amp;utm_medium=referral&amp;utm_campaign=wzdpick&amp;utm_content=footer_threads" target="_blank" rel="noopener"
-               data-outbound data-base="https://www.threads.com/@junho1" data-campaign="wzdpick" data-content="footer_threads"
+        <li><a href="https://www.threads.com/@junho1?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=footer_threads" target="_blank" rel="noopener"
+               data-outbound data-base="https://www.threads.com/@junho1" data-campaign="wzd_music" data-content="footer_threads"
                data-cta-id="footer_threads" data-placement="footer" data-cta-type="wzd_asset">Threads @junho1</a></li>
       </ul>
     </nav>
@@ -846,7 +850,7 @@
   <div class="footer-bottom-wrap">
     <div class="footer-bottom">
       <p>© 2026 WZD</p>
-      <p class="f-note">곡 정보는 2026-12-18 기준 확인된 사실만 담았습니다. 음원 링크·가사 등 아직 공개되지 않은 항목은 확인되는 대로 업데이트합니다. 외부 링크에는 utm_source=wzd_music이 붙습니다.</p>
+      <p class="f-note">곡 정보는 2026-12-18 기준 확인된 사실만 담았습니다. 음원 링크·가사 등 아직 공개되지 않은 항목은 확인되는 대로 업데이트합니다. 외부 링크에는 utm_source=web_landing이 붙습니다.</p>
     </div>
   </div>
 </footer>
@@ -855,12 +859,12 @@
 (function () {
   "use strict";
 
-  var LANDING_VERSION = "v2.1-2026-12-19";
+  var LANDING_VERSION = "v2.2-2026-12-19";
   var RELEASE_DATE = "2026-12-29";
   var TRACK_TITLE = "내 마음 같지 않네요";
-  var DEFAULT_UTM = { source: "wzd_music", medium: "referral", campaign: "wzd_music" };
+  var DEFAULT_UTM = { source: "web_landing", medium: "referral", campaign: "wzd_music" };
 
-  // 유입 UTM: URL의 utm_* 를 우선 반영하고, 없으면 이 페이지의 기본값(wzd_music/referral/wzd_music)을 쓴다.
+  // 유입 UTM: URL의 utm_* 를 우선 반영하고, 없으면 이 페이지의 기본값(web_landing/referral/wzd_music)을 쓴다.
   var q = null;
   try { q = new URLSearchParams(location.search); } catch (e) { q = null; }
   function rawParam(name) {
@@ -879,7 +883,7 @@
     content: pick("utm_content", "")
   };
 
-  // 외부 링크 UTM: utm_source/medium은 유입 UTM(없으면 wzd_music/referral),
+  // 외부 링크 UTM: utm_source/medium은 유입 UTM(없으면 web_landing/referral),
   // utm_campaign/utm_content는 URL 값이 있으면 우선하고 없으면 링크별 목적지 캠페인·자리를 쓴다.
   function buildOutboundUrl(a) {
     var base = a.getAttribute("data-base") || "";
