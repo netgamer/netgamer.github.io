@@ -823,6 +823,13 @@
         cta_label: ctaLabel
       });
     }
+    if (a.hostname === "kmong.com" && a.pathname.indexOf("/gig/930340") === 0) {
+      track("kmong_click", {
+        link_url: href, link_domain: a.hostname, link_text: text,
+        item_id: itemId, item_category: category, placement: placement, outbound: true,
+        cta_id: ctaId, cta_label: ctaLabel || title
+      });
+    }
     if (ctaId) {
       track("cta_click", {
         cta_id: ctaId, placement: placement, cta_text: text, cta_label: ctaLabel,

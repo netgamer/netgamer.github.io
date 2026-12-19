@@ -823,7 +823,7 @@
                data-outbound data-base="https://netgamer.github.io/egg-gacha/" data-campaign="dragon_survivor" data-content="footer_egg_gacha"
                data-cta-id="footer_egg_gacha" data-placement="footer" data-cta-type="wzd_asset">신비한 알 뽑기</a></li>
         <li><a href="https://kmong.com/gig/930340?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=kmong_930340&amp;utm_content=footer_daangn" target="_blank" rel="noopener"
-               data-outbound data-base="https://kmong.com/gig/930340" data-campaign="daangn_agency" data-content="footer_daangn"
+               data-outbound data-base="https://kmong.com/gig/930340" data-campaign="kmong_930340" data-content="footer_daangn"
                data-cta-id="footer_daangn" data-placement="footer" data-cta-type="wzd_asset">당근 비즈프로필 운영 대행</a></li>
         <li><a href="https://netgamer.github.io/daangn-agency/check/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=daangn_agency&amp;utm_content=footer_check" target="_blank" rel="noopener"
                data-outbound data-base="https://netgamer.github.io/daangn-agency/check/" data-campaign="daangn_agency" data-content="footer_check"
@@ -1008,6 +1008,17 @@
           cta_type: ctaType,
           placement: placement
         });
+        if (a.hostname === "kmong.com" && a.pathname.indexOf("/gig/930340") === 0) {
+          track("kmong_click", {
+            cta_id: ctaId,
+            cta_type: ctaType,
+            placement: placement,
+            cta_text: cleanText(a),
+            link_url: href,
+            link_domain: a.hostname || "",
+            outbound: true
+          });
+        }
       }
       return;
     }
