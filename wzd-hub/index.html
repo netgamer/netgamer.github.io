@@ -157,7 +157,7 @@
   .hero-dot:hover::before{background:rgba(255,255,255,.8)}
   .hero-dot.active::before{background:#fff; width:38px}
   .hero-eyebrow{position:absolute; left:0; right:0; top:calc(var(--header-h) + 16px); z-index:6; margin:0; text-align:center;
-    font-size:clamp(11.5px, .95vw, 13px); font-weight:600; letter-spacing:.24em; text-indent:.24em; color:rgba(255,255,255,.9);
+    font-size:clamp(12px, .95vw, 13px); font-weight:600; letter-spacing:.24em; text-indent:.24em; color:rgba(255,255,255,.9);
     text-shadow:0 1px 14px rgba(0,0,0,.55); pointer-events:none}
 
   /* ── Section 2 : NEWS / UPDATES ──────────────────────────────── */
@@ -262,7 +262,7 @@
     .hero-arrow{width:42px; height:42px}
     .hero-arrow svg{width:18px; height:18px}
     .slide-inner{padding-bottom:72px}
-    .hero-eyebrow{top:calc(var(--header-h) + 12px); font-size:11.5px; letter-spacing:.18em; text-indent:.18em}
+    .hero-eyebrow{top:calc(var(--header-h) + 12px); font-size:12px; letter-spacing:.18em; text-indent:.18em}
     .slide-sub{font-size:12px; letter-spacing:.3em; text-indent:.3em}
     .slide-actions{margin-top:26px}
     .hero-btn{min-width:148px; height:52px; font-size:14.5px}
@@ -793,7 +793,11 @@
     if (!a) return;
     var href = a.href || "";
     if (!/^https?:/i.test(href)) return;
-    var isOutbound = a.hostname !== location.hostname;
+    /* 아웃바운드 판정: 외부 호스트이거나, 같은 호스트(netgamer.github.io)라도 /wzd-hub/ 경로 밖의 앱·서비스 경로면 아웃바운드.
+       같은 페이지 해시(#...)·/wzd-hub/ 내부 이동은 아웃바운드가 아니다. */
+    var HUB_PATH = "/wzd-hub/";
+    var isHubPath = a.pathname === HUB_PATH || a.pathname === "/wzd-hub" || a.pathname.indexOf(HUB_PATH) === 0;
+    var isOutbound = a.hostname !== location.hostname || !isHubPath;
     var entry = a.closest("[data-item]");
     var itemId = a.getAttribute("data-item") || (entry ? entry.getAttribute("data-item") : "") || "";
     var title = (entry && entry.getAttribute("data-title")) ||
@@ -804,6 +808,7 @@
       (a.closest("[data-placement]") ? a.closest("[data-placement]").getAttribute("data-placement") : "footer");
     var text = (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
     var ctaId = a.getAttribute("data-cta-id") || "";
+    var ctaLabel = a.getAttribute("data-cta-label") || placement || "";
 
     if (entry) {
       track("card_click", {
@@ -814,12 +819,13 @@
     if (isOutbound) {
       track("outbound_click", {
         link_url: href, link_domain: a.hostname, link_text: text,
-        item_id: itemId, item_category: category, placement: placement, outbound: true, cta_id: ctaId
+        item_id: itemId, item_category: category, placement: placement, outbound: true, cta_id: ctaId,
+        cta_label: ctaLabel
       });
     }
     if (ctaId) {
       track("cta_click", {
-        cta_id: ctaId, placement: placement, cta_text: text,
+        cta_id: ctaId, placement: placement, cta_text: text, cta_label: ctaLabel,
         destination_url: href, item_id: itemId, item_category: category
       });
     }
