@@ -123,11 +123,19 @@
   .slide.active .slide-title{opacity:1; transform:none}
   .slide-sub{
     margin-top:clamp(14px, 1.8vw, 24px); font-family:var(--sans); font-weight:500;
-    font-size:clamp(11px, 1.1vw, 16px); letter-spacing:.44em; text-indent:.44em;
+    font-size:clamp(12px, 1.1vw, 16px); letter-spacing:.44em; text-indent:.44em;
     color:rgba(255,255,255,.92); text-shadow:0 1px 18px rgba(0,0,0,.5);
     opacity:0; transform:translateY(12px); transition:opacity .9s ease .32s, transform .9s cubic-bezier(.2,.7,.2,1) .32s;
   }
   .slide.active .slide-sub{opacity:1; transform:none}
+  .slide-meta{
+    margin-top:12px; font-family:var(--sans); font-weight:500;
+    font-size:clamp(12px, 1vw, 14.5px); letter-spacing:.02em; color:rgba(255,255,255,.9);
+    text-shadow:0 1px 16px rgba(0,0,0,.55);
+    opacity:0; transform:translateY(12px); transition:opacity .9s ease .4s, transform .9s cubic-bezier(.2,.7,.2,1) .4s;
+  }
+  .slide-meta b{font-weight:800; letter-spacing:.03em}
+  .slide.active .slide-meta{opacity:1; transform:none}
   .slide-actions{
     margin-top:clamp(28px, 3.4vw, 46px); display:flex; flex-wrap:wrap; justify-content:center; gap:12px;
     opacity:0; transform:translateY(12px); transition:opacity .9s ease .48s, transform .9s cubic-bezier(.2,.7,.2,1) .48s;
@@ -152,7 +160,7 @@
   .hero-arrow.next{right:clamp(8px, 2vw, 32px)}
   .hero-arrow svg{width:24px; height:24px; display:block}
   .hero-dots{position:absolute; left:50%; bottom:clamp(24px, 4vh, 44px); transform:translateX(-50%); z-index:5; display:flex; align-items:center; gap:10px}
-  .hero-dot{width:40px; height:28px; padding:0; display:flex; align-items:center; justify-content:center; background:transparent; border:0; cursor:pointer}
+  .hero-dot{width:44px; height:44px; padding:0; display:flex; align-items:center; justify-content:center; background:transparent; border:0; cursor:pointer}
   .hero-dot::before{content:""; display:block; width:34px; height:2px; background:rgba(255,255,255,.42); transition:background .3s ease, width .3s ease}
   .hero-dot:hover::before{background:rgba(255,255,255,.8)}
   .hero-dot.active::before{background:#fff; width:38px}
@@ -174,9 +182,21 @@
   .news-item .news-meta time{margin-top:0}
   .news-dday{display:inline-flex; align-items:baseline; gap:6px; font-size:13px; font-weight:600; letter-spacing:.01em; color:var(--ink)}
   .news-dday b{font-weight:800; letter-spacing:.02em}
+  .news-dday-date{font-size:12px; font-weight:500; color:var(--faint)}
   .news-more{margin-top:clamp(26px, 2.6vw, 40px); padding-top:20px; border-top:1px solid var(--hair); font-size:14px; line-height:1.75; color:var(--muted)}
   .news-more a{color:var(--ink); font-weight:700; border-bottom:1px solid var(--ink); transition:opacity .2s}
   .news-more a:hover,.news-more a:focus-visible{opacity:.7}
+  .share-bar{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 20px; margin-top:clamp(22px, 2.4vw, 34px); padding-top:20px; border-top:1px solid var(--hair)}
+  .share-copy{font-size:13.5px; line-height:1.6; color:var(--muted)}
+  .share-copy b{color:var(--ink); font-weight:700; letter-spacing:.04em; margin-right:10px}
+  .share-actions{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .share-btn{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 18px; border:1px solid var(--ink); background:#fff; color:var(--ink); font-size:13.5px; font-weight:700; letter-spacing:.01em; cursor:pointer; transition:background .2s ease, color .2s ease}
+  .share-btn:hover,.share-btn:focus-visible{background:var(--ink); color:#fff}
+  .share-btn.is-solid{background:var(--ink); color:#fff}
+  .share-btn.is-solid:hover,.share-btn.is-solid:focus-visible{opacity:.82}
+  .share-toast{min-height:20px; margin-top:10px; font-size:12.5px; color:var(--muted)}
+  .share-toast.is-on{color:var(--ink)}
+  .share-toast b{font-weight:700; margin-right:6px}
 
   /* ── Section 3 : 5열 세로 풀블리드 이미지 쇼케이스 ────────────── */
   .showcase{background:#fff; padding:0 0 clamp(64px, 7.4vw, 112px)}
@@ -226,7 +246,7 @@
   .footer-col li a,.footer-col li .f-private{display:inline-block; padding:6px 0; font-size:13.5px; line-height:1.45; color:#8f8f8f; transition:color .2s ease}
   .footer-col li a:hover,.footer-col li a:focus-visible{color:#fff}
   .footer-col li .f-private{color:#6f6f6f}
-  .footer-col li .f-private em{font-style:normal; font-size:11px; letter-spacing:.04em; margin-left:5px; color:#5c5c5c}
+  .footer-col li .f-private em{font-style:normal; font-size:12px; letter-spacing:.04em; margin-left:5px; color:#5c5c5c}
   .footer-bottom-wrap{border-top:1px solid rgba(255,255,255,.14)}
   .footer-bottom{
     width:min(100% - 2 * var(--gutter), var(--maxw)); margin:0 auto; padding:26px 0 34px;
@@ -256,14 +276,15 @@
     :root{--header-h:60px}
     .brand{font-size:19px; letter-spacing:.28em}
     .site-nav{gap:13px}
-    .site-nav a{font-size:13px}
+    .site-nav a{font-size:13px; min-width:44px; justify-content:center; padding:0 2px}
     .site-nav a::after{bottom:14px}
-    .header-right{font-size:11.5px; gap:8px}
-    .hero-arrow{width:42px; height:42px}
+    .header-right{font-size:12px; gap:8px}
+    .hero-arrow{width:44px; height:44px}
     .hero-arrow svg{width:18px; height:18px}
     .slide-inner{padding-bottom:72px}
     .hero-eyebrow{top:calc(var(--header-h) + 12px); font-size:12px; letter-spacing:.18em; text-indent:.18em}
     .slide-sub{font-size:12px; letter-spacing:.3em; text-indent:.3em}
+    .slide-meta{font-size:12px}
     .slide-actions{margin-top:26px}
     .hero-btn{min-width:148px; height:52px; font-size:14.5px}
     .slide.active .hero-btn.is-primary{background:#fff; color:#111; border-color:#fff}
@@ -272,11 +293,16 @@
     .news-item:first-child{padding-top:0; border-top:0}
     .news-item:last-child{padding-bottom:0}
     .feed-cat{margin-top:12px}
+    .news-more a{display:inline-flex; align-items:center; min-height:44px}
+    .feed-cat a{display:inline-flex; align-items:center; min-height:44px}
+    .feed-title a{display:inline-flex; align-items:center; min-height:44px; padding:4px 0}
     .footer-col h3{padding-bottom:10px}
+    .footer-col li a,.footer-col li .f-private{display:inline-flex; align-items:center; min-height:44px; padding:6px 0}
+    .footer-logo{display:inline-flex; align-items:center; min-height:44px}
   }
   @media (max-width:480px){
     .header-right{display:none}
-    .site-nav{gap:11px}
+    .site-nav{gap:8px}
     .site-nav a{font-size:13px}
     .showcase-item{aspect-ratio:3 / 4.1}
     .footer-top{gap:28px 20px}
@@ -293,7 +319,7 @@
     html{scroll-behavior:auto}
     .slide.active .slide-img{animation:none; transform:none}
     .slide,.slide-title,.slide-sub,.slide-actions,.showcase-img,.showcase-sub,.feed-thumb img{transition:none !important}
-    .slide-title,.slide-sub,.slide-actions{opacity:1; transform:none}
+    .slide-title,.slide-sub,.slide-meta,.slide-actions{opacity:1; transform:none}
   }
 </style>
 <script type="application/ld+json">
@@ -352,6 +378,7 @@
             "@type": "ListItem",
             "position": 1,
             "name": "드래곤 서바이버",
+            "description": "보스 14종 · 6대 던전 · 무제한 레벨",
             "url": "https://netgamer.github.io/dragon-survivor/"
           },
           {
@@ -410,17 +437,17 @@
 </script>
 </head>
 <body>
-<a class="skip" href="#main">본문으로 건너뛰기</a>
+<a class="skip" href="#main" data-cta-id="skip_main" data-placement="header">본문으로 건너뛰기</a>
 
 <header class="site-header" id="siteHeader">
   <div class="header-in">
-    <a class="brand" href="#top" aria-label="WZD 맨 위로">WZD</a>
+    <a class="brand" href="#top" aria-label="WZD 맨 위로" data-cta-id="header_brand" data-placement="header">WZD</a>
     <nav class="site-nav" aria-label="주요 메뉴">
-      <a href="#game-dragon">게임</a>
-      <a href="#app-livesub">앱</a>
-      <a href="#service-daangn">서비스</a>
-      <a href="#content">콘텐츠</a>
-      <a href="#record-journal">기록</a>
+      <a href="#game-dragon" data-cta-id="nav_game" data-placement="header">게임</a>
+      <a href="#app-livesub" data-cta-id="nav_app" data-placement="header">앱</a>
+      <a href="#service-daangn" data-cta-id="nav_service" data-placement="header">서비스</a>
+      <a href="#content" data-cta-id="nav_content" data-placement="header">콘텐츠</a>
+      <a href="#record-journal" data-cta-id="nav_record" data-placement="header">기록</a>
     </nav>
     <div class="header-right" aria-label="사이트 언어">
       <span class="cur">KR</span><span class="sep" aria-hidden="true"></span><span>HUB</span>
@@ -442,6 +469,7 @@
       <div class="slide-inner">
         <h1 class="slide-title">드래곤 서바이버</h1>
         <p class="slide-sub">DRAGON SURVIVOR</p>
+        <p class="slide-meta">보스 14종 · 6대 던전 · 무제한 레벨</p>
         <div class="slide-actions">
           <a class="hero-btn is-primary" href="https://netgamer.github.io/dragon-survivor/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-cta-id="hero_dragon_play" data-placement="hero">지금 플레이</a>
           <a class="hero-btn" href="https://netgamer.github.io/dragon-survivor/landing/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-cta-id="hero_dragon_landing" data-placement="hero">자세히 보기</a>
@@ -467,6 +495,7 @@
       <div class="slide-inner">
         <h2 class="slide-title">WZD Pick · 내 마음 같지 않네요</h2>
         <p class="slide-sub">WZD STUDIO &amp; MUSIC</p>
+        <p class="slide-meta">발매까지 <b data-dday data-release="2026-12-29">D-9</b></p>
         <div class="slide-actions">
           <a class="hero-btn is-primary" href="https://netgamer.github.io/wzd-music/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" data-cta-id="hero_music" data-placement="hero">자세히 보기</a>
         </div>
@@ -491,25 +520,33 @@
     <div class="wrap">
       <h2 class="sec-title" id="news-title">NEWS / UPDATES</h2>
       <div class="news-grid">
-        <a class="news-item" href="https://kmong.com/gig/930340?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=kmong_930340" target="_blank" rel="noopener" data-item="kmong-930340" data-category="service" data-title="크몽 당근 비즈프로필 운영 대행 #930340 승인·오픈">
+        <a class="news-item" href="https://kmong.com/gig/930340?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=kmong_930340&amp;utm_content=hub_news_kmong" target="_blank" rel="noopener" data-item="kmong-930340" data-category="service" data-title="크몽 당근 비즈프로필 운영 대행 #930340 승인·오픈" data-cta-id="news_kmong_930340" data-placement="news" data-cta-label="뉴스 · 크몽 #930340">
           <h3>크몽 당근 비즈프로필 운영 대행 #930340 승인·오픈</h3>
           <time datetime="2026-12-17">2026.12.17</time>
         </a>
-        <a class="news-item" href="https://netgamer.github.io/live-sub/landing/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=livesub" target="_blank" rel="noopener" data-item="livesub-landing" data-category="app" data-title="LiveSub v1.4.0 실시간 번역 및 SRT 파일 번역 빌드 완료">
+        <a class="news-item" href="https://netgamer.github.io/live-sub/landing/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=livesub" target="_blank" rel="noopener" data-item="livesub-landing" data-category="app" data-title="LiveSub v1.4.0 실시간 번역 및 SRT 파일 번역 빌드 완료" data-cta-id="news_livesub" data-placement="news" data-cta-label="뉴스 · LiveSub">
           <h3>LiveSub v1.4.0 실시간 번역 및 SRT 파일 번역 빌드 완료</h3>
           <time datetime="2026-12-18">2026.12.18</time>
         </a>
-        <a class="news-item" href="https://netgamer.github.io/wzd-music/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" data-item="wzd-music" data-category="content" data-title="자작곡 「내 마음 같지 않네요」 12월 29일 RouteNote 발매 예정">
+        <a class="news-item" href="https://netgamer.github.io/wzd-music/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" data-item="wzd-music" data-category="content" data-title="자작곡 「내 마음 같지 않네요」 12월 29일 RouteNote 발매 예정" data-cta-id="news_wzd_music" data-placement="news" data-cta-label="뉴스 · WZD Music">
           <h3>자작곡 「내 마음 같지 않네요」 12월 29일 RouteNote 발매 예정</h3>
           <span class="news-meta">
             <time datetime="2026-12-15">2026.12.15</time>
-            <span class="news-dday">발매까지 <b data-dday data-release="2026-12-29">D-10</b></span>
+            <span class="news-dday">발매까지 <b data-dday data-release="2026-12-29">D-9</b> <span class="news-dday-date">(<span data-dday-date>2026-12-20</span> 기준)</span></span>
           </span>
         </a>
       </div>
       <p class="news-more" data-item="daangn-check" data-category="service" data-title="당근 비즈프로필 무료 자가진단 5항목">
-        당근 비즈프로필을 운영 중이라면, 8항목 중 5항목을 <a href="https://netgamer.github.io/daangn-agency/check/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=daangn_agency&amp;utm_content=hub_news" target="_blank" rel="noopener" data-placement="news">무료 자가진단</a>으로 먼저 확인해 보세요.
+        당근 비즈프로필을 운영 중이라면, 8항목 중 5항목을 <a href="https://netgamer.github.io/daangn-agency/check/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=daangn_agency&amp;utm_content=hub_news" target="_blank" rel="noopener" data-placement="news" data-cta-id="news_daangn_check" data-cta-label="뉴스 · 무료 자가진단">무료 자가진단</a>으로 먼저 확인해 보세요.
       </p>
+      <div class="share-bar" id="share">
+        <p class="share-copy"><b>공유</b>WZD 허브를 링크로 보내보세요. 복사·공유 링크에는 지금 유입 경로의 UTM(utm_source·utm_medium)이 이어 붙습니다.</p>
+        <div class="share-actions">
+          <button type="button" class="share-btn is-solid" id="shareCopy" data-share="copy" data-cta-id="hub_share_copy" data-placement="news" data-cta-type="share">링크 복사</button>
+          <button type="button" class="share-btn" id="shareNative" data-share="native" data-cta-id="hub_share_native" data-placement="news" data-cta-type="share">공유하기</button>
+        </div>
+      </div>
+      <p class="share-toast" id="shareToast" role="status" aria-live="polite"></p>
     </div>
   </section>
 
@@ -517,35 +554,35 @@
   <section class="showcase" aria-label="WZD 쇼케이스" data-placement="showcase">
     <div class="wrap">
       <div class="showcase-grid">
-        <a class="showcase-item" id="game-dragon" href="https://netgamer.github.io/dragon-survivor/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-item="dragon-survivor-web" data-category="game" data-title="드래곤 서바이버">
+        <a class="showcase-item" id="game-dragon" href="https://netgamer.github.io/dragon-survivor/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-item="dragon-survivor-web" data-category="game" data-title="드래곤 서바이버" data-cta-id="showcase_dragon" data-placement="showcase" data-cta-label="쇼케이스 · 드래곤 서바이버">
           <img class="showcase-img" src="assets/strip-dragon.webp" width="768" height="1279" alt="화산 폐허 위에 서 있는 검은 드래곤" loading="lazy" decoding="async" />
           <span class="showcase-text">
             <span class="showcase-name">드래곤 서바이버</span>
             <span class="showcase-sub"><span>잊지 못할 모험</span></span>
           </span>
         </a>
-        <a class="showcase-item" id="app-livesub" href="https://netgamer.github.io/live-sub/landing/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=livesub" target="_blank" rel="noopener" data-item="livesub-landing" data-category="app" data-title="LiveSub">
+        <a class="showcase-item" id="app-livesub" href="https://netgamer.github.io/live-sub/landing/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=livesub" target="_blank" rel="noopener" data-item="livesub-landing" data-category="app" data-title="LiveSub" data-cta-id="showcase_livesub" data-placement="showcase" data-cta-label="쇼케이스 · LiveSub">
           <img class="showcase-img" src="assets/strip-livesub.webp" width="768" height="1279" alt="어두운 유리 큐브 사이로 청록빛 음성 파형이 빛나는 공간" loading="lazy" decoding="async" />
           <span class="showcase-text">
             <span class="showcase-name">LiveSub</span>
             <span class="showcase-sub"><span>언어의 경계를 넘다</span></span>
           </span>
         </a>
-        <a class="showcase-item" id="service-daangn" href="https://netgamer.github.io/daangn-agency/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=daangn_agency&amp;utm_content=landing" target="_blank" rel="noopener" data-item="daangn-agency" data-category="service" data-title="당근 운영 대행">
+        <a class="showcase-item" id="service-daangn" href="https://netgamer.github.io/daangn-agency/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=daangn_agency&amp;utm_content=landing" target="_blank" rel="noopener" data-item="daangn-agency" data-category="service" data-title="당근 운영 대행" data-cta-id="showcase_daangn" data-placement="showcase" data-cta-label="쇼케이스 · 당근 운영 대행">
           <img class="showcase-img" src="assets/art-daangn.webp" width="864" height="1152" alt="아침 햇살이 드는 붉은 벽돌 가게 앞, 빵이 진열된 나무 창과 자전거가 놓인 골목" loading="lazy" decoding="async" />
           <span class="showcase-text">
             <span class="showcase-name">당근 운영 대행</span>
             <span class="showcase-sub"><span>동네 가게의 내일</span></span>
           </span>
         </a>
-        <a class="showcase-item" id="music-wzd" href="https://netgamer.github.io/wzd-music/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" data-item="wzd-music" data-category="content" data-title="WZD 음원 · Pick">
+        <a class="showcase-item" id="music-wzd" href="https://netgamer.github.io/wzd-music/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" data-item="wzd-music" data-category="content" data-title="WZD 음원 · Pick" data-cta-id="showcase_wzd_music" data-placement="showcase" data-cta-label="쇼케이스 · WZD 음원">
           <img class="showcase-img" src="assets/strip-music.webp" width="768" height="1279" alt="노을 지는 창가의 어두운 음악 스튜디오, 조명 아래 턴테이블과 스피커" loading="lazy" decoding="async" />
           <span class="showcase-text">
             <span class="showcase-name">WZD 음원 · Pick</span>
             <span class="showcase-sub"><span>직접 쓰고 비교하다</span></span>
           </span>
         </a>
-        <a class="showcase-item" id="record-journal" href="https://netgamer.github.io/dragon-survivor-blog/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-item="dragon-survivor-blog" data-category="content" data-title="제작 일지">
+        <a class="showcase-item" id="record-journal" href="https://netgamer.github.io/dragon-survivor-blog/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-item="dragon-survivor-blog" data-category="content" data-title="제작 일지" data-cta-id="showcase_journal" data-placement="showcase" data-cta-label="쇼케이스 · 제작 일지">
           <img class="showcase-img" src="assets/strip-journal.webp" width="768" height="1279" alt="어두운 방의 게임 개발 책상, 모니터에 빛나는 다채로운 파티클" loading="lazy" decoding="async" />
           <span class="showcase-text">
             <span class="showcase-name">제작 일지</span>
@@ -562,39 +599,39 @@
       <h2 class="sec-title" id="content-title">CONTENT</h2>
       <div class="feed-grid">
         <article class="feed-card" data-item="egg-gacha" data-category="game" data-title="신비한 알 뽑기">
-          <a class="feed-thumb" href="https://netgamer.github.io/egg-gacha/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" aria-label="신비한 알 뽑기 알 깨러 가기">
+          <a class="feed-thumb" href="https://netgamer.github.io/egg-gacha/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" aria-label="신비한 알 뽑기 알 깨러 가기" data-cta-id="feed_egg_gacha_thumb" data-placement="feed" data-cta-label="피드 · 신비한 알 뽑기 이미지">
             <img src="assets/egg-gacha.webp" width="1280" height="800" alt="빛줄기가 뻗는 뽑기 화면 한가운데 놓인 무지개빛 다이아몬드 알" loading="lazy" decoding="async" />
           </a>
           <p class="feed-cat">GAME</p>
-          <h3 class="feed-title"><a href="https://netgamer.github.io/egg-gacha/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener">신비한 알 뽑기 — 8종 알, 6파츠 드래곤 부화</a></h3>
+          <h3 class="feed-title"><a href="https://netgamer.github.io/egg-gacha/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-cta-id="feed_egg_gacha_title" data-placement="feed" data-cta-label="피드 · 신비한 알 뽑기">신비한 알 뽑기 — 8종 알, 6파츠 드래곤 부화</a></h3>
         </article>
 
         <article class="feed-card" data-item="ai-youtube-blog" data-category="content" data-title="AI 유튜브 제작기">
-          <a class="feed-thumb" href="https://netgamer.github.io/ai-youtube-blog/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=feed_ai_youtube" target="_blank" rel="noopener" aria-label="AI 유튜브 제작기 — AI에게 유튜브 채널 맡기기">
+          <a class="feed-thumb" href="https://netgamer.github.io/ai-youtube-blog/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=feed_ai_youtube" target="_blank" rel="noopener" aria-label="AI 유튜브 제작기 — AI에게 유튜브 채널 맡기기" data-cta-id="feed_ai_youtube_thumb" data-placement="feed" data-cta-label="피드 · AI 유튜브 제작기 이미지">
             <img src="assets/feed-ai-youtube.webp" width="1280" height="800" alt="해 질 녘 스튜디오 책상 위, 영상 편집 타임라인이 켜진 모니터와 마이크, 헤드폰" loading="lazy" decoding="async" />
           </a>
           <p class="feed-cat">YOUTUBE</p>
-          <h3 class="feed-title"><a href="https://netgamer.github.io/ai-youtube-blog/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=feed_ai_youtube" target="_blank" rel="noopener">AI 유튜브 제작기 — AI에게 채널을 통째로 맡긴 23일 기록</a></h3>
+          <h3 class="feed-title"><a href="https://netgamer.github.io/ai-youtube-blog/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=feed_ai_youtube" target="_blank" rel="noopener" data-cta-id="feed_ai_youtube_title" data-placement="feed" data-cta-label="피드 · AI 유튜브 제작기">AI 유튜브 제작기 — AI에게 채널을 통째로 맡긴 23일 기록</a></h3>
         </article>
 
         <article class="feed-card" data-item="youtube-wzdpick" data-category="content" data-title="WZD Pick 유튜브">
-          <a class="feed-thumb" href="https://www.youtube.com/@wzd_pick?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" aria-label="WZD Pick 유튜브 채널 열기">
+          <a class="feed-thumb" href="https://www.youtube.com/@wzd_pick?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" aria-label="WZD Pick 유튜브 채널 열기" data-cta-id="feed_wzd_pick_thumb" data-placement="feed" data-cta-label="피드 · WZD Pick 유튜브 이미지">
             <img src="assets/wzd-pick.webp" width="1280" height="800" alt="WZD Pick 유튜브 썸네일 — 같은 히터인데 전기요금 2.4배?" loading="lazy" decoding="async" />
           </a>
           <p class="feed-cat">YOUTUBE</p>
-          <h3 class="feed-title"><a href="https://www.youtube.com/@wzd_pick?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener">WZD Pick — 스펙과 유지비를 숫자로 비교</a></h3>
+          <h3 class="feed-title"><a href="https://www.youtube.com/@wzd_pick?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" data-cta-id="feed_wzd_pick_title" data-placement="feed" data-cta-label="피드 · WZD Pick 유튜브">WZD Pick — 스펙과 유지비를 숫자로 비교</a></h3>
         </article>
 
         <article class="feed-card" data-item="naver-blog-wzdmaster" data-category="content" data-title="Threads · 네이버 블로그">
-          <a class="feed-thumb" href="https://blog.naver.com/wzdmaster?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" aria-label="네이버 블로그 WzdMaster 열기">
+          <a class="feed-thumb" href="https://blog.naver.com/wzdmaster?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" aria-label="네이버 블로그 WzdMaster 열기" data-cta-id="feed_naver_blog_thumb" data-placement="feed" data-cta-label="피드 · 네이버 블로그 이미지">
             <img src="assets/feed-journal.webp" width="1280" height="800" alt="따뜻한 스탠드 조명 아래 펼쳐진 빈 노트와 커피잔, 사진이 놓인 어두운 나무 책상" loading="lazy" decoding="async" />
           </a>
           <p class="feed-cat">
-            <a href="https://www.threads.com/@junho1?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" data-item="threads-junho1" data-category="content" data-title="Threads">THREADS</a>
+            <a href="https://www.threads.com/@junho1?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" data-item="threads-junho1" data-category="content" data-title="Threads" data-cta-id="feed_threads" data-placement="feed" data-cta-label="피드 · Threads">THREADS</a>
             <span aria-hidden="true">·</span>
-            <a href="https://blog.naver.com/wzdmaster?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" data-item="naver-blog-wzdmaster" data-category="content" data-title="네이버 블로그">NAVER BLOG</a>
+            <a href="https://blog.naver.com/wzdmaster?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" data-item="naver-blog-wzdmaster" data-category="content" data-title="네이버 블로그" data-cta-id="feed_naver_blog" data-placement="feed" data-cta-label="피드 · 네이버 블로그">NAVER BLOG</a>
           </p>
-          <h3 class="feed-title"><a href="https://blog.naver.com/wzdmaster?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener">만들며 남긴 기록과 실제 후기</a></h3>
+          <h3 class="feed-title"><a href="https://blog.naver.com/wzdmaster?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" data-cta-id="feed_blog_title" data-placement="feed" data-cta-label="피드 · 네이버 블로그 기록">만들며 남긴 기록과 실제 후기</a></h3>
         </article>
       </div>
     </div>
@@ -606,23 +643,23 @@
 <footer class="footer" data-placement="footer">
   <div class="footer-top">
     <div class="footer-brand">
-      <a class="footer-logo" href="#top" aria-label="WZD 맨 위로">WZD</a>
+      <a class="footer-logo" href="#top" aria-label="WZD 맨 위로" data-cta-id="footer_logo" data-placement="footer">WZD</a>
       <p class="footer-lead">게임, 앱, 음원, 그리고 동네 가게의 작은 일까지. 직접 만들고 직접 운영합니다.</p>
     </div>
 
     <nav class="footer-col" aria-labelledby="f-games">
       <h3 id="f-games">게임</h3>
       <ul>
-        <li><a href="https://netgamer.github.io/dragon-survivor/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-item="dragon-survivor-web" data-category="game" data-title="드래곤 서바이버">드래곤 서바이버</a></li>
-        <li><a href="https://netgamer.github.io/dragon-survivor/landing/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-item="dragon-survivor-landing" data-category="game" data-title="드래곤 서바이버 설치 안내">드래곤 서바이버 설치 안내</a></li>
-        <li><a href="https://netgamer.github.io/egg-gacha/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-item="egg-gacha" data-category="game" data-title="신비한 알 뽑기">신비한 알 뽑기</a></li>
+        <li><a href="https://netgamer.github.io/dragon-survivor/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-item="dragon-survivor-web" data-category="game" data-title="드래곤 서바이버" data-cta-id="footer_dragon" data-placement="footer" data-cta-label="푸터 · 드래곤 서바이버">드래곤 서바이버</a></li>
+        <li><a href="https://netgamer.github.io/dragon-survivor/landing/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-item="dragon-survivor-landing" data-category="game" data-title="드래곤 서바이버 설치 안내" data-cta-id="footer_dragon_landing" data-placement="footer" data-cta-label="푸터 · 드래곤 서바이버 설치 안내">드래곤 서바이버 설치 안내</a></li>
+        <li><a href="https://netgamer.github.io/egg-gacha/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-item="egg-gacha" data-category="game" data-title="신비한 알 뽑기" data-cta-id="footer_egg_gacha" data-placement="footer" data-cta-label="푸터 · 신비한 알 뽑기">신비한 알 뽑기</a></li>
       </ul>
     </nav>
 
     <nav class="footer-col" aria-labelledby="f-apps">
       <h3 id="f-apps">앱</h3>
       <ul>
-        <li><a href="https://netgamer.github.io/live-sub/landing/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=livesub" target="_blank" rel="noopener" data-item="livesub-landing" data-category="app" data-title="LiveSub">LiveSub</a></li>
+        <li><a href="https://netgamer.github.io/live-sub/landing/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=livesub" target="_blank" rel="noopener" data-item="livesub-landing" data-category="app" data-title="LiveSub" data-cta-id="footer_livesub" data-placement="footer" data-cta-label="푸터 · LiveSub">LiveSub</a></li>
         <li><span class="f-private" data-item="asset-sync" data-category="app" data-title="자산싱크">자산싱크<em>비공개</em></span></li>
       </ul>
     </nav>
@@ -630,27 +667,27 @@
     <nav class="footer-col" aria-labelledby="f-service">
       <h3 id="f-service">서비스</h3>
       <ul>
-        <li><a href="https://netgamer.github.io/daangn-agency/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=daangn_agency&amp;utm_content=landing" target="_blank" rel="noopener" data-item="daangn-agency" data-category="service" data-title="당근 비즈프로필 운영 대행">당근 비즈프로필 운영 대행</a></li>
-        <li><a href="https://netgamer.github.io/daangn-agency/check/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=daangn_agency&amp;utm_content=hub_footer" target="_blank" rel="noopener" data-item="daangn-check" data-category="service" data-title="당근 비즈프로필 무료 자가진단 5항목">당근 비즈프로필 무료 자가진단</a></li>
-        <li><a href="https://kmong.com/gig/930340?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=kmong_930340" target="_blank" rel="noopener" data-item="kmong-930340" data-category="service" data-title="크몽 #930340">크몽 #930340</a></li>
+        <li><a href="https://netgamer.github.io/daangn-agency/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=daangn_agency&amp;utm_content=landing" target="_blank" rel="noopener" data-item="daangn-agency" data-category="service" data-title="당근 비즈프로필 운영 대행" data-cta-id="footer_daangn" data-placement="footer" data-cta-label="푸터 · 당근 비즈프로필 운영 대행">당근 비즈프로필 운영 대행</a></li>
+        <li><a href="https://netgamer.github.io/daangn-agency/check/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=daangn_agency&amp;utm_content=hub_footer" target="_blank" rel="noopener" data-item="daangn-check" data-category="service" data-title="당근 비즈프로필 무료 자가진단 5항목" data-cta-id="footer_daangn_check" data-placement="footer" data-cta-label="푸터 · 당근 무료 자가진단">당근 비즈프로필 무료 자가진단</a></li>
+        <li><a href="https://kmong.com/gig/930340?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=kmong_930340&amp;utm_content=hub_footer_kmong" target="_blank" rel="noopener" data-item="kmong-930340" data-category="service" data-title="크몽 #930340" data-cta-id="footer_kmong" data-placement="footer" data-cta-label="푸터 · 크몽 #930340">크몽 #930340</a></li>
       </ul>
     </nav>
 
     <nav class="footer-col" aria-labelledby="f-channels">
       <h3 id="f-channels">채널</h3>
       <ul>
-        <li><a href="https://www.youtube.com/@wzd_pick?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" data-item="youtube-wzdpick" data-category="content" data-title="WZD Pick 유튜브">WZD Pick 유튜브</a></li>
-        <li><a href="https://blog.naver.com/wzdmaster?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" data-item="naver-blog-wzdmaster" data-category="content" data-title="네이버 블로그">네이버 블로그</a></li>
-        <li><a href="https://www.threads.com/@junho1?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" data-item="threads-junho1" data-category="content" data-title="Threads">Threads</a></li>
+        <li><a href="https://www.youtube.com/@wzd_pick?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" data-item="youtube-wzdpick" data-category="content" data-title="WZD Pick 유튜브" data-cta-id="footer_wzd_youtube" data-placement="footer" data-cta-label="푸터 · WZD Pick 유튜브">WZD Pick 유튜브</a></li>
+        <li><a href="https://blog.naver.com/wzdmaster?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" data-item="naver-blog-wzdmaster" data-category="content" data-title="네이버 블로그" data-cta-id="footer_naver_blog" data-placement="footer" data-cta-label="푸터 · 네이버 블로그">네이버 블로그</a></li>
+        <li><a href="https://www.threads.com/@junho1?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" data-item="threads-junho1" data-category="content" data-title="Threads" data-cta-id="footer_threads" data-placement="footer" data-cta-label="푸터 · Threads">Threads</a></li>
       </ul>
     </nav>
 
     <nav class="footer-col" aria-labelledby="f-records">
       <h3 id="f-records">기록</h3>
       <ul>
-        <li><a href="https://netgamer.github.io/dragon-survivor-blog/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-item="dragon-survivor-blog" data-category="content" data-title="드래곤 서바이버 제작 일지">드래곤 서바이버 제작 일지</a></li>
-        <li><a href="https://netgamer.github.io/wzd-music/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" data-item="wzd-music" data-category="content" data-title="WZD 음원 · Pick">WZD 음원 · Pick</a></li>
-        <li><a href="https://netgamer.github.io/ai-youtube-blog/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" data-item="ai-youtube-blog" data-category="content" data-title="AI 유튜브 제작기">AI 유튜브 제작기</a></li>
+        <li><a href="https://netgamer.github.io/dragon-survivor-blog/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-item="dragon-survivor-blog" data-category="content" data-title="드래곤 서바이버 제작 일지" data-cta-id="footer_dragon_blog" data-placement="footer" data-cta-label="푸터 · 드래곤 서바이버 제작 일지">드래곤 서바이버 제작 일지</a></li>
+        <li><a href="https://netgamer.github.io/wzd-music/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" data-item="wzd-music" data-category="content" data-title="WZD 음원 · Pick" data-cta-id="footer_wzd_music" data-placement="footer" data-cta-label="푸터 · WZD 음원 · Pick">WZD 음원 · Pick</a></li>
+        <li><a href="https://netgamer.github.io/ai-youtube-blog/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" data-item="ai-youtube-blog" data-category="content" data-title="AI 유튜브 제작기" data-cta-id="footer_ai_youtube" data-placement="footer" data-cta-label="푸터 · AI 유튜브 제작기">AI 유튜브 제작기</a></li>
       </ul>
     </nav>
   </div>
@@ -658,7 +695,7 @@
   <div class="footer-bottom-wrap">
     <div class="footer-bottom">
       <p>© 2026 WZD</p>
-      <p>외부 링크에는 utm_source=wzd_hub가 붙습니다. 링크 확인 2026년 12월 19일.</p>
+      <p>외부 링크에는 기본 utm_source=wzd_hub·utm_medium=referral이 붙고, 유입 UTM이 있으면 utm_source·utm_medium만 이어받습니다. 링크 확인 2026년 12월 20일.</p>
     </div>
   </div>
 </footer>
@@ -667,9 +704,47 @@
 (function () {
   "use strict";
   // GA4 속성 G-D2D4ZETDX8 — 허브 페이지 전용(앱·미니앱 번들에는 넣지 않는다)
-  var UTM = { source: "wzd_hub", medium: "referral" };
-  var HUB_VERSION = "v3.2-2026-12-19";
+  var HUB_VERSION = "v3.3-2026-12-20";
   var ITEM_TOTAL = 13;
+  var DEFAULT_UTM = { source: "wzd_hub", medium: "referral" };
+
+  // 유입 UTM: URL의 utm_* 를 우선 반영하고, 없으면 허브 기본값(wzd_hub/referral)을 쓴다.
+  var q = null;
+  try { q = new URLSearchParams(location.search); } catch (e) { q = null; }
+  function rawParam(name) {
+    if (!q) return "";
+    var v = q.get(name);
+    return v === null ? "" : String(v).trim();
+  }
+  var UTM = {
+    source: rawParam("utm_source") || DEFAULT_UTM.source,
+    medium: rawParam("utm_medium") || DEFAULT_UTM.medium,
+    campaign: rawParam("utm_campaign") || "wzd_hub",
+    content: rawParam("utm_content") || ""
+  };
+
+  // 아웃바운드 UTM 정규화: 유입 utm_source/utm_medium만 이어받고
+  // 목적지 링크의 utm_campaign/utm_content(드래곤·LiveSub·WZD Music·크몽·당근 등)는 덮어쓰지 않는다.
+  function isOwnHub(a) {
+    var p = a.pathname || "";
+    return a.hostname === location.hostname && (p === "/wzd-hub/" || p === "/wzd-hub" || p.indexOf("/wzd-hub/") === 0);
+  }
+  (function normalizeOutboundUtm() {
+    var inSource = rawParam("utm_source");
+    var inMedium = rawParam("utm_medium");
+    if (!inSource && !inMedium) return;
+    [].slice.call(document.querySelectorAll("a[href]")).forEach(function (a) {
+      if (!/^https?:/i.test(a.href)) return;
+      if (isOwnHub(a)) return;
+      try {
+        var u = new URL(a.href);
+        if (!u.searchParams.has("utm_source") && !u.searchParams.has("utm_medium") && !u.searchParams.has("utm_campaign")) return;
+        if (inSource) u.searchParams.set("utm_source", inSource);
+        if (inMedium) u.searchParams.set("utm_medium", inMedium);
+        a.setAttribute("href", u.href);
+      } catch (e) {}
+    });
+  })();
 
   function deviceType() {
     var w = window.innerWidth || 0;
@@ -687,7 +762,9 @@
       device_type: deviceType(),
       viewport: window.innerWidth + "x" + window.innerHeight,
       utm_source: UTM.source,
-      utm_medium: UTM.medium
+      utm_medium: UTM.medium,
+      utm_campaign: UTM.campaign,
+      utm_content: UTM.content || "(not_set)"
     };
     if (params) for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) payload[k] = params[k];
     try { if (typeof window.gtag === "function") window.gtag("event", name, payload); } catch (e) {}
@@ -696,9 +773,11 @@
   /* ── 발매 D-day (KST 기준) — 「내 마음 같지 않네요」 2026-12-29 ── */
   var releaseDday = null;
   var ddayEls = [].slice.call(document.querySelectorAll("[data-dday][data-release]"));
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  var nowD = new Date();
+  var kstD = new Date(nowD.getTime() + (9 * 3600000));
+  var kstDateText = kstD.getUTCFullYear() + "-" + pad2(kstD.getUTCMonth() + 1) + "-" + pad2(kstD.getUTCDate());
   if (ddayEls.length) {
-    var nowD = new Date();
-    var kstD = new Date(nowD.getTime() + (9 * 3600000));
     var todayNum = Math.floor(Date.UTC(kstD.getUTCFullYear(), kstD.getUTCMonth(), kstD.getUTCDate()) / 86400000);
     var parts = (ddayEls[0].getAttribute("data-release") || "").split("-");
     if (parts.length === 3) {
@@ -707,6 +786,7 @@
       ddayEls.forEach(function (el) { el.textContent = ddayText; });
     }
   }
+  [].slice.call(document.querySelectorAll("[data-dday-date]")).forEach(function (el) { el.textContent = kstDateText; });
 
   track("hub_view", { placement: "hub", item_count: ITEM_TOTAL, categories: "game,app,service,content", release_d_day: releaseDday !== null && releaseDday > 0 ? releaseDday : 0 });
 
@@ -787,8 +867,89 @@
     start();
   }
 
+  /* ── 공유 CTA (링크 복사·네이티브 공유, 유입 UTM 유지) ── */
+  function cleanText(el) {
+    return (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
+  }
+  function shareUrl() {
+    var base = location.origin + location.pathname;
+    var content = rawParam("utm_content") || "share";
+    return base
+      + "?utm_source=" + encodeURIComponent(UTM.source)
+      + "&utm_medium=" + encodeURIComponent(UTM.medium)
+      + "&utm_campaign=" + encodeURIComponent("wzd_hub")
+      + "&utm_content=" + encodeURIComponent(content);
+  }
+  var SHARE_TEXT = "WZD — 게임 · 앱 · 음악 · 서비스 허브";
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-9999px"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) { return false; }
+  }
+  var toastTimer = null;
+  function showShareToast(ok) {
+    var box = document.getElementById("shareToast");
+    if (!box) return;
+    box.innerHTML = ok ? "<b>복사 완료</b>공유 링크를 복사했어요. 유입 UTM이 함께 유지됩니다." : "<b>복사 실패</b>주소창의 링크를 복사해 주세요.";
+    box.classList.add("is-on");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { box.classList.remove("is-on"); }, 3600);
+  }
+  function doCopy(ctaEl, method) {
+    var url = shareUrl();
+    var ctaId = ctaEl.getAttribute("data-cta-id") || "";
+    var placement = ctaEl.getAttribute("data-placement") || "";
+    var done = function (ok) {
+      showShareToast(ok);
+      track("share_click", { cta_id: ctaId, placement: placement, method: method, share_url: url, share_result: ok ? "copied" : "failed" });
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(fallbackCopy(url)); });
+    } else {
+      done(fallbackCopy(url));
+    }
+  }
+  function doNative(ctaEl) {
+    var url = shareUrl();
+    var ctaId = ctaEl.getAttribute("data-cta-id") || "";
+    var placement = ctaEl.getAttribute("data-placement") || "";
+    if (navigator.share) {
+      navigator.share({ title: document.title, text: SHARE_TEXT, url: url }).then(function () {
+        track("share_click", { cta_id: ctaId, placement: placement, method: "native", share_url: url, share_result: "shared" });
+      }, function (err) {
+        if (err && err.name === "AbortError") {
+          track("share_click", { cta_id: ctaId, placement: placement, method: "native", share_url: url, share_result: "cancelled" });
+        } else {
+          doCopy(ctaEl, "copy_fallback");
+        }
+      });
+    } else {
+      doCopy(ctaEl, "copy_fallback");
+    }
+  }
+  function handleShare(el) {
+    var ctaId = el.getAttribute("data-cta-id") || "share";
+    track("cta_click", {
+      cta_id: ctaId,
+      cta_type: el.getAttribute("data-cta-type") || "share",
+      placement: el.getAttribute("data-placement") || "",
+      cta_text: cleanText(el),
+      outbound: false
+    });
+    if (el.getAttribute("data-share") === "copy") doCopy(el, "copy");
+    else doNative(el);
+  }
+
   /* ── 클릭 계측 ── */
   document.addEventListener("click", function (e) {
+    var shareEl = e.target && e.target.closest ? e.target.closest("[data-share]") : null;
+    if (shareEl) { handleShare(shareEl); return; }
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
     if (!a) return;
     var href = a.href || "";
