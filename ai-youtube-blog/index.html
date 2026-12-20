@@ -151,6 +151,9 @@ mark{background:var(--y);color:#111;padding:0 4px;border-radius:3px}
 .top .kick{font-weight:700;font-size:15px;margin-bottom:12px}
 .top h1{font-size:clamp(36px,6vw,64px);max-width:15ch}
 .top .lead{font-size:clamp(17px,2vw,20px);max-width:44ch;margin:18px 0 26px}
+.top-quick{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 22px;font-size:15px;font-weight:700}
+.top-quick a{display:inline-flex;align-items:center;min-height:44px;color:#111;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.top-quick a:hover,.top-quick a:focus-visible{text-decoration-thickness:3px}
 .mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .mosaic img{border-radius:8px;box-shadow:0 2px 0 #0002}
 @media(max-width:640px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -170,6 +173,11 @@ nav.toc a:hover{text-decoration:underline;text-decoration-color:var(--y);text-de
     <div class="kick">WZD Pick 제작 일지 · 2026년 12월</div>
     <h1>AI에게 유튜브 채널을 통째로 맡겨 봤다</h1>
     <p class="lead">기획·대본·검수는 Claude가, 3D·썸네일·업로드·예약은 내 PC가. 11월 25일부터 12월 17일까지 23일. 처음 2주는 영상을 한 편씩 손으로 만들며 스타일과 진행자를 다듬었고, 남은 열흘은 그걸 공장으로 바꿔 매일 새벽 한 편씩 만들어 저녁 7시에 공개 예약하는 데까지 왔다.</p>
+    <nav class="top-quick" aria-label="글 바로가기">
+      <a href="#towatch" data-cta-id="top_towatch" data-placement="top" data-cta-type="anchor">↓ 영상 보러 가기</a>
+      <a href="https://www.youtube.com/@wzd_pick?sub_confirmation=1&amp;utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=top_subscribe" target="_blank" rel="noopener" data-cta-id="top_subscribe" data-placement="top" data-cta-type="youtube_subscribe">WZD Pick 구독</a>
+      <a href="https://netgamer.github.io/wzd-hub/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_hub&amp;utm_content=top_hub" target="_blank" rel="noopener" data-cta-id="top_hub" data-placement="top" data-cta-type="wzd_hub">WZD 허브</a>
+    </nav>
     <div class="mosaic">
       <img src="img/k_thumb_A.jpg" alt="김치냉장고 썸네일: 한밤중 15층 범인은 집 안에">
       <img src="img/k_thumb_B.jpg" alt="김치냉장고 썸네일: 리콜 6년째 또 불났다">
@@ -615,7 +623,7 @@ Finish with a short report: topic, title, scheduled time, links, how to cancel, 
 <script>
 (function () {
   "use strict";
-  var BLOG_VERSION = "v1.1.0-2026-12-20";
+  var BLOG_VERSION = "v1.2.0-2026-12-20";
   var DEFAULT_UTM = { source: "web_landing", medium: "referral" };
   var q = null;
   try { q = new URLSearchParams(location.search); } catch (e) { q = null; }

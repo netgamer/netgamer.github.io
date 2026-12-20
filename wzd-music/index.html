@@ -57,6 +57,7 @@
     --serif:"Noto Serif KR","Nanum Myeongjo",Batang,serif;
   }
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   html{scroll-behavior:smooth; scroll-padding-top:var(--header-h); -webkit-text-size-adjust:100%; overflow-x:clip}
   body{
     margin:0; background:var(--white); color:var(--ink);
@@ -191,6 +192,26 @@
     transition:background .2s ease, color .2s ease;
   }
   .pre-btn:hover,.pre-btn:focus-visible{background:var(--ink); color:#fff}
+  /* ── 발매 스위치(release-config.json: released=true) 활성 시 표시 ── */
+  .rel-bar{
+    margin-top:clamp(28px, 3vw, 44px); padding:20px 0; border-top:1px solid var(--hair); border-bottom:1px solid var(--hair);
+    display:flex; flex-direction:column; gap:16px;
+  }
+  .rel-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; font-size:14px; line-height:1.65; color:var(--muted)}
+  .rel-head b{color:var(--ink); font-weight:700; letter-spacing:.04em; white-space:nowrap}
+  .stream-grid{display:flex; flex-wrap:wrap; gap:10px}
+  .stream-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    min-width:44px; height:46px; padding:0 20px; font-family:inherit; font-size:13.5px; font-weight:600; letter-spacing:.01em;
+    color:var(--ink); background:transparent; border:1px solid var(--ink); white-space:nowrap; cursor:pointer;
+    transition:background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  a.stream-btn:hover,a.stream-btn:focus-visible{background:var(--ink); color:#fff}
+  .stream-btn.is-off{color:var(--faint); border-color:var(--hair); cursor:default}
+  .rel-preview{display:flex; flex-direction:column; gap:8px}
+  .rel-preview-label{font-size:12.5px; font-weight:600; letter-spacing:.04em; color:var(--faint)}
+  .rel-preview audio{width:100%; max-width:520px; height:46px}
+  .rel-preview iframe{width:100%; max-width:640px; aspect-ratio:16 / 9; height:auto; border:0; background:#0c0c0c}
   .toast{
     position:fixed; left:50%; bottom:28px; transform:translate(-50%, 14px); z-index:200;
     max-width:min(92vw, 480px); padding:13px 18px; background:#111; color:#fff;
@@ -478,9 +499,10 @@
     <div class="hero-inner">
       <h1 class="hero-title">내 마음 같지 않네요</h1>
       <p class="hero-sub">2026.12.29 RELEASE · WZDMASTER</p>
-      <p class="hero-dday">발매까지 <span class="dday" data-dday>D-8</span></p>
+      <p class="hero-dday"><span data-dday-prefix>발매까지</span> <span class="dday" data-dday>D-8</span></p>
       <div class="hero-actions">
-        <a class="hero-btn is-primary" href="https://www.youtube.com/@wzd_pick?sub_confirmation=1&amp;utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=hero_subscribe" target="_blank" rel="noopener"
+        <a class="hero-btn" id="heroListen" href="#release" hidden data-cta-id="hero_listen" data-placement="hero" data-cta-type="anchor">지금 듣기</a>
+        <a class="hero-btn is-primary" id="heroSubscribe" href="https://www.youtube.com/@wzd_pick?sub_confirmation=1&amp;utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=hero_subscribe" target="_blank" rel="noopener"
            data-outbound data-base="https://www.youtube.com/@wzd_pick?sub_confirmation=1" data-campaign="wzd_music" data-content="hero_subscribe"
            data-cta-id="hero_subscribe" data-placement="hero" data-cta-type="youtube_subscribe">WZD Pick 구독</a>
         <a class="hero-btn" href="#release" data-cta-id="hero_release_info" data-placement="hero" data-cta-type="anchor">발매 정보 보기</a>
@@ -513,7 +535,7 @@
             <div class="fact-n" role="cell">WZD Master · 싱글</div>
           </div>
           <div class="fact-row" role="row">
-            <div class="fact-k" role="rowheader">발매 예정일</div>
+            <div class="fact-k" role="rowheader" data-release-date-label>발매 예정일</div>
             <div class="fact-v" role="cell">2026년 12월 29일 (화)</div>
             <div class="fact-n" role="cell"><span data-dday-date>2026-12-21</span> 기준 <span class="dday" data-dday>D-8</span></div>
           </div>
@@ -534,15 +556,15 @@
           </div>
           <div class="fact-row" role="row">
             <div class="fact-k" role="rowheader">발매 상태</div>
-            <div class="fact-v" role="cell">발매 대기 — Pending Moderation</div>
-            <div class="fact-n" role="cell">2026-12-15 10:03 KST 무료 배급 최종 제출 · 스토어 37곳 전송 예정</div>
+            <div class="fact-v" role="cell" data-release-state-text>발매 대기 — Pending Moderation</div>
+            <div class="fact-n" role="cell" data-release-state-note>2026-12-15 10:03 KST 무료 배급 최종 제출 · 스토어 37곳 전송 예정</div>
           </div>
           <div class="fact-row" role="row">
             <div class="fact-k" role="rowheader">장르 · 언어</div>
             <div class="fact-v" role="cell">Pop · 한국어 · 전체이용가</div>
             <div class="fact-n" role="cell">RouteNote 제출 정보</div>
           </div>
-          <div class="fact-row" role="row">
+          <div class="fact-row" role="row" data-prerelease-only>
             <div class="fact-k" role="rowheader">확인 전</div>
             <div class="fact-v" role="cell">음원 스트리밍 링크 · 가사 · 공개 시각</div>
             <div class="fact-n" role="cell">공개되는 대로 이 페이지에 반영합니다</div>
@@ -550,12 +572,22 @@
         </div>
       </div>
 
-      <div class="pre-bar">
+      <div class="pre-bar" id="preBar">
         <div class="pre-copy">
           <b>발매 전</b>
           <span>음원은 아직 공개되지 않았습니다. 미리듣기와 공식 스트리밍 링크는 발매가 확인되는 대로 이 페이지에 연결합니다.</span>
         </div>
         <button type="button" class="pre-btn" id="playerPlay" data-prerelease="player" data-cta-id="prerelease_player" data-placement="release" data-cta-type="prerelease" aria-describedby="playerNotice">미리듣기 준비 중 — 발매 전</button>
+      </div>
+
+      <!-- 발매 스위치(release-config.json: released=true) 활성 시 표시 — 기본(발매 전)에서는 숨김 -->
+      <div class="rel-bar" id="releaseBar" hidden>
+        <div class="rel-head">
+          <b>발매 완료</b>
+          <span id="releaseBarCopy">스트리밍 서비스에서 「내 마음 같지 않네요」를 지금 들을 수 있습니다.</span>
+        </div>
+        <div class="stream-grid" id="streamLinks" role="list" aria-label="스트리밍 서비스에서 듣기"></div>
+        <div class="rel-preview" id="previewPlayer" hidden></div>
       </div>
 
       <div class="share-bar" id="share">
@@ -886,7 +918,7 @@
   <div class="footer-bottom-wrap">
     <div class="footer-bottom">
       <p>© 2026 WZD</p>
-      <p class="f-note">곡 정보는 2026-12-18 기준 확인된 사실만 담았습니다. 음원 링크·가사 등 아직 공개되지 않은 항목은 확인되는 대로 업데이트합니다. 외부 링크에는 utm_source=web_landing이 붙습니다.</p>
+      <p class="f-note" id="footerNote">곡 정보는 2026-12-18 기준 확인된 사실만 담았습니다. 음원 링크·가사 등 아직 공개되지 않은 항목은 확인되는 대로 업데이트합니다. 외부 링크에는 utm_source=web_landing이 붙습니다.</p>
     </div>
   </div>
 </footer>
@@ -895,10 +927,13 @@
 (function () {
   "use strict";
 
-  var LANDING_VERSION = "v2.4-2026-12-20";
+  var LANDING_VERSION = "v2.5-2026-12-20";
   var RELEASE_DATE = "2026-12-29";
   var TRACK_TITLE = "내 마음 같지 않네요";
   var DEFAULT_UTM = { source: "web_landing", medium: "referral", campaign: "wzd_music" };
+  var RELEASE_CONFIG_URL = "release-config.json";
+  var PLATFORM_ORDER = ["spotify", "apple_music", "youtube_music", "melon", "genie", "flo"];
+  var PLATFORM_LABEL = { spotify: "Spotify", apple_music: "Apple Music", youtube_music: "YouTube Music", melon: "Melon", genie: "Genie", flo: "FLO" };
 
   // 유입 UTM: URL의 utm_* 를 우선 반영하고, 없으면 이 페이지의 기본값(web_landing/referral/wzd_music)을 쓴다.
   var q = null;
@@ -990,21 +1025,185 @@
   var kstDateText = kst.getUTCFullYear() + "-" + pad2(kst.getUTCMonth() + 1) + "-" + pad2(kst.getUTCDate());
   [].slice.call(document.querySelectorAll("[data-dday-date]")).forEach(function (el) { el.textContent = kstDateText; });
 
-  /* ── 페이지 진입 계측(각 1회) ── */
-  track("landing_view", {
-    track_title: TRACK_TITLE,
-    release_date: RELEASE_DATE,
-    release_state: "pending",
-    d_day: dday > 0 ? dday : 0
-  });
-  track("music_page_view", {
-    track_title: TRACK_TITLE,
-    release_date: RELEASE_DATE,
-    release_state: "pending",
-    d_day: dday > 0 ? dday : 0,
-    video_count: document.querySelectorAll(".video-card").length,
-    short_count: document.querySelectorAll(".short-card").length
-  });
+  /* ── 페이지 진입 계측(각 1회) — release-config.json 판정 뒤 1회 발화 ── */
+  var viewEmitted = false;
+  function emitViewEvents(state) {
+    if (viewEmitted) return;
+    viewEmitted = true;
+    track("landing_view", {
+      track_title: TRACK_TITLE,
+      release_date: RELEASE_DATE,
+      release_state: state,
+      d_day: dday > 0 ? dday : 0
+    });
+    track("music_page_view", {
+      track_title: TRACK_TITLE,
+      release_date: RELEASE_DATE,
+      release_state: state,
+      d_day: dday > 0 ? dday : 0,
+      video_count: document.querySelectorAll(".video-card").length,
+      short_count: document.querySelectorAll(".short-card").length
+    });
+  }
+
+  /* ── 발매 스위치: wzd-music/release-config.json ──
+     - 기본(released:false)이면 아무것도 바꾸지 않아 기존 "발매 전" 화면 그대로.
+     - released:true 이면 스트리밍 버튼·미리듣기·발매 배지를 즉시 렌더한다(JSON/스위치만으로 전환). */
+  function safeHttpsUrl(u) {
+    if (typeof u !== "string") return "";
+    var s = u.trim();
+    return /^https:\/\/[^\s]+$/i.test(s) ? s : "";
+  }
+  function renderStreamLinks(cfg) {
+    var box = document.getElementById("streamLinks");
+    if (!box) return 0;
+    box.innerHTML = "";
+    var plats = (cfg && cfg.platforms) || {};
+    var active = 0;
+    PLATFORM_ORDER.forEach(function (key) {
+      var p = plats[key] || {};
+      var label = String(p.label || PLATFORM_LABEL[key] || key);
+      var url = safeHttpsUrl(p.url);
+      var el;
+      if (url) {
+        el = document.createElement("a");
+        el.className = "stream-btn";
+        el.setAttribute("href", url);
+        el.setAttribute("data-outbound", "");
+        el.setAttribute("data-base", url);
+        el.setAttribute("data-campaign", "wzd_music");
+        el.setAttribute("data-content", "stream_" + key);
+        el.setAttribute("data-cta-id", "stream_" + key);
+        el.setAttribute("data-placement", "release");
+        el.setAttribute("data-cta-type", "streaming");
+        el.setAttribute("data-stream", key);
+        el.setAttribute("target", "_blank");
+        el.setAttribute("rel", "noopener");
+        el.setAttribute("role", "listitem");
+        el.textContent = label;
+        el.setAttribute("href", buildOutboundUrl(el));
+        active++;
+      } else {
+        el = document.createElement("span");
+        el.className = "stream-btn is-off";
+        el.setAttribute("role", "listitem");
+        el.setAttribute("aria-disabled", "true");
+        el.setAttribute("data-stream", key);
+        el.textContent = label + " · 준비 중";
+      }
+      box.appendChild(el);
+    });
+    box.setAttribute("data-active-count", String(active));
+    return active;
+  }
+  function renderPreviewPlayer(cfg) {
+    var box = document.getElementById("previewPlayer");
+    if (!box) return false;
+    var pv = (cfg && cfg.preview) || {};
+    var audioUrl = safeHttpsUrl(pv.audio_url);
+    var embedUrl = safeHttpsUrl(pv.embed_url);
+    box.innerHTML = "";
+    if (audioUrl) {
+      var lab = document.createElement("span");
+      lab.className = "rel-preview-label";
+      lab.textContent = pv.title ? String(pv.title) : "미리듣기";
+      var audio = document.createElement("audio");
+      audio.id = "previewAudio";
+      audio.controls = true;
+      audio.preload = "metadata";
+      audio.src = audioUrl;
+      audio.setAttribute("data-cta-id", "preview_audio");
+      audio.addEventListener("play", function () {
+        track("preview_play", { cta_id: "preview_audio", preview_type: "audio", track_title: TRACK_TITLE, release_state: "released" });
+      });
+      box.appendChild(lab);
+      box.appendChild(audio);
+      box.hidden = false;
+      return true;
+    }
+    if (embedUrl) {
+      var fr = document.createElement("iframe");
+      fr.id = "previewEmbed";
+      fr.src = embedUrl;
+      fr.loading = "lazy";
+      fr.title = pv.title ? String(pv.title) : "미리듣기 플레이어";
+      fr.setAttribute("allow", "autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen");
+      fr.setAttribute("allowfullscreen", "");
+      fr.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      box.appendChild(fr);
+      box.hidden = false;
+      return true;
+    }
+    box.hidden = true;
+    return false;
+  }
+  function applyReleaseMode(cfg) {
+    /* 배지: 발매일 당일·이전(예약 전환) D-DAY, 발매일 다음 날부터 발매 완료 */
+    var badge = todayNum > targetNum ? "발매 완료" : "D-DAY";
+    ddayEls.forEach(function (el) { el.textContent = badge; });
+    [].slice.call(document.querySelectorAll("[data-dday-prefix]")).forEach(function (el) { el.hidden = true; });
+    [].slice.call(document.querySelectorAll("[data-dday-date]")).forEach(function (el) { el.textContent = RELEASE_DATE; });
+    [].slice.call(document.querySelectorAll("[data-prerelease-only]")).forEach(function (el) { el.hidden = true; });
+    var dateLabel = document.querySelector("[data-release-date-label]");
+    if (dateLabel) dateLabel.textContent = "발매일";
+    var plats = (cfg && cfg.platforms) || {};
+    var activeNames = PLATFORM_ORDER.filter(function (k) {
+      var p = plats[k] || {};
+      return !!safeHttpsUrl(p.url);
+    }).map(function (k) {
+      var p = plats[k] || {};
+      return String(p.label || PLATFORM_LABEL[k] || k);
+    });
+    var statusText = document.querySelector("[data-release-state-text]");
+    if (statusText) statusText.textContent = "발매 완료 — 스트리밍 공개 중";
+    var statusNote = document.querySelector("[data-release-state-note]");
+    if (statusNote) statusNote.textContent = activeNames.length
+      ? ("발매일 " + RELEASE_DATE + " · " + activeNames.join(" · "))
+      : ("발매일 " + RELEASE_DATE + " · 스트리밍 링크 순차 연결");
+    var preBar = document.getElementById("preBar");
+    if (preBar) preBar.hidden = true;
+    var relBar = document.getElementById("releaseBar");
+    if (relBar) relBar.hidden = false;
+    var heroListen = document.getElementById("heroListen");
+    if (heroListen) { heroListen.hidden = false; heroListen.classList.add("is-primary"); }
+    var heroSubscribe = document.getElementById("heroSubscribe");
+    if (heroSubscribe) heroSubscribe.classList.remove("is-primary");
+    var footerNote = document.getElementById("footerNote");
+    if (footerNote) footerNote.textContent = "곡 정보는 RouteNote 제출 정보 기준입니다. 스트리밍 링크에는 utm_source=web_landing이 붙습니다.";
+    renderStreamLinks(cfg);
+    renderPreviewPlayer(cfg);
+    SHARE_TEXT = "「내 마음 같지 않네요」 2026.12.29 발매 — WZD Master";
+    document.title = "「내 마음 같지 않네요」 — WZD MUSIC · 2026.12.29 발매";
+    document.documentElement.setAttribute("data-release-state", "released");
+    track("release_mode_on", {
+      track_title: TRACK_TITLE,
+      release_date: RELEASE_DATE,
+      release_state: "released",
+      d_day_badge: badge,
+      platform_count: activeNames.length,
+      has_preview: !!(safeHttpsUrl((cfg.preview || {}).audio_url) || safeHttpsUrl((cfg.preview || {}).embed_url))
+    });
+  }
+  var releaseConfigSettled = false;
+  function settleReleaseConfig(cfg) {
+    if (releaseConfigSettled) return;
+    releaseConfigSettled = true;
+    var released = !!(cfg && cfg.released === true);
+    emitViewEvents(released ? "released" : "pending");
+    if (released) applyReleaseMode(cfg);
+  }
+  function loadReleaseConfig() {
+    var url = RELEASE_CONFIG_URL;
+    try { url = new URL(RELEASE_CONFIG_URL, location.href).toString(); } catch (e) {}
+    if (typeof window.fetch !== "function") { settleReleaseConfig(null); return; }
+    /* 같은 출처의 정적 JSON — 캐시는 no-store, 실패(404·오프라인 등)하면 기존 "발매 전" 화면 그대로. */
+    window.fetch(url, { cache: "no-store" })
+      .then(function (res) { if (!res.ok) throw new Error("release-config " + res.status); return res.json(); })
+      .then(function (cfg) { settleReleaseConfig(cfg); })
+      .catch(function () { settleReleaseConfig(null); });
+    setTimeout(function () { settleReleaseConfig(null); }, 1500);
+  }
+  loadReleaseConfig();
 
   /* ── 클릭 계측 + 발매 전 안내 ── */
   function cleanText(el) {
