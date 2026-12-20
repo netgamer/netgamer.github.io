@@ -57,6 +57,7 @@
     --serif:"Noto Serif KR","Nanum Myeongjo",Batang,serif;
   }
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   html{scroll-behavior:smooth; scroll-padding-top:var(--header-h); -webkit-text-size-adjust:100%; overflow-x:clip}
   body{
     margin:0; background:var(--white); color:var(--ink);
@@ -495,7 +496,7 @@
       <div class="slide-inner">
         <h2 class="slide-title">WZD Pick · 내 마음 같지 않네요</h2>
         <p class="slide-sub">WZD STUDIO &amp; MUSIC</p>
-        <p class="slide-meta">발매까지 <b data-dday data-release="2026-12-29">D-8</b></p>
+        <p class="slide-meta"><span data-dday-prefix>발매일</span> <b data-dday data-release="2026-12-29">2026.12.29</b></p>
         <div class="slide-actions">
           <a class="hero-btn is-primary" href="https://netgamer.github.io/wzd-music/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" data-cta-id="hero_music" data-placement="hero">자세히 보기</a>
         </div>
@@ -532,7 +533,7 @@
           <h3>자작곡 「내 마음 같지 않네요」 12월 29일 RouteNote 발매 예정</h3>
           <span class="news-meta">
             <time datetime="2026-12-15">2026.12.15</time>
-            <span class="news-dday">발매까지 <b data-dday data-release="2026-12-29">D-8</b> <span class="news-dday-date">(<span data-dday-date>2026-12-21</span> 기준)</span></span>
+            <span class="news-dday"><span data-dday-prefix>발매일</span> <b data-dday data-release="2026-12-29">2026.12.29</b> <span class="news-dday-date" data-dday-when hidden>(<span data-dday-date>2026-12-29</span> 기준)</span></span>
           </span>
         </a>
       </div>
@@ -704,7 +705,7 @@
 (function () {
   "use strict";
   // GA4 속성 G-D2D4ZETDX8 — 허브 페이지 전용(앱·미니앱 번들에는 넣지 않는다)
-  var HUB_VERSION = "v3.4-2026-12-20";
+  var HUB_VERSION = "v3.5-2026-12-21";
   var ITEM_TOTAL = 13;
   var DEFAULT_UTM = { source: "wzd_hub", medium: "referral" };
 
@@ -773,6 +774,8 @@
   /* ── 발매 D-day (KST 기준) — 「내 마음 같지 않네요」 2026-12-29 ── */
   var releaseDday = null;
   var ddayEls = [].slice.call(document.querySelectorAll("[data-dday][data-release]"));
+  var ddayPrefixes = [].slice.call(document.querySelectorAll("[data-dday-prefix]"));
+  var ddayWhens = [].slice.call(document.querySelectorAll("[data-dday-when]"));
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
   var nowD = new Date();
   var kstD = new Date(nowD.getTime() + (9 * 3600000));
@@ -784,6 +787,10 @@
       releaseDday = Math.floor(Date.UTC(+parts[0], +parts[1] - 1, +parts[2]) / 86400000) - todayNum;
       var ddayText = releaseDday > 0 ? ("D-" + releaseDday) : (releaseDday === 0 ? "D-DAY" : "발매 후");
       ddayEls.forEach(function (el) { el.textContent = ddayText; });
+      /* no-JS 정적 폴백은 "발매일 2026.12.29" 중립 표기다.
+         JS가 실행되면 발매 전에는 "발매까지 D-N (오늘 기준)", 당일·이후에는 접두어를 숨기고 D-DAY/발매 후만 남긴다. */
+      ddayPrefixes.forEach(function (el) { el.textContent = "발매까지"; el.hidden = !(releaseDday > 0); });
+      ddayWhens.forEach(function (el) { el.hidden = false; });
     }
   }
   [].slice.call(document.querySelectorAll("[data-dday-date]")).forEach(function (el) { el.textContent = kstDateText; });

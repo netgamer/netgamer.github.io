@@ -59,6 +59,7 @@
     --serif:"Noto Serif KR","Nanum Myeongjo",Batang,serif;
   }
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   html{scroll-behavior:smooth; scroll-padding-top:var(--header-h); -webkit-text-size-adjust:100%; overflow-x:clip}
   body{
     margin:0; background:var(--white); color:var(--ink);
@@ -1062,7 +1063,7 @@
       <h3 id="f-hub">WZD</h3>
       <ul>
         <li><a class="f-hub" href="https://netgamer.github.io/wzd-hub/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_hub" target="_blank" rel="noopener" data-cta-id="hub_link" data-placement="footer">WZD 통합 허브</a></li>
-        <li><a href="https://netgamer.github.io/wzd-music/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=footer" target="_blank" rel="noopener" data-cta-id="footer_wzd_music" data-placement="footer">WZD 음원 · Pick</a><span class="f-dday">발매까지 <b data-dday data-release="2026-12-29">D-8</b></span></li>
+        <li><a href="https://netgamer.github.io/wzd-music/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=footer" target="_blank" rel="noopener" data-cta-id="footer_wzd_music" data-placement="footer">WZD 음원 · Pick</a><span class="f-dday"><span data-dday-prefix>발매일</span> <b data-dday data-release="2026-12-29">2026.12.29</b></span></li>
         <li><a href="https://netgamer.github.io/ai-youtube-blog/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=footer" target="_blank" rel="noopener" data-cta-id="footer_wzd_blog" data-placement="footer">AI 유튜브 제작기</a></li>
         <li><a href="https://netgamer.github.io/dragon-survivor-blog/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor&amp;utm_content=footer" target="_blank" rel="noopener" data-cta-id="footer_wzd_journal" data-placement="footer">드래곤 서바이버 제작 일지</a></li>
       </ul>
@@ -1090,7 +1091,7 @@
 
   <div class="footer-bottom-wrap">
     <div class="footer-bottom">
-      <p>© 2026 WZD · WZD Music 발매 <span data-dday-date>2026-12-21</span> 기준</p>
+      <p>© 2026 WZD · WZD Music <span data-dday-foot>2026-12-29 발매 예정</span></p>
       <p>가격·구성은 2026-12-18 크몽 라이브 페이지 기준이며, 변경 시 크몽 상품 페이지가 우선합니다. 이 페이지는 크몽 #930340 안내 페이지이며 당근과 공식 제휴 관계가 아닙니다.</p>
     </div>
   </div>
@@ -1106,7 +1107,7 @@
 (function () {
   "use strict";
   // GA4 속성 G-D2D4ZETDX8 — 이 랜딩 페이지 전용 (다른 페이지·앱 번들에는 넣지 않는다)
-  var LANDING_VERSION = "v2.4-2026-12-20";
+  var LANDING_VERSION = "v2.5-2026-12-21";
   var KMONG_BASE = "https://kmong.com/gig/930340";
   var DEFAULT_UTM = { source: "web_landing", medium: "banner", campaign: "kmong_930340" };
 
@@ -1192,6 +1193,8 @@
   /* ── WZD Music 발매 D-day (KST 기준) — 「내 마음 같지 않네요」 2026-12-29 ── */
   var releaseDday = null;
   var ddayEls = [].slice.call(document.querySelectorAll("[data-dday][data-release]"));
+  var ddayPrefixes = [].slice.call(document.querySelectorAll("[data-dday-prefix]"));
+  var ddayFoot = document.querySelector("[data-dday-foot]");
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
   var nowD = new Date();
   var kstD = new Date(nowD.getTime() + (9 * 3600000));
@@ -1203,6 +1206,10 @@
       releaseDday = Math.floor(Date.UTC(+parts[0], +parts[1] - 1, +parts[2]) / 86400000) - todayNum;
       var ddayText = releaseDday > 0 ? ("D-" + releaseDday) : (releaseDday === 0 ? "D-DAY" : "발매 후");
       ddayEls.forEach(function (el) { el.textContent = ddayText; });
+      /* no-JS 정적 폴백은 "발매일 2026.12.29" 중립 표기다.
+         JS가 실행되면 발매 전에는 "발매까지 D-N", 당일·이후에는 접두어를 숨기고 D-DAY/발매 후만 남긴다. */
+      ddayPrefixes.forEach(function (el) { el.textContent = "발매까지"; el.hidden = !(releaseDday > 0); });
+      if (ddayFoot) ddayFoot.textContent = (releaseDday > 0 ? "발매까지 " + ddayText : ddayText) + " · " + kstDateText + " 기준";
     }
   }
   [].slice.call(document.querySelectorAll("[data-dday-date]")).forEach(function (el) { el.textContent = kstDateText; });
@@ -1279,15 +1286,28 @@
     }
   }
 
+  /* ── 자가진단(daangn-agency/check) 추천 패키지 이어받기 ──
+     체크 결과에서 ?pkg=standard|deluxe|premium 으로 넘어오면 그 패키지를 미리 선택해
+     방금 본 추천과 랜딩 기본 선택(DELUXE)이 어긋나지 않게 한다. 값이 없거나 잘못되면 기본(DELUXE) 그대로. */
+  var checkRecPkg = "";
+  (function preselectFromCheck() {
+    var p = rawParam("pkg").toLowerCase();
+    if (!Object.prototype.hasOwnProperty.call(PKG, p)) return;
+    checkRecPkg = p;
+    selectPackage(p, { track: false });
+  })();
+
   /* ── 페이지 진입 1회 ── */
   track("landing_view", {
     package_count: 3,
     default_package: selectedPackage,
+    check_recommended_package: checkRecPkg || "(none)",
     review_count: 0,
     page_group: "daangn_agency",
     release_date: "2026-12-29",
     d_day: releaseDday !== null && releaseDday > 0 ? releaseDday : 0
   });
+  if (checkRecPkg) selectPackage(checkRecPkg, { from: "check_rec" });
 
   /* ── 클릭 계측: 크몽 CTA · FAQ · 패키지 카드 ── */
   function cleanText(el) {

@@ -499,7 +499,7 @@
     <div class="hero-inner">
       <h1 class="hero-title">내 마음 같지 않네요</h1>
       <p class="hero-sub">2026.12.29 RELEASE · WZDMASTER</p>
-      <p class="hero-dday"><span data-dday-prefix>발매까지</span> <span class="dday" data-dday>D-8</span></p>
+      <p class="hero-dday"><span data-dday-prefix>발매일</span> <span class="dday" data-dday>2026.12.29</span></p>
       <div class="hero-actions">
         <a class="hero-btn" id="heroListen" href="#release" hidden data-cta-id="hero_listen" data-placement="hero" data-cta-type="anchor">지금 듣기</a>
         <a class="hero-btn is-primary" id="heroSubscribe" href="https://www.youtube.com/@wzd_pick?sub_confirmation=1&amp;utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=hero_subscribe" target="_blank" rel="noopener"
@@ -537,7 +537,7 @@
           <div class="fact-row" role="row">
             <div class="fact-k" role="rowheader" data-release-date-label>발매 예정일</div>
             <div class="fact-v" role="cell">2026년 12월 29일 (화)</div>
-            <div class="fact-n" role="cell"><span data-dday-date>2026-12-21</span> 기준 <span class="dday" data-dday>D-8</span></div>
+            <div class="fact-n" role="cell"><span data-dday-static>2026-12-29 발매 예정</span><span data-dday-dynamic hidden><span data-dday-date>2026-12-29</span> 기준 <span class="dday" data-dday>D-8</span></span></div>
           </div>
           <div class="fact-row" role="row">
             <div class="fact-k" role="rowheader">아티스트</div>
@@ -927,7 +927,7 @@
 (function () {
   "use strict";
 
-  var LANDING_VERSION = "v2.5-2026-12-20";
+  var LANDING_VERSION = "v2.6-2026-12-21";
   var RELEASE_DATE = "2026-12-29";
   var TRACK_TITLE = "내 마음 같지 않네요";
   var DEFAULT_UTM = { source: "web_landing", medium: "referral", campaign: "wzd_music" };
@@ -1021,6 +1021,11 @@
   var dday = targetNum - todayNum;
   var ddayText = dday > 0 ? ("D-" + dday) : (dday === 0 ? "D-DAY" : "발매 후");
   ddayEls.forEach(function (el) { el.textContent = ddayText; });
+  /* no-JS 정적 폴백은 날짜에 기대지 않는 중립 표기(발매일 2026.12.29 · 2026-12-29 발매 예정)다.
+     JS가 실행되면 여기서 동적 표기(발매까지 D-N · D-DAY · 발매 후)로 바꾼다. */
+  [].slice.call(document.querySelectorAll("[data-dday-prefix]")).forEach(function (el) { el.textContent = "발매까지"; el.hidden = !(dday > 0); });
+  [].slice.call(document.querySelectorAll("[data-dday-static]")).forEach(function (el) { el.hidden = true; });
+  [].slice.call(document.querySelectorAll("[data-dday-dynamic]")).forEach(function (el) { el.hidden = false; });
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
   var kstDateText = kst.getUTCFullYear() + "-" + pad2(kst.getUTCMonth() + 1) + "-" + pad2(kst.getUTCDate());
   [].slice.call(document.querySelectorAll("[data-dday-date]")).forEach(function (el) { el.textContent = kstDateText; });

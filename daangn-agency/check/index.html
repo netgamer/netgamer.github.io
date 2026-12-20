@@ -793,7 +793,7 @@
         <p>광고비는 패키지에 포함되지 않으며, 비밀번호 없이 운영자 초대 방식으로 진행합니다. 가격·구성은 2026-12-18 크몽 라이브 페이지 기준이며, 변경 시 크몽 상품 페이지가 우선합니다.</p>
         <div class="res-actions">
           <a class="res-btn" href="https://kmong.com/gig/930340?utm_source=web_landing&amp;utm_medium=banner&amp;utm_campaign=kmong_930340&amp;utm_content=check_rest" target="_blank" rel="noopener" data-kmong data-cta-id="rest_kmong" data-placement="rest" data-content="check_rest" data-cta-label="나머지 3항목 · 크몽 #930340">크몽 #930340에서 8항목 진단표 보기</a>
-          <a class="res-btn ghost" href="https://netgamer.github.io/daangn-agency/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=daangn_agency&amp;utm_content=check_to_landing" target="_blank" rel="noopener" data-outbound data-base="https://netgamer.github.io/daangn-agency/" data-campaign="daangn_agency" data-content="check_to_landing" data-cta-id="rest_landing" data-placement="rest" data-cta-label="나머지 3항목 · 당근 대행 랜딩">패키지 3종 비교 보기</a>
+          <a class="res-btn ghost" href="https://netgamer.github.io/daangn-agency/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=daangn_agency&amp;utm_content=check_to_landing#packages" target="_blank" rel="noopener" data-outbound data-base="https://netgamer.github.io/daangn-agency/" data-campaign="daangn_agency" data-content="check_to_landing" data-hash="packages" data-cta-id="rest_landing" data-placement="rest" data-cta-label="나머지 3항목 · 당근 대행 랜딩">패키지 3종 비교 보기</a>
         </div>
       </div>
     </div>
@@ -890,7 +890,7 @@
 (function () {
   "use strict";
   // GA4 속성 G-D2D4ZETDX8 — 이 무료 자가진단 페이지 전용 (다른 페이지·앱 번들에는 넣지 않는다)
-  var CHECK_VERSION = "v1.3-2026-12-20";
+  var CHECK_VERSION = "v1.4-2026-12-21";
   var KMONG_BASE = "https://kmong.com/gig/930340";
   var DEFAULT_UTM = { source: "web_landing", medium: "banner", campaign: "kmong_930340", content: "leadmagnet_5check" };
 
@@ -941,17 +941,33 @@
 
   // 외부 상호링크: 목적지 utm_campaign·자리별 utm_content(data-campaign/data-content) 고정,
   // 유입 utm_source/utm_medium만 이어받는다(없으면 web_landing/referral).
-  var outboundLinks = [].slice.call(document.querySelectorAll("a[data-outbound]"));
-  outboundLinks.forEach(function (a) {
+  // data-hash 가 있으면 #앵커를 붙이고(예: 랜딩 패키지 3종으로 바로 이동),
+  // pkgKey 를 넘기면 UTM과 충돌하지 않는 pkg=<추천 패키지> 를 함께 실어 보낸다(자가진단 추천 이어받기).
+  function outboundHref(a, pkgKey) {
     var base = a.getAttribute("data-base") || "";
-    if (!base) return;
+    if (!base) return "";
     var source = rawParam("utm_source") || "web_landing";
     var medium = rawParam("utm_medium") || "referral";
     var campaign = a.getAttribute("data-campaign") || UTM.campaign;
     var content = a.getAttribute("data-content") || "";
-    var sep = base.indexOf("?") >= 0 ? "&" : "?";
-    a.setAttribute("href", base + sep + utmQuery(source, medium, campaign, content));
+    var url = base;
+    if (pkgKey) url += (url.indexOf("?") >= 0 ? "&" : "?") + "pkg=" + encodeURIComponent(pkgKey);
+    url += (url.indexOf("?") >= 0 ? "&" : "?") + utmQuery(source, medium, campaign, content);
+    var hash = a.getAttribute("data-hash") || "";
+    if (hash) url += "#" + hash.replace(/^#/, "");
+    return url;
+  }
+  var outboundLinks = [].slice.call(document.querySelectorAll("a[data-outbound]"));
+  outboundLinks.forEach(function (a) {
+    var href = outboundHref(a, "");
+    if (href) a.setAttribute("href", href);
   });
+  var landingLinks = [].slice.call(document.querySelectorAll('a[data-outbound][data-content="check_to_landing"]'));
+  // 결과가 있으면 랜딩(daangn-agency)으로 갈 때 추천 패키지를 pkg= 로 이어 준다.
+  function syncLandingLinks(snap) {
+    var pkgKey = (snap && snap.resolved > 0) ? recommendPackage(snap).pkg.key : "";
+    landingLinks.forEach(function (a) { var href = outboundHref(a, pkgKey); if (href) a.setAttribute("href", href); });
+  }
 
   /* ── 자가진단 5항목 상태 ── */
   var ITEMS = [
@@ -1231,6 +1247,7 @@
     }
 
     refreshConversionTools(snap);
+    syncLandingLinks(snap);
   }
 
   function cleanText(node) {
@@ -1415,7 +1432,7 @@
   else window.addEventListener("load", onScroll, { once: true });
 
   /* ── 전환 도구 : 결과 텍스트 복사 · 결과 카드 PNG 저장 ── */
-  var CONVERSION_VERSION = "v1.2.0-2026-12-20";
+  var CONVERSION_VERSION = "v1.3.0-2026-12-21";
   function checkShareUrl() {
     var source = rawParam("utm_source") || "web_landing";
     var medium = rawParam("utm_medium") || "referral";
