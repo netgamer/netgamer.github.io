@@ -75,7 +75,7 @@
   :focus-visible{outline:2px solid var(--ink); outline-offset:3px}
   .wrap{width:min(100% - 2 * var(--gutter), var(--maxw)); margin:0 auto}
   .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
-  .skip{position:absolute; left:12px; top:-64px; z-index:300; background:var(--ink); color:#fff; padding:10px 16px; font-weight:700; font-size:14px; transition:top .15s}
+  .skip{position:absolute; left:12px; top:-64px; z-index:300; display:inline-flex; align-items:center; min-height:44px; background:var(--ink); color:#fff; padding:10px 16px; font-weight:700; font-size:14px; transition:top .15s}
   .skip:focus{top:10px}
   .serif{font-family:var(--serif); font-weight:700; letter-spacing:-.02em}
   .only-m{display:none}
@@ -357,7 +357,7 @@
   .footer-col li a,.footer-col li .f-private{display:inline-block; padding:6px 0; font-size:13.5px; line-height:1.45; color:#8f8f8f; transition:color .2s ease}
   .footer-col li a:hover,.footer-col li a:focus-visible{color:#fff}
   .footer-col li .f-private{color:#6f6f6f}
-  .footer-col li .f-private em{font-style:normal; font-size:11px; letter-spacing:.04em; margin-left:5px; color:#5c5c5c}
+  .footer-col li .f-private em{font-style:normal; font-size:12px; letter-spacing:.04em; margin-left:5px; color:#5c5c5c}
   .footer-col li a.f-hub{color:#fff; font-weight:600}
   .footer-bottom-wrap{border-top:1px solid rgba(255,255,255,.14)}
   .footer-bottom{
@@ -450,8 +450,14 @@
   .res-quick-copy{flex:1 1 320px; font-size:13.5px; line-height:1.7; color:var(--ink-2)}
   .res-quick-copy b{color:var(--ink)}
   .res-quick .res-btn{flex:0 0 auto; white-space:nowrap}
+  .res-rec{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px; margin:0 0 16px; padding:14px 16px; border:1px solid var(--hair); background:#fff}
+  .res-rec[hidden]{display:none}
+  .res-rec-k{flex:0 0 100%; margin:0; font-size:12px; font-weight:700; letter-spacing:.04em; color:var(--muted)}
+  .res-rec-main{margin:0; font-size:15px; font-weight:800; color:var(--ink)}
+  .res-rec-reason{flex:1 1 240px; margin:0; font-size:13px; line-height:1.6; color:var(--ink-2)}
   @media (max-width:760px){
     .header-cta{height:44px}
+    .footer-logo{display:inline-flex; align-items:center; min-height:44px}
     .chk-reset,.chk-hold{height:auto; min-height:44px}
     .hero-eyebrow,.hero-meta{font-size:12px}
     .footer-col li a,.footer-col li .f-private{display:flex; align-items:center; min-height:44px; padding:10px 0}
@@ -490,16 +496,16 @@
 </script>
 </head>
 <body id="top">
-<a class="skip" href="#check">본문으로 건너뛰기</a>
+<a class="skip" href="#check" data-cta-id="skip_to_content" data-placement="skip" data-cta-type="anchor">본문으로 건너뛰기</a>
 
 <header class="site-header" id="siteHeader">
   <div class="header-in">
-    <a class="brand" href="#top" aria-label="WZD 당근 대행 무료 자가진단 맨 위로">WZD<span class="dot" aria-hidden="true"></span>당근 대행</a>
+    <a class="brand" href="#top" aria-label="WZD 당근 대행 무료 자가진단 맨 위로" data-cta-id="brand_top" data-placement="header" data-cta-type="anchor" data-cta-label="상단 헤더 · 맨 위로">WZD<span class="dot" aria-hidden="true"></span>당근 대행</a>
     <nav class="site-nav" aria-label="주요 메뉴">
-      <a href="#why">왜 5항목</a>
-      <a href="#check">5항목 진단</a>
-      <a href="#result">결과 요약</a>
-      <a href="#rest">나머지 3항목</a>
+      <a href="#why" data-cta-id="nav_why" data-placement="nav" data-cta-type="anchor" data-cta-label="상단 내비 · 왜 5항목">왜 5항목</a>
+      <a href="#check" data-cta-id="nav_check" data-placement="nav" data-cta-type="anchor" data-cta-label="상단 내비 · 5항목 진단">5항목 진단</a>
+      <a href="#result" data-cta-id="nav_result" data-placement="nav" data-cta-type="anchor" data-cta-label="상단 내비 · 결과 요약">결과 요약</a>
+      <a href="#rest" data-cta-id="nav_rest" data-placement="nav" data-cta-type="anchor" data-cta-label="상단 내비 · 나머지 3항목">나머지 3항목</a>
     </nav>
     <a class="header-cta" href="https://kmong.com/gig/930340?utm_source=web_landing&amp;utm_medium=banner&amp;utm_campaign=kmong_930340&amp;utm_content=check_nav" target="_blank" rel="noopener" data-kmong data-cta-id="nav_kmong" data-placement="nav" data-content="check_nav" data-cta-label="상단 헤더 · 크몽 #930340">크몽에서 보기</a>
   </div>
@@ -698,8 +704,8 @@
       </div>
 
       <div class="res-quick" id="resQuick" hidden>
-        <p class="res-quick-copy"><b>5항목 결과가 정리됐습니다.</b> 고칠 항목을 8항목 진단표와 운영 세팅으로 이어가려면 크몽 #930340에서 문의하세요. 결과 텍스트 복사·카드 저장은 아래 <b>진단 결과 저장</b>에서 합니다.</p>
-        <a class="res-btn" href="https://kmong.com/gig/930340?utm_source=web_landing&amp;utm_medium=banner&amp;utm_campaign=kmong_930340&amp;utm_content=check_result_top" target="_blank" rel="noopener" data-kmong data-content="check_result_top" data-cta-id="result_top_kmong" data-placement="result_top" data-cta-label="결과 상단 · 크몽 #930340">크몽 #930340에서 문의하기</a>
+        <p class="res-quick-copy" id="resQuickCopy"><b>5항목 결과가 정리됐습니다.</b> 고칠 항목을 8항목 진단표와 운영 세팅으로 이어가려면 크몽 #930340에서 문의하세요. 결과 텍스트 복사·카드 저장은 아래 <b>진단 결과 저장</b>에서 합니다.</p>
+        <a class="res-btn" id="resQuickKmong" href="https://kmong.com/gig/930340?utm_source=web_landing&amp;utm_medium=banner&amp;utm_campaign=kmong_930340&amp;utm_content=check_result_top" target="_blank" rel="noopener" data-kmong data-content="check_result_top" data-cta-id="result_top_kmong" data-placement="result_top" data-cta-label="결과 상단 · 크몽 #930340">크몽 #930340에서 문의하기</a>
       </div>
 
       <div class="result-grid">
@@ -722,6 +728,11 @@
         <div class="res-summary-body" id="resultSummary" aria-live="polite">
           <p>5항목을 체크하면 우리 가게에 맞는 요약이 여기에 표시됩니다.</p>
         </div>
+        <div class="res-rec" id="resRec" hidden aria-live="polite">
+          <p class="res-rec-k">진단 결과 맞춤 안내</p>
+          <p class="res-rec-main" id="resRecMain"></p>
+          <p class="res-rec-reason" id="resRecReason"></p>
+        </div>
         <div class="res-actions">
           <a class="res-btn" href="https://kmong.com/gig/930340?utm_source=web_landing&amp;utm_medium=banner&amp;utm_campaign=kmong_930340&amp;utm_content=check_result" target="_blank" rel="noopener" data-kmong data-cta-id="result_kmong" data-placement="result" data-content="check_result" data-cta-label="결과 하단 · 크몽 #930340">크몽 #930340에서 문의하기</a>
           <a class="res-btn ghost" href="https://netgamer.github.io/daangn-agency/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=daangn_agency&amp;utm_content=check_to_landing" target="_blank" rel="noopener" data-outbound data-base="https://netgamer.github.io/daangn-agency/" data-campaign="daangn_agency" data-content="check_to_landing" data-cta-id="result_landing" data-placement="result" data-cta-label="결과 하단 · 당근 대행 랜딩">당근 대행 랜딩 보기</a>
@@ -733,9 +744,9 @@
             <p>크몽 #930340 문의 메시지에 그대로 붙여넣을 결과 텍스트를 복사하거나, 1:1 문의에 바로 첨부할 결과 카드(PNG 1080×1080)를 저장합니다.</p>
           </div>
           <div class="res-tools-actions">
-            <button type="button" class="res-tool-btn is-primary" id="copyResultBtn" data-copy-result disabled>결과 텍스트 복사</button>
-            <button type="button" class="res-tool-btn" id="saveCardBtn" data-save-card disabled>결과 카드 PNG 저장</button>
-            <button type="button" class="res-tool-btn" id="shareResultBtn" data-share-result disabled>결과 공유하기</button>
+            <button type="button" class="res-tool-btn is-primary" id="copyResultBtn" data-copy-result disabled data-cta-id="result_copy" data-placement="result_tools" data-cta-type="copy" data-cta-label="진단 도구 · 결과 텍스트 복사">결과 텍스트 복사</button>
+            <button type="button" class="res-tool-btn" id="saveCardBtn" data-save-card disabled data-cta-id="result_save_card" data-placement="result_tools" data-cta-type="card" data-cta-label="진단 도구 · 결과 카드 PNG 저장">결과 카드 PNG 저장</button>
+            <button type="button" class="res-tool-btn" id="shareResultBtn" data-share-result disabled data-cta-id="result_share" data-placement="result_tools" data-cta-type="share" data-cta-label="진단 도구 · 결과 공유하기">결과 공유하기</button>
           </div>
           <p class="res-tools-status" id="resToolsStatus" role="status" aria-live="polite"></p>
           <a class="res-tool-btn is-primary res-next" id="resKmongNext" hidden
@@ -809,7 +820,7 @@
 <footer class="footer" data-placement="footer">
   <div class="footer-top">
     <div class="footer-brand">
-      <a class="footer-logo" href="#top" aria-label="WZD 맨 위로">WZD</a>
+      <a class="footer-logo" href="#top" aria-label="WZD 맨 위로" data-cta-id="footer_logo" data-placement="footer" data-cta-type="anchor" data-cta-label="푸터 · 맨 위로">WZD</a>
       <p class="footer-lead">게임, 앱, 음원, 그리고 동네 가게의 작은 일까지. 직접 만들고 직접 운영합니다.</p>
       <p class="footer-service">당근 비즈프로필 세팅+소식+쿠폰+간편광고 운영 대행<br />크몽 #930340 · 판매자 호야84<br />무료 자가진단 5항목 · 마케팅 &gt; 기타 채널 관리 &gt; 기타 채널 대행</p>
     </div>
@@ -855,8 +866,8 @@
       <ul>
         <li><a href="https://kmong.com/gig/930340?utm_source=web_landing&amp;utm_medium=banner&amp;utm_campaign=kmong_930340&amp;utm_content=check_footer" target="_blank" rel="noopener" data-kmong data-cta-id="footer_kmong" data-placement="footer" data-content="check_footer" data-cta-label="푸터 · 크몽 #930340">크몽 #930340</a></li>
         <li><a href="https://netgamer.github.io/daangn-agency/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=daangn_agency&amp;utm_content=check_footer" target="_blank" rel="noopener" data-outbound data-base="https://netgamer.github.io/daangn-agency/" data-campaign="daangn_agency" data-content="check_footer" data-cta-id="footer_landing" data-placement="footer" data-cta-label="푸터 · 당근 대행 랜딩">당근 대행 랜딩</a></li>
-        <li><a href="#check">무료 자가진단 5항목</a></li>
-        <li><a href="#rest">나머지 3항목 안내</a></li>
+        <li><a href="#check" data-cta-id="footer_check" data-placement="footer" data-cta-type="anchor" data-cta-label="푸터 · 무료 자가진단 5항목">무료 자가진단 5항목</a></li>
+        <li><a href="#rest" data-cta-id="footer_rest" data-placement="footer" data-cta-type="anchor" data-cta-label="푸터 · 나머지 3항목 안내">나머지 3항목 안내</a></li>
       </ul>
     </nav>
   </div>
@@ -879,7 +890,7 @@
 (function () {
   "use strict";
   // GA4 속성 G-D2D4ZETDX8 — 이 무료 자가진단 페이지 전용 (다른 페이지·앱 번들에는 넣지 않는다)
-  var CHECK_VERSION = "v1.2-2026-12-20";
+  var CHECK_VERSION = "v1.3-2026-12-20";
   var KMONG_BASE = "https://kmong.com/gig/930340";
   var DEFAULT_UTM = { source: "web_landing", medium: "banner", campaign: "kmong_930340", content: "leadmagnet_5check" };
 
@@ -911,24 +922,35 @@
     return s;
   }
 
-  // 크몽 CTA: URL utm_* 우선 + 기본값(web_landing/banner/kmong_930340) · utm_content는 유입값 우선, 없으면 자리별(data-content)
+  // 크몽 CTA: utm_campaign=kmong_930340·utm_content=자리별 data-content 고정.
+  // 유입 utm_source/utm_medium만 이어받고 유입 utm_campaign/utm_content로 덮어쓰지 않는다.
   function kmongUrlFor(a) {
-    var content = rawParam("utm_content") || (a ? a.getAttribute("data-content") : "") || UTM.content;
-    return KMONG_BASE + "?" + utmQuery(UTM.source, UTM.medium, UTM.campaign, content);
+    var source = rawParam("utm_source") || DEFAULT_UTM.source;
+    var medium = rawParam("utm_medium") || DEFAULT_UTM.medium;
+    var content = (a ? a.getAttribute("data-content") : "") || DEFAULT_UTM.content;
+    return KMONG_BASE + "?" + utmQuery(source, medium, "kmong_930340", content);
+  }
+  function kmongUrlWithContent(content) {
+    var source = rawParam("utm_source") || DEFAULT_UTM.source;
+    var medium = rawParam("utm_medium") || DEFAULT_UTM.medium;
+    return KMONG_BASE + "?" + utmQuery(source, medium, "kmong_930340", content);
   }
   var kmongUrl = kmongUrlFor(null);
   var kmongLinks = [].slice.call(document.querySelectorAll("a[data-kmong]"));
   kmongLinks.forEach(function (a) { a.setAttribute("href", kmongUrlFor(a)); });
 
-  // 외부 상호링크: utm_source는 유입 UTM, medium은 referral, campaign/content는 URL 값 우선 후 링크별 값
+  // 외부 상호링크: 목적지 utm_campaign·자리별 utm_content(data-campaign/data-content) 고정,
+  // 유입 utm_source/utm_medium만 이어받는다(없으면 web_landing/referral).
   var outboundLinks = [].slice.call(document.querySelectorAll("a[data-outbound]"));
   outboundLinks.forEach(function (a) {
     var base = a.getAttribute("data-base") || "";
     if (!base) return;
-    var campaign = rawParam("utm_campaign") || a.getAttribute("data-campaign") || UTM.campaign;
-    var content = rawParam("utm_content") || a.getAttribute("data-content") || "";
+    var source = rawParam("utm_source") || "web_landing";
+    var medium = rawParam("utm_medium") || "referral";
+    var campaign = a.getAttribute("data-campaign") || UTM.campaign;
+    var content = a.getAttribute("data-content") || "";
     var sep = base.indexOf("?") >= 0 ? "&" : "?";
-    a.setAttribute("href", base + sep + utmQuery(UTM.source, "referral", campaign, content));
+    a.setAttribute("href", base + sep + utmQuery(source, medium, campaign, content));
   });
 
   /* ── 자가진단 5항목 상태 ── */
@@ -1185,6 +1207,29 @@
       else { mCtaSub.textContent = "무료 자가진단"; mCtaSub.setAttribute("href", "#check"); }
     }
 
+    // 결과 기반 맞춤 안내(추천 패키지·이유) — 결과 상단 CTA와 같은 추천으로 문의를 이어 준다.
+    var recBox = document.getElementById("resRec");
+    var recMain = document.getElementById("resRecMain");
+    var recReason = document.getElementById("resRecReason");
+    var resQuickCopy = document.getElementById("resQuickCopy");
+    var resQuickKmong = document.getElementById("resQuickKmong");
+    if (snap.resolved > 0) {
+      var recView = recommendPackage(snap);
+      if (recBox) recBox.hidden = false;
+      if (recMain) recMain.textContent = recView.pkg.name + " · " + recView.pkg.priceText + " — " + recView.pkg.desc;
+      if (recReason) recReason.textContent = recView.reason;
+      if (snap.resolved === 5 && resQuickCopy) {
+        resQuickCopy.textContent = "5항목 결과가 정리됐습니다 — 고침 " + snap.fix + "개 · 보류 " + snap.hold + "개. " + recView.pkg.name + "(" + recView.pkg.priceText + ")를 추천합니다. 결과 텍스트·카드를 아래 진단 결과 저장에서 복사해 크몽 #930340 문의에 붙여넣으세요.";
+      }
+      if (snap.resolved === 5 && resQuickKmong) {
+        resQuickKmong.textContent = "크몽 #930340에서 " + recView.pkg.name + " 문의하기";
+      }
+    } else {
+      if (recBox) recBox.hidden = true;
+      if (resQuickCopy) resQuickCopy.textContent = "5항목 결과가 정리됐습니다. 고칠 항목을 8항목 진단표와 운영 세팅으로 이어가려면 크몽 #930340에서 문의하세요. 결과 텍스트 복사·카드 저장은 아래 진단 결과 저장에서 합니다.";
+      if (resQuickKmong) resQuickKmong.textContent = "크몽 #930340에서 문의하기";
+    }
+
     refreshConversionTools(snap);
   }
 
@@ -1277,7 +1322,31 @@
     var target = e.target;
     if (!target || !target.closest) return;
     var a = target.closest("a[href]");
-    if (!a) return;
+    if (!a) {
+      var btn = target.closest("button[data-cta-id]");
+      if (btn) {
+        var bSnap = snapshot();
+        var bHas = bSnap.resolved > 0;
+        var bRec = recommendPackage(bSnap);
+        track("cta_click", {
+          cta_id: btn.getAttribute("data-cta-id") || "",
+          placement: btn.getAttribute("data-placement") || "",
+          cta_label: btn.getAttribute("data-cta-label") || btn.getAttribute("data-cta-id") || "",
+          cta_type: btn.getAttribute("data-cta-type") || "button",
+          cta_text: cleanText(btn),
+          has_result: bHas,
+          resolved_count: bSnap.resolved,
+          good_count: bSnap.good,
+          fix_count: bSnap.fix,
+          hold_count: bSnap.hold,
+          profile: bSnap.profile,
+          recommended_package: bHas ? bRec.pkg.key : "",
+          copied_before: copiedBefore,
+          saved_card_before: savedCardBefore
+        });
+      }
+      return;
+    }
     var href = a.getAttribute("href") || "";
     if (a.hasAttribute("data-start-check")) markStart("hero_start");
     var isHttp = /^https?:/i.test(href);
@@ -1346,8 +1415,16 @@
   else window.addEventListener("load", onScroll, { once: true });
 
   /* ── 전환 도구 : 결과 텍스트 복사 · 결과 카드 PNG 저장 ── */
-  var CONVERSION_VERSION = "v1.1.0-2026-12-20";
-  var SHARE_URL = "https://netgamer.github.io/daangn-agency/check/?utm_source=web_landing&utm_medium=referral&utm_campaign=daangn_agency&utm_content=shared_result";
+  var CONVERSION_VERSION = "v1.2.0-2026-12-20";
+  function checkShareUrl() {
+    var source = rawParam("utm_source") || "web_landing";
+    var medium = rawParam("utm_medium") || "referral";
+    return "https://netgamer.github.io/daangn-agency/check/"
+      + "?utm_source=" + encodeURIComponent(source)
+      + "&utm_medium=" + encodeURIComponent(medium)
+      + "&utm_campaign=daangn_agency&utm_content=shared_result";
+  }
+  var SHARE_URL = checkShareUrl();
   var CARD_W = 1080, CARD_H = 1080;
   var PACKAGES = {
     standard: { key: "standard", name: "STANDARD", price: 19000, priceText: "19,000원", desc: "8항목 진단 + 정리 가이드 (문서 납품)" },
@@ -1375,16 +1452,18 @@
   var mCtaMain = document.getElementById("mCtaMain");
   var mCtaSub = document.getElementById("mCtaSub");
   function showNextStep(via, snap) {
+    var recNext = recommendPackage(snap);
     if (resKmongNext) {
       resKmongNext.hidden = false;
-      resKmongNext.textContent = via === "card" ? "결과 카드를 첨부해 크몽 #930340 문의하기 →" : "복사한 결과를 크몽 #930340 문의에 붙여넣기 →";
+      resKmongNext.textContent = via === "card"
+        ? "결과 카드를 첨부해 크몽 #930340 " + recNext.pkg.name + " 문의하기 →"
+        : "복사한 결과를 크몽 #930340 " + recNext.pkg.name + " 문의에 붙여넣기 →";
     }
     if (mCtaMain) {
       mCtaMain.textContent = via === "card" ? "크몽에 카드 첨부해 문의" : "크몽에 붙여넣고 문의";
     }
     if (!nextStepShown[via]) {
       nextStepShown[via] = true;
-      var recNext = recommendPackage(snap);
       track("check_next_step_ready", {
         via: via,
         cta_id: "result_tools_kmong",
@@ -1475,7 +1554,7 @@
     L.push("");
     L.push("■ 크몽 #930340 문의");
     L.push("당근 비즈프로필 세팅+소식+쿠폰+간편광고 운영 대행");
-    L.push(kmongUrl);
+    L.push(kmongUrlWithContent("result_text"));
     L.push("※ 광고비는 패키지에 포함되지 않으며, 문의 수나 매출은 약속하지 않습니다.");
     L.push("");
     L.push("WZD 무료 자가진단 5항목");

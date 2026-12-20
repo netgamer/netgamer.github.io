@@ -73,7 +73,7 @@
   :focus-visible{outline:2px solid #fff; outline-offset:3px; box-shadow:0 0 0 5px rgba(0,0,0,.55)}
   .wrap{width:min(100% - 2 * var(--gutter), var(--maxw)); margin:0 auto}
   .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
-  .skip{position:absolute; left:12px; top:-64px; z-index:300; background:var(--ink); color:#fff; padding:10px 16px; font-weight:700; font-size:14px; transition:top .15s}
+  .skip{position:absolute; left:12px; top:-64px; z-index:300; display:inline-flex; align-items:center; min-height:44px; background:var(--ink); color:#fff; padding:10px 16px; font-weight:700; font-size:14px; transition:top .15s}
   .skip:focus{top:10px}
 
   /* ── 상단 헤더 : 히어로 위 투명 → 스크롤 시 화이트 ─────────────── */
@@ -495,7 +495,7 @@
       <div class="slide-inner">
         <h2 class="slide-title">WZD Pick · 내 마음 같지 않네요</h2>
         <p class="slide-sub">WZD STUDIO &amp; MUSIC</p>
-        <p class="slide-meta">발매까지 <b data-dday data-release="2026-12-29">D-9</b></p>
+        <p class="slide-meta">발매까지 <b data-dday data-release="2026-12-29">D-8</b></p>
         <div class="slide-actions">
           <a class="hero-btn is-primary" href="https://netgamer.github.io/wzd-music/?utm_source=wzd_hub&amp;utm_medium=referral&amp;utm_campaign=wzd_music" target="_blank" rel="noopener" data-cta-id="hero_music" data-placement="hero">자세히 보기</a>
         </div>
@@ -532,7 +532,7 @@
           <h3>자작곡 「내 마음 같지 않네요」 12월 29일 RouteNote 발매 예정</h3>
           <span class="news-meta">
             <time datetime="2026-12-15">2026.12.15</time>
-            <span class="news-dday">발매까지 <b data-dday data-release="2026-12-29">D-9</b> <span class="news-dday-date">(<span data-dday-date>2026-12-20</span> 기준)</span></span>
+            <span class="news-dday">발매까지 <b data-dday data-release="2026-12-29">D-8</b> <span class="news-dday-date">(<span data-dday-date>2026-12-21</span> 기준)</span></span>
           </span>
         </a>
       </div>
@@ -704,7 +704,7 @@
 (function () {
   "use strict";
   // GA4 속성 G-D2D4ZETDX8 — 허브 페이지 전용(앱·미니앱 번들에는 넣지 않는다)
-  var HUB_VERSION = "v3.3-2026-12-20";
+  var HUB_VERSION = "v3.4-2026-12-20";
   var ITEM_TOTAL = 13;
   var DEFAULT_UTM = { source: "wzd_hub", medium: "referral" };
 

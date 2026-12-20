@@ -354,14 +354,16 @@
     .sec-lead{font-size:13.5px}
     .feed-title{font-size:14px}
     .short-title{font-size:13px}
-    .short-title a{display:inline-block; padding:6px 0}
+    .feed-title a,.short-title a{display:inline-block; padding:13px 0}
+    .feed-title a{margin:-13px 0}
+    .short-title a{margin:-7px 0}
     .line-link{min-height:44px; padding:10px 0}
     .feed-cat,.hub-k{font-size:12px}
     .rec-k,.more-k{font-size:12px}
     .share-btn{flex:1 1 140px; height:48px}
     .share-actions{width:100%}
     .footer-logo{min-height:44px; display:inline-flex; align-items:center}
-    .footer-col li a{min-height:44px; display:inline-flex; align-items:center; padding:0}
+    .footer-col li a{min-height:44px; min-width:44px; display:inline-flex; align-items:center; padding:0}
     .more-grid{grid-template-columns:1fr}
     .more-item:nth-child(3n+1),.more-item:nth-child(2n+1){border-left:0; padding-left:0}
     .more-item{border-left:0; padding-left:0; padding-right:0}
@@ -476,7 +478,7 @@
     <div class="hero-inner">
       <h1 class="hero-title">내 마음 같지 않네요</h1>
       <p class="hero-sub">2026.12.29 RELEASE · WZDMASTER</p>
-      <p class="hero-dday">발매까지 <span class="dday" data-dday>D-9</span></p>
+      <p class="hero-dday">발매까지 <span class="dday" data-dday>D-8</span></p>
       <div class="hero-actions">
         <a class="hero-btn is-primary" href="https://www.youtube.com/@wzd_pick?sub_confirmation=1&amp;utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=wzd_music&amp;utm_content=hero_subscribe" target="_blank" rel="noopener"
            data-outbound data-base="https://www.youtube.com/@wzd_pick?sub_confirmation=1" data-campaign="wzd_music" data-content="hero_subscribe"
@@ -513,7 +515,7 @@
           <div class="fact-row" role="row">
             <div class="fact-k" role="rowheader">발매 예정일</div>
             <div class="fact-v" role="cell">2026년 12월 29일 (화)</div>
-            <div class="fact-n" role="cell"><span data-dday-date>2026-12-20</span> 기준 <span class="dday" data-dday>D-9</span></div>
+            <div class="fact-n" role="cell"><span data-dday-date>2026-12-21</span> 기준 <span class="dday" data-dday>D-8</span></div>
           </div>
           <div class="fact-row" role="row">
             <div class="fact-k" role="rowheader">아티스트</div>
@@ -893,7 +895,7 @@
 (function () {
   "use strict";
 
-  var LANDING_VERSION = "v2.3-2026-12-20";
+  var LANDING_VERSION = "v2.4-2026-12-20";
   var RELEASE_DATE = "2026-12-29";
   var TRACK_TITLE = "내 마음 같지 않네요";
   var DEFAULT_UTM = { source: "web_landing", medium: "referral", campaign: "wzd_music" };
