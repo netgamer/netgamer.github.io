@@ -129,6 +129,15 @@ mark{background:var(--y);color:#111;padding:0 4px;border-radius:3px}
 .top .kick{font-weight:700;font-size:15px;margin-bottom:12px}
 .top h1{font-size:clamp(36px,6vw,64px);max-width:15ch}
 .top .lead{font-size:clamp(17px,2vw,20px);max-width:46ch;margin:18px 0 26px}
+.top-cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.top-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font-size:16px;font-weight:900;line-height:1.2;text-decoration:none;text-align:center}
+.top-cta .top-cta-primary{background:#111;color:#ffd21f}
+.top-cta .top-cta-sub{background:#fff;color:#111;border:2px solid #111}
+.top-cta-note{margin:0 0 22px;font-size:14px;font-weight:700;line-height:1.5;color:#111}
+.top-cta-note strong{font-weight:900}
+.toss-fallback{margin:0 0 20px;padding:12px 16px;border-radius:10px;background:#111;color:#ffd21f;font-size:14px;font-weight:700;line-height:1.55}
+.toss-fallback[hidden]{display:none!important}
+@media(max-width:560px){.top-cta a{flex:1 1 100%;padding:0 14px}}
 .mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .mosaic img{border-radius:8px;box-shadow:0 2px 0 #0002;aspect-ratio:3/4;object-fit:cover;object-position:top center}
 @media(max-width:640px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -148,6 +157,13 @@ nav.toc a:hover{text-decoration:underline;text-decoration-color:var(--y);text-de
     <div class="kick">DRAGON SURVIVOR 제작 일지 · 2026년 11~12월</div>
     <h1>AI에게 게임 하나를 통째로 맡겨 봤다</h1>
     <p class="lead">11월 28일 밤 "방치형 드래곤 키우기를 만들자"고 말한 데서 시작해, 12월 17일 웹 배너와 GA4까지 20일. 뱀서라이크로 방향을 잡고, 알 뽑기 에셋을 붙이고, 마법진과 3D 몹과 6대 던전을 갈아엎고, 원스토어·구글 플레이·앱인토스 세 곳에 올렸다. 그동안 내가 한 일은 플레이해 보고 한 줄로 지적하는 것, 그리고 마음에 안 드는 화면을 되돌리라고 말하는 것이었다.</p>
+    <div class="top-cta" aria-label="드래곤 서바이버 바로 시작">
+      <a class="top-cta-primary" href="intoss://dragon-survivor" data-intoss="dragon-survivor" data-cta-id="top_toss" data-placement="top" data-cta="toss">토스에서 바로 시작</a>
+      <a class="top-cta-sub" href="https://netgamer.github.io/dragon-survivor/?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener" data-outbound data-cta-id="top_web_play" data-placement="top" data-cta="web_game">웹에서 바로 플레이</a>
+      <a class="top-cta-sub" href="https://play.google.com/store/apps/details?id=com.netgamer.dragonsurvivor&amp;referrer=utm_source%3Dweb_landing%26utm_medium%3Dreferral%26utm_campaign%3Ddragon_survivor" target="_blank" rel="noopener" data-cta-id="top_play_store" data-placement="top" data-cta="store">Google Play 설치</a>
+    </div>
+    <p class="top-cta-note">토스 앱이 없다면 토스 앱 → 앱인토스에서 <strong>드래곤 서바이버</strong>를 검색해 주세요.</p>
+    <p class="toss-fallback" id="tossFallback" role="status" aria-live="polite" hidden>토스 앱이 열리지 않으면 토스 앱 → 앱인토스에서 ‘드래곤 서바이버’를 검색해 주세요.</p>
     <div class="mosaic">
       <img src="img/home.webp" alt="드래곤 서바이버 홈 화면: 다이아 드래곤 카드와 스탯, 6파츠 보너스">
       <img src="img/gacha.webp" alt="알 뽑기 화면: 하얀 알과 8종의 알, 5연속 뽑기">
@@ -229,6 +245,7 @@ nav.toc a:hover{text-decoration:underline;text-decoration-color:var(--y);text-de
 .toss-note span{color:var(--soft);font-size:14px}
 .toss-note code{color:var(--ink)}
 .toss-note a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:2px;text-underline-offset:3px}
+@media(max-width:640px){.toss-note a{display:inline-flex;align-items:center;min-height:44px}}
 </style>
 
 <section id="overview"><div class="w">
@@ -401,7 +418,7 @@ AAB 15.1MB (15,054,371B) / APK 15.2MB
   </div>
   <div class="toss-note">
     <b>앱인토스(토스 미니앱)</b>
-    <span>토스 앱 → <strong>앱인토스</strong>에서 <strong>드래곤 서바이버</strong>를 검색하거나 <code>intoss://dragon-survivor</code>로 바로 열 수 있습니다. <a href="https://toss.im/apps-in-toss?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" data-cta-id="dsb_stores_toss" data-placement="stores" data-cta="store" target="_blank" rel="noopener">앱인토스 안내</a></span>
+    <span>토스 앱 → <strong>앱인토스</strong>에서 <strong>드래곤 서바이버</strong>를 검색하거나 <code>intoss://dragon-survivor</code>로 바로 열 수 있습니다. <a href="intoss://dragon-survivor" data-intoss="dragon-survivor" data-cta-id="dsb_stores_toss_open" data-placement="stores" data-cta="toss">토스에서 바로 열기</a> · <a href="https://toss.im/apps-in-toss?utm_source=web_landing&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" data-cta-id="dsb_stores_toss" data-placement="stores" data-cta="store" target="_blank" rel="noopener">앱인토스 안내</a></span>
   </div>
 </div></section>
 
@@ -440,7 +457,7 @@ AAB 15.1MB (15,054,371B) / APK 15.2MB
       page_location: location.href,
       page_title: document.title,
       page_referrer: document.referrer || "",
-      landing_version: "dsb-2026-12-20",
+      landing_version: "dsb-2026-12-21",
       device_type: dt(),
       viewport: window.innerWidth + "x" + window.innerHeight
     };
@@ -452,10 +469,61 @@ AAB 15.1MB (15,054,371B) / APK 15.2MB
     if (params) for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) payload[k] = params[k];
     try { if (typeof window.gtag === "function") window.gtag("event", name, payload); } catch (e) {}
   }
+  /* 유입 UTM(threads 등)을 블로그 밖 http 링크의 utm_source·utm_medium 으로 이어준다.
+     Google Play 는 referrer 파라미터 안쪽 UTM 도 같은 규칙으로 바꾼다. */
+  (function inheritIncomingUtm() {
+    var inSource = qp("utm_source"), inMedium = qp("utm_medium");
+    if (!inSource && !inMedium) return;
+    [].slice.call(document.querySelectorAll("a[href]")).forEach(function (a) {
+      var raw = a.getAttribute("href") || "";
+      if (!/^https?:/i.test(raw)) return;
+      try {
+        var u = new URL(a.href);
+        if (u.hostname === "play.google.com" && u.searchParams.has("referrer")) {
+          var inner = new URLSearchParams(u.searchParams.get("referrer") || "");
+          if (!inner.has("utm_campaign")) return;
+          if (inSource) inner.set("utm_source", inSource);
+          if (inMedium) inner.set("utm_medium", inMedium);
+          var encoded = encodeURIComponent(inner.toString());
+          var qs = u.search.replace(/([?&]referrer=)[^&]*/, function (m, p1) { return p1 + encoded; });
+          a.setAttribute("href", u.origin + u.pathname + qs + u.hash);
+          return;
+        }
+        if (!u.searchParams.has("utm_source") && !u.searchParams.has("utm_medium")) return;
+        if (inSource) u.searchParams.set("utm_source", inSource);
+        if (inMedium) u.searchParams.set("utm_medium", inMedium);
+        a.setAttribute("href", u.href);
+      } catch (err) {}
+    });
+  })();
+  var tossFallbackTimer = null;
+  function showTossFallback() {
+    var box = document.getElementById("tossFallback");
+    if (!box) return;
+    if (tossFallbackTimer) clearTimeout(tossFallbackTimer);
+    tossFallbackTimer = setTimeout(function () {
+      if (document.visibilityState === "visible") box.hidden = false;
+    }, 1400);
+  }
   document.addEventListener("click", function (e) {
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
     if (!a) return;
     var href = a.getAttribute("href") || "";
+    if (/^intoss:\/\//i.test(href)) {
+      var iCta = a.getAttribute("data-cta-id") || "";
+      var iPlace = a.getAttribute("data-placement") || "";
+      var iText = (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
+      var iType = a.getAttribute("data-cta") || "toss";
+      var iShared = {
+        cta_id: iCta, placement: iPlace, cta_type: iType, cta_text: iText,
+        link_text: iText, link_url: href, link_domain: "intoss", outbound: true
+      };
+      send("cta_click", iShared);
+      send("outbound_click", iShared);
+      send("toss_click", { cta_id: iCta, placement: iPlace, cta_label: iText, link_url: href });
+      showTossFallback();
+      return;
+    }
     if (!/^https?:/i.test(href)) return;
     var abs = href;
     try { abs = new URL(href, location.href).href; } catch (err) {}
