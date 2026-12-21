@@ -537,7 +537,7 @@
           <div class="fact-row" role="row">
             <div class="fact-k" role="rowheader" data-release-date-label>발매 예정일</div>
             <div class="fact-v" role="cell">2026년 12월 29일 (화)</div>
-            <div class="fact-n" role="cell"><span data-dday-static>2026-12-29 발매 예정</span><span data-dday-dynamic hidden><span data-dday-date>2026-12-29</span> 기준 <span class="dday" data-dday>D-8</span></span></div>
+            <div class="fact-n" role="cell"><span data-dday-static>2026-12-29 발매 예정</span><span data-dday-dynamic hidden><span data-dday-date>2026-12-29</span> 기준 <span class="dday" data-dday>D-7</span></span></div>
           </div>
           <div class="fact-row" role="row">
             <div class="fact-k" role="rowheader">아티스트</div>
@@ -927,7 +927,7 @@
 (function () {
   "use strict";
 
-  var LANDING_VERSION = "v2.6-2026-12-21";
+  var LANDING_VERSION = "v2.7-2026-12-22";
   var RELEASE_DATE = "2026-12-29";
   var TRACK_TITLE = "내 마음 같지 않네요";
   var DEFAULT_UTM = { source: "web_landing", medium: "referral", campaign: "wzd_music" };
@@ -1011,24 +1011,40 @@
   window.addEventListener("scroll", onHeaderScroll, { passive: true });
   onHeaderScroll();
 
-  /* ── 발매 D-day (KST 기준) ── */
+  /* ── 발매 D-day (KST 기준) ──
+     RELEASE_DATE("YYYY-MM-DD")를 UTC+9 달력 날짜로 바꿔 오늘(KST)과의 일수 차이를 계산한다.
+     diff > 0 → D-diff · diff === 0 → D-DAY · diff < 0 → 발매 후
+     방문자 기기 시간대와 무관하게 KST 기준 날짜만 사용한다. */
   var ddayEls = [].slice.call(document.querySelectorAll("[data-dday]"));
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
   function kstDayNumber(y, m, d) { return Math.floor(Date.UTC(y, m - 1, d) / 86400000); }
-  var now = new Date();
-  var kst = new Date(now.getTime() + (9 * 3600000));
-  var todayNum = kstDayNumber(kst.getUTCFullYear(), kst.getUTCMonth() + 1, kst.getUTCDate());
-  var targetNum = kstDayNumber(2026, 12, 29);
+  function kstDateDayNumber(s) {
+    var p = String(s || "").split("-");
+    return kstDayNumber(parseInt(p[0], 10), parseInt(p[1], 10), parseInt(p[2], 10));
+  }
+  function kstToday(nowDate) {
+    var t = new Date(nowDate.getTime() + (9 * 3600000));
+    return {
+      num: kstDayNumber(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate()),
+      text: t.getUTCFullYear() + "-" + pad2(t.getUTCMonth() + 1) + "-" + pad2(t.getUTCDate())
+    };
+  }
+  function ddayLabel(diff) { return diff > 0 ? ("D-" + diff) : (diff === 0 ? "D-DAY" : "발매 후"); }
+  var ddayNow = new Date();
+  var kstTodayInfo = kstToday(ddayNow);
+  var todayNum = kstTodayInfo.num;
+  var targetNum = kstDateDayNumber(RELEASE_DATE);
   var dday = targetNum - todayNum;
-  var ddayText = dday > 0 ? ("D-" + dday) : (dday === 0 ? "D-DAY" : "발매 후");
-  ddayEls.forEach(function (el) { el.textContent = ddayText; });
+  ddayEls.forEach(function (el) { el.textContent = ddayLabel(dday); });
   /* no-JS 정적 폴백은 날짜에 기대지 않는 중립 표기(발매일 2026.12.29 · 2026-12-29 발매 예정)다.
-     JS가 실행되면 여기서 동적 표기(발매까지 D-N · D-DAY · 발매 후)로 바꾼다. */
+     HTML의 data-dday 기본값은 2026-12-22 기준 D-7이며, JS가 실행되면 여기서
+     동적 표기(발매까지 D-N · D-DAY · 발매 후)로 바꾼다. */
   [].slice.call(document.querySelectorAll("[data-dday-prefix]")).forEach(function (el) { el.textContent = "발매까지"; el.hidden = !(dday > 0); });
   [].slice.call(document.querySelectorAll("[data-dday-static]")).forEach(function (el) { el.hidden = true; });
   [].slice.call(document.querySelectorAll("[data-dday-dynamic]")).forEach(function (el) { el.hidden = false; });
-  function pad2(n) { return (n < 10 ? "0" : "") + n; }
-  var kstDateText = kst.getUTCFullYear() + "-" + pad2(kst.getUTCMonth() + 1) + "-" + pad2(kst.getUTCDate());
+  var kstDateText = kstTodayInfo.text;
   [].slice.call(document.querySelectorAll("[data-dday-date]")).forEach(function (el) { el.textContent = kstDateText; });
+  document.documentElement.setAttribute("data-dday-state", dday > 0 ? "before" : (dday === 0 ? "today" : "after"));
 
   /* ── 페이지 진입 계측(각 1회) — release-config.json 판정 뒤 1회 발화 ── */
   var viewEmitted = false;
