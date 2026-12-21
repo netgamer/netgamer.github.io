@@ -173,7 +173,7 @@ nav.toc a:hover{text-decoration:underline;text-decoration-color:var(--y);text-de
     <div class="figs">
       <div><b>20일</b><span>11/28 ~ 12/17, 컨셉부터 웹 배너까지</span></div>
       <div><b>3개 스토어</b><span>원스토어 · 구글 플레이 · 앱인토스</span></div>
-      <div><b>6대 던전</b><span>30레벨마다 숲·돌산·강철·얼음·금광·불</span></div>
+      <div><b>6대 던전</b><span>30스테이지마다 숲·돌산·강철·얼음·금광·불 · 스테이지 9,999</span></div>
       <div><b>120Hz</b><span>몹 303마리 · 117 드로우콜로 지킨 프레임</span></div>
     </div>
   </div>
@@ -366,15 +366,15 @@ nav.toc a:hover{text-decoration:underline;text-decoration-color:var(--y);text-de
   </div>
   <div class="cmd"><b>내가 한 지적</b>
     <p>티렉스는 보스 같지 않은데 나머지는 좋아 근데 던전스타일도 좀 만들어야 될것 같아 컨셉말이야 예를들어서 초반 30판까지는 숲속이라면 거기에 맞는 몹들 31~60까지는 돌산의던전 61부터 90까지는 강철의 던전 그후로는 얼음던전, 지하금광동굴, 불의던전 거기에 맞는 몹들</p>
-    <div class="r">→ 티렉스·공룡 계열은 뺐다. 대신 30레벨마다 바뀌는 6대 던전을 만들고, 던전마다 바닥·안개·조명·프롭·몹·보스를 전부 맞췄다.</div>
+    <div class="r">→ 티렉스·공룡 계열은 뺐다. 대신 30스테이지마다 바뀌는 6대 던전을 만들고, 던전마다 바닥·안개·조명·프롭·몹·보스를 전부 맞췄다.</div>
   </div>
-  <figure><img src="img/dungeons.webp" alt="6대 던전 인게임 화면: 숲속, 돌산, 강철, 얼음, 금광, 불"><figcaption>숲속 S1 · 돌산 S31 · 강철 S61 · 얼음 S91 · 금광 S121 · 불 S151. 181레벨부터 다시 숲속으로 돌아와 끝없이 순환한다.</figcaption></figure>
+  <figure><img src="img/dungeons.webp" alt="6대 던전 인게임 화면: 숲속, 돌산, 강철, 얼음, 금광, 불"><figcaption>숲속 S1 · 돌산 S31 · 강철 S61 · 얼음 S91 · 금광 S121 · 불 S151. 181스테이지부터 다시 숲속으로 돌아와 스테이지 9,999까지 순환한다.</figcaption></figure>
   <div class="nums">
     <div><b>18종</b><span>던전별 일반 몹 (InstancedMesh 배칭)</span></div>
     <div><b>14종</b><span>보스, 각 3가지 공격 패턴</span></div>
-    <div><b>30레벨</b><span>마다 던전이 바뀐다</span></div>
+    <div><b>30스테이지</b><span>마다 던전이 바뀐다</span></div>
   </div>
-  <p>일반 몹은 종류당 <code>InstancedMesh</code> 1개로 그린다(스키닝 없는 정적 메시). 보스만 Idle·Walk·Attack 세 클립이 있는 스키닝 모델이고, 바닥 예고 → 예고 동작 → 내려치기·돌진·탄막 순서로 공격한다. 같은 보스가 10레벨 주기로 다시 나올 때는 크기가 1 → 1.5 → 2.25 → 3.375배로 커진다.</p>
+  <p>일반 몹은 종류당 <code>InstancedMesh</code> 1개로 그린다(스키닝 없는 정적 메시). 보스만 Idle·Walk·Attack 세 클립이 있는 스키닝 모델이고, 바닥 예고 → 예고 동작 → 내려치기·돌진·탄막 순서로 공격한다. 같은 보스가 10스테이지 주기로 다시 나올 때는 크기가 1 → 1.5 → 2.25 → 3.375배로 커진다.</p>
 </div></section>
 
 <section id="perf"><div class="w">
